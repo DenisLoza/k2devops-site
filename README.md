@@ -1,5 +1,7 @@
 # K2DevOps — сайт «Ключ к DevOps»
 
+[![CI](https://github.com/DenisLoza/k2devops-site/actions/workflows/ci.yml/badge.svg)](https://github.com/DenisLoza/k2devops-site/actions/workflows/ci.yml)
+
 Сайт-гид по DevOps: **[denisloza.com](https://denisloza.com)** (RU) · **[denisloza.com/en/](https://denisloza.com/en/)** (EN).
 
 Материалы идут «от консоли до продакшена»: **Атлас** (пошаговые руководства, проверенные вручную),
