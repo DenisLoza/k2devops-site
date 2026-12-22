@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K2DevOps · Атлас · 02-001</title>
+<link rel="icon" type="image/svg+xml" href="../brand/k2ops-orby-mark.svg">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon-180.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../theme/k2ops/assets/k2-site.css">
+</head>
+<body class="k2-body">
+
+<header class="k2-header">
+  <div class="k2-header-inner">
+    <a class="k2-brand" href="index.html"><img class="k2-brand-logo" src="../brand/k2ops-orby-mark.svg" alt="K2DevOps" width="38" height="38"><b class="k2-brand-name">K2<i class="k2-brand-accent">DevOps</i></b></a>
+    <nav class="k2-nav">
+      <a class="k2-nav-link" href="index.html">Орбита</a>
+      <a class="k2-nav-link" href="journal.html">Бортовой журнал</a>
+      <a class="k2-nav-link" href="atlas.html">Атлас</a>
+      <a class="k2-nav-link" href="mission.html">Миссия</a>
+    </nav>
+    <button class="k2-burger" id="k2-burger" type="button" aria-label="меню" aria-expanded="false" aria-controls="k2-mobile-nav"><span class="k2-burger-line"></span></button>
+  </div>
+
+  <div class="k2-mobile-nav" id="k2-mobile-nav">
+    <a class="k2-mobile-nav-link" href="index.html">Орбита</a>
+    <a class="k2-mobile-nav-link" href="journal.html">Бортовой журнал</a>
+    <a class="k2-mobile-nav-link" href="atlas.html">Атлас</a>
+    <a class="k2-mobile-nav-link" href="mission.html">Миссия</a>
+  </div>
+</header>
+
+<div class="k2-crumbs">
+  <a class="k2-crumbs-link" href="index.html">Главная</a><span class="k2-crumbs-separator">/</span><a class="k2-crumbs-link" href="atlas.html">Атлас</a><span class="k2-crumbs-separator">/</span>02-001
+</div>
+
+<main class="k2-main k2-article">
+  <div class="k2-format" data-sec="1">Атлас · 02-001 · этап 02 Git &amp; CI</div>
+  <h1>02-001 — Сайт на GitHub: публичный репозиторий без секретов</h1>
+  <p class="k2-lede">Как выложить код сайта на GitHub, чтобы это было полезно и не опасно: что класть в репозиторий, что проверить до первого коммита и как настроить доступ ключом.</p>
+  <div class="k2-meta">
+    <span class="k2-meta-day">02-001</span>
+    <span class="k2-meta-sep" aria-hidden="true">·</span>
+    <span class="k2-meta-info">~8 мин</span>
+    <span class="k2-meta-status k2-meta-status-level" title="Уровень: мидлу — нужен базовый опыт"><i class="k2-meta-dot" aria-hidden="true"></i>мидлу</span>
+    <span class="k2-meta-status k2-meta-status-done" title="Проверено: шаги выполнены вручную, результат сошёлся"><span class="k2-meta-check" aria-hidden="true">✓</span>проверено</span>
+    <span class="k2-meta-tags">
+      <a class="k2-hashtag" href="tag.html?tag=git">#git</a>
+      <a class="k2-hashtag" href="tag.html?tag=secrets">#secrets</a>
+      <a class="k2-hashtag" href="tag.html?tag=github">#github</a>
+    </span>
+  </div>
+<h2>Зачем это нужно</h2>
+<p>Git — программа, которая запоминает историю проекта: что менялось, когда и зачем, — и позволяет вернуть любую прошлую версию. GitHub — площадка, где эта история лежит в интернете и её видно другим.</p>
+<p>Зачем это сайту:</p>
+<ul>
+<li><strong>История вместо «файл-финал-2-новая-версия».</strong> Каждое изменение — отдельный коммит с понятным описанием; ошибку видно, и её можно откатить одной командой.</li>
+<li><strong>Портфолио.</strong> Публичный репозиторий показывает работодателю настоящее: даты, коммиты, код и README. Это сильнее любого «умею Git» в резюме.</li>
+<li><strong>Нормальный деплой.</strong> Когда код в GitHub, на сервер умеют уходить только изменённые файлы — никаких «удалить всё и залить заново».</li>
+</ul>
+<p>«А не опасно ли выкладывать свой сайт?» Публичным он стал ещё раньше: HTML, CSS, JS и тексты видит любой посетитель. Опасны не файлы, а <strong>секреты</strong>: пароли, ключи, токены и адрес сервера — то, что открывает дверь. Один раз проверить это до первого коммита — и дальше спокойно.</p>
+<h2>Что понадобится</h2>
+<ul>
+<li>git (проверьте: <code>git --version</code>);</li>
+<li>терминал — WSL, Linux или macOS;</li>
+<li>аккаунт GitHub;</li>
+<li>папка сайта: тема, исходники страниц, скрипты;</li>
+<li>30 минут.</li>
+</ul>
+<h2>Шаг 1. Решить, что кладём в репозиторий</h2>
+<table class="k2-proofs">
+<thead>
+<tr>
+<th>Кладём</th>
+<th>Не кладём</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>тему сайта: PHP-шаблоны, CSS, JS, шрифты, картинки</td>
+<td>пароли, ключи, токены, <code>.env</code>, <code>wp-config.php</code></td>
+</tr>
+<tr>
+<td>исходники статей, реестр тегов</td>
+<td>дампы и бэкапы базы (<code>*.sql</code>, <code>*.sql.gz</code>)</td>
+</tr>
+<tr>
+<td>скрипты сборки и деплоя</td>
+<td>логины и реальные адреса серверов</td>
+</tr>
+<tr>
+<td>документацию сайта и README</td>
+<td>личные заметки, учёбу, архив</td>
+</tr>
+</tbody>
+</table>
+<h2>Шаг 2. Проверить на секреты — до первого коммита</h2>
+<p>git помнит всё: файл, попавший в коммит, остаётся в истории навсегда — даже если потом его удалить и закоммитить удаление. Поэтому проверка делается <strong>до</strong> <code>git init</code>.</p>
+<p>Ищем в папке сайта ключи, пароли, токены и адреса:</p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div><pre class="k2-code-pre">grep -rnE &quot;BEGIN [A-Z ]*PRIVATE KEY|password[[:space:]]*=|ghp_|AKIA|sk-&quot; site tools
+grep -rnE &quot;([0-9]{1,3}\.){3}[0-9]{1,3}&quot; site tools
+</pre></div>
+<p>Первая команда ищет ключи и пароли/токены, вторая — IP-адреса. Смотрим, что нашлось: документационные адреса из примеров (в этой статье — <code>203.0.113.10</code>) — нормально; настоящий адрес сервера — нет.</p>
+<p>Что ещё открыть глазами: <code>wp-config.php</code> (пароль базы), <code>.env</code>, <code>*.sql</code> и <code>*.sql.gz</code>, папки с бэкапами, личные заметки. Всё найденное — в <code>.gitignore</code> или заменить на плейсхолдер: <code>ЛОГИН@АДРЕС-СЕРВЕРА</code>, <code>АДРЕС-СЕРВЕРА</code>.</p>
+<h2>Шаг 3. <code>.gitignore</code> — список того, что не едет</h2>
+<p>Файл <code>.gitignore</code> в корне проекта. Минимум:</p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">gitignore</span></div><pre class="k2-code-pre">.env
+wp-config.php
+*.sql
+*.sql.gz
+backups/
+*.pem
+*.key
+__pycache__/
+.DS_Store
+</pre></div>
+<p>Если в папке проекта, кроме сайта, лежит что-то ещё (учёба, заметки, архив) — проще наоборот, белый список: игнорировать всё, а разрешить только нужное:</p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">gitignore</span></div><pre class="k2-code-pre">/*
+!README.md
+!.gitignore
+!site/
+!docs/
+!tools/
+</pre></div>
+<p>Так лишнее физически не попадёт в коммит, даже если забыться и нажать <code>git add -A</code>.</p>
+<h2>Шаг 4. Первый коммит</h2>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div><pre class="k2-code-pre">cd ~/site
+git init -b main
+git config user.name &quot;K2&quot;
+git config user.email &quot;k2@users.noreply.github.com&quot;
+git add .
+git status
+git commit -m &quot;chore: инициализация репозитория — сайт&quot;
+</pre></div>
+<ul>
+<li><code>git init -b main</code> — создать репозиторий и назвать главную ветку <code>main</code>;</li>
+<li><code>git config</code> — имя и почта автора только для этого репозитория; адрес <code>users.noreply.github.com</code> — чтобы личная почта не светилась в истории;</li>
+<li><code>git add .</code> — поставить изменения в очередь; <code>git status</code> показывает, что именно попадёт. <strong>Это момент «стоп-проверка»</strong>: лишний файл ловится здесь и сейчас, из истории его потом не вытащить;</li>
+<li><code>git commit -m "…"</code> — сохранить снимок.</li>
+</ul>
+<p>Сообщение пишется по-человечески. Полезно с коротким префиксом: <code>feat:</code> — новое, <code>fix:</code> — исправление, <code>docs:</code> — документация, <code>chore:</code> — служебное. Через месяц история читается как дневник, а не как «update1, update2».</p>
+<p><code>git log --oneline</code> — последний коммит на месте.</p>
+<h2>Шаг 5. Ключ доступа: deploy key</h2>
+<p>Отправка кода на GitHub идёт по SSH. Создаём отдельный ключ именно для этого репозитория:</p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div><pre class="k2-code-pre">ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_site -N &quot;&quot; -C &quot;site-deploy&quot;
+cat ~/.ssh/id_ed25519_site.pub
+</pre></div>
+<p><code>-N ""</code> — без пароля (ключ для автоматики), <code>-f</code> — своё имя файла, чтобы не тронуть другие ключи. Вывод <code>cat</code> — одна строка, публичный ключ (приватный файл <code>id_ed25519_site</code> никому не показывать).</p>
+<p>Дальше в браузере: создайте на GitHub <strong>пустой</strong> публичный репозиторий (без README и .gitignore), затем в нём Settings → Deploy keys → Add deploy key → вставьте строку ключа → поставьте галочку <strong>Allow write access</strong> → Add key.</p>
+<p>Deploy key хорош тем, что действует только на один репозиторий: даже утечка ключа не открывает остальные ваши репозитории, а отзывается он одной кнопкой.</p>
+<p>Чтобы git сам брал нужный ключ для GitHub, добавьте в <code>~/.ssh/config</code>:</p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">ssh_config</span></div><pre class="k2-code-pre">Host github.com
+    IdentityFile ~/.ssh/id_ed25519_site
+    IdentitiesOnly yes
+</pre></div>
+<p>Без этого блока <code>git push</code> может ответить <code>Permission denied (publickey)</code>: git берёт ключ по умолчанию, а нужный не знает.</p>
+<h2>Шаг 6. Привязать репозиторий и запушить</h2>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div><pre class="k2-code-pre">git remote add origin git@github.com:k2dev/k2devops-site.git
+git push -u origin main
+</pre></div>
+<p><code>git remote add origin</code> — «по этому адресу живёт удалённая копия репозитория», <code>git push -u origin main</code> — отправить ветку <code>main</code> и запомнить связь. Адрес — ваш логин и имя репозитория.</p>
+<h2>Шаг 7. Если в рабочей папке остаются реальные данные</h2>
+<p>Иногда в рабочей папке сайта есть то, что не должно уехать в публичный репозиторий никогда (логины, адреса серверов, служебные заметки). Тогда держат <strong>две копии</strong>:</p>
+<ul>
+<li><strong>рабочая</strong> — как есть, с реальными данными; здесь правим;</li>
+<li><strong>публичная</strong> — отдельная папка с git-репозиторием: сюда копируется только сайтовое, обезличивается и проверяется.</li>
+</ul>
+<p>Обновление идёт по шагам: правка в рабочей → копирование в публичную (только нужные папки) → замена реальных значений на плейсхолдеры → скан из шага 2 → <code>git add</code>, <code>git commit</code>, <code>git push</code>. Чуть дольше, зато рабочая копия не ломается и секреты не утекают.</p>
+<h2>Как проверить, что всё вышло</h2>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div><pre class="k2-code-pre">git log --oneline
+git ls-files | wc -l
+ssh -T git@github.com
+curl -s https://api.github.com/repos/k2dev/k2devops-site | grep '&quot;private&quot;'
+</pre></div>
+<ul>
+<li><code>git log --oneline</code> — коммит с вашим сообщением;</li>
+<li><code>git ls-files</code> — список файлов в репозитории; <code>| wc -l</code> — сколько их. Пробегите глазами: ни <code>wp-config.php</code>, ни <code>.sql</code>, ни заметок;</li>
+<li><code>ssh -T git@github.com</code> → <code>Hi k2dev/k2devops-site! You've successfully authenticated…</code> — именно ваш репозиторий, значит, ключ привязан верно;</li>
+<li>ответ API → <code>"private": false</code> — репозиторий публичный.</li>
+</ul>
+<p>И последнее: откройте репозиторий в браузере — README, файлы и история коммитов должны быть на месте.</p>
+<h2>Откат</h2>
+<ul>
+<li>Убрать репозиторий с GitHub: Settings → Danger Zone → Delete this repository (необратимо).</li>
+<li>Убрать git у себя: <code>rm -rf .git</code> — репозиторий исчезает, файлы остаются.</li>
+<li><strong>Если секрет уже попал в коммит:</strong> сначала обезвредьте его — смените пароль, отзовите ключ, перевыпустите токен; и только потом чистите историю. Секрет, побывавший в сети, считается скомпрометированным.</li>
+</ul>
+<h2>Что понял(а)</h2>
+<ul>
+<li>Проверка на секреты — один раз до первого коммита. После — историю не переписывают, а секрет из неё считается утёкшим.</li>
+<li>Публичный репозиторий — это витрина и основа деплоя; бояться в нём нужно только секретов и личных данных.</li>
+<li>Deploy key на один репозиторий — минимальные права: одного ключа хватает для пуша, а отзывается он одной кнопкой.</li>
+<li><code>Permission denied (publickey)</code> почти всегда значит, что нужный ключ просто не прописан в <code>~/.ssh/config</code>.</li>
+</ul>
+  <p class="k2-tags-row"><a class="k2-hashtag" href="tag.html?tag=git">#git</a>
+      <a class="k2-hashtag" href="tag.html?tag=secrets">#secrets</a>
+      <a class="k2-hashtag" href="tag.html?tag=github">#github</a></p>
+</main>
+
+<footer class="k2-footer">
+  <div class="k2-footer-inner">
+    <div class="k2-footer-brand">
+      <a class="k2-footer-logo" href="index.html" aria-label="K2DevOps — на главную">
+        <img src="../brand/k2ops-orby-mark.svg" alt="" width="36" height="36">
+        <b class="k2-footer-name">K2<i>DevOps</i></b>
+      </a>
+      <p class="k2-footer-tagline">Маршрут инженера. Пишу о том, что проверил сам.</p>
+      <p class="k2-footer-note">открытый путь: без регистрации и расписания</p>
+    </div>
+
+    <nav class="k2-footer-col" aria-label="Разделы сайта">
+      <h2 class="k2-footer-h">Разделы</h2>
+      <ul class="k2-footer-list">
+        <li><a href="index.html">Орбита</a></li>
+        <li><a href="journal.html">Бортовой журнал</a></li>
+        <li><a href="atlas.html">Атлас</a></li>
+        <li><a href="mission.html">Миссия</a></li>
+        <li><a href="tag.html">Теги</a></li>
+      </ul>
+    </nav>
+
+    <nav class="k2-footer-col" aria-label="Журнал">
+      <h2 class="k2-footer-h">В журнале</h2>
+      <ul class="k2-footer-list">
+        <li><a href="journal.html">Все записи</a></li>
+      </ul>
+    </nav>
+
+    <nav class="k2-footer-col" aria-label="Связь и подписка">
+      <h2 class="k2-footer-h">Связь</h2>
+      <ul class="k2-footer-list">
+        <li><a href="#">RSS</a></li>
+        <li><a href="#">Telegram</a></li>
+        <li><a href="https://github.com/DenisLoza" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="k2-footer-bottom">
+    <div class="k2-footer-bottom-inner">
+      <span>© 2026 K2DevOps · Denis Loza · «На страже галактики»</span>
+      <a class="k2-footer-top" href="#top">Наверх ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../theme/k2ops/assets/k2.js"></script>
+</body>
+</html>

@@ -39,6 +39,7 @@
 | `logs` | логи | журналы, journalctl, поиск причины | 01 Linux |
 | `bash` | bash | командная строка, скрипты, автоматизация | 01 Linux |
 | `git` | Git | ветки, коммиты, откат | 02 Git & CI |
+| `github` | GitHub | репозитории, deploy keys, GitHub Actions | 02 Git & CI |
 | `ci` | CI | пайплайны, GitHub Actions, GitLab CI | 02 Git & CI |
 | `secrets` | секреты | ключи и пароли в проекте, секреты в пайплайне | 02 Git & CI / 06 Production |
 | `docker` | Docker | образы, слои, копи-сети, лимиты | 03 Docker |
@@ -55,7 +56,7 @@
 | `dns` | DNS | домен, A-записи, как имя ведёт на сервер | 00 Start |
 | `performance` | производительность | PageSpeed, Core Web Vitals, скорость загрузки | 06 Production |
 
-Всего 26 тегов. Добавлять новые — только через этот файл.
+Всего 27 тегов. Добавлять новые — только через этот файл.
 
 ## Где что лежит
 

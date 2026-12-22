@@ -13,6 +13,7 @@ window.K2_TAGS = {
     logs:       { title: "логи",       desc: "Журналы: journalctl и поиск причины" },
     bash:       { title: "bash",       desc: "Командная строка и скрипты" },
     git:        { title: "Git",        desc: "Ветки, коммиты, откат" },
+    github:     { title: "GitHub",     desc: "Репозитории, deploy keys, GitHub Actions" },
     ci:         { title: "CI",         desc: "Пайплайны: GitHub Actions, GitLab CI" },
     secrets:    { title: "секреты",    desc: "Ключи и пароли в проекте и в пайплайне" },
     docker:     { title: "Docker",     desc: "Образы, слои, контейнеры и лимиты" },
@@ -30,6 +31,10 @@ window.K2_TAGS = {
     performance:{ title: "производительность", desc: "PageSpeed, Core Web Vitals, скорость загрузки" }
   },
   items: [
+    { type: "ранбук", code: "02-001",
+      title: "02-001 — Сайт на GitHub: публичный репозиторий без секретов",
+      url: "atlas-02-001.html", stage: "02 Git & CI",
+      tags: ["git", "secrets", "github"] },
     { type: "ранбук", code: "01-002",
       title: "01-002 — Первые команды в терминале: где я и что вокруг",
       url: "atlas-01-002.html", stage: "01 Linux",
