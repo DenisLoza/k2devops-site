@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K2DevOps · Атлас · 01-001</title>
+<link rel="icon" type="image/svg+xml" href="../brand/k2ops-orby-mark.svg">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon-180.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../theme/k2ops/assets/k2-site.css">
+</head>
+<body class="k2-body">
+
+<header class="k2-header">
+  <div class="k2-header-inner">
+    <a class="k2-brand" href="index.html"><img class="k2-brand-logo" src="../brand/k2ops-orby-mark.svg" alt="K2DevOps" width="38" height="38"><b class="k2-brand-name">K2<i class="k2-brand-accent">DevOps</i></b></a>
+    <nav class="k2-nav">
+      <a class="k2-nav-link" href="index.html">Орбита</a>
+      <a class="k2-nav-link" href="journal.html">Бортовой журнал</a>
+      <a class="k2-nav-link" href="atlas.html">Атлас</a>
+      <a class="k2-nav-link" href="mission.html">Миссия</a>
+    </nav>
+    <button class="k2-burger" id="k2-burger" type="button" aria-label="меню" aria-expanded="false" aria-controls="k2-mobile-nav"><span class="k2-burger-line"></span></button>
+  </div>
+
+  <div class="k2-mobile-nav" id="k2-mobile-nav">
+    <a class="k2-mobile-nav-link" href="index.html">Орбита</a>
+    <a class="k2-mobile-nav-link" href="journal.html">Бортовой журнал</a>
+    <a class="k2-mobile-nav-link" href="atlas.html">Атлас</a>
+    <a class="k2-mobile-nav-link" href="mission.html">Миссия</a>
+  </div>
+</header>
+
+<div class="k2-crumbs">
+  <a class="k2-crumbs-link" href="index.html">Главная</a><span class="k2-crumbs-separator">/</span><a class="k2-crumbs-link" href="atlas.html">Атлас</a><span class="k2-crumbs-separator">/</span>01-001
+</div>
+
+<main class="k2-main k2-article">
+  <div class="k2-format" data-sec="1">Атлас · 01-001 · этап 01 Linux</div>
+  <h1>01-001 — Linux с первого входа: права и безопасность</h1>
+  <p class="k2-lede">Три привычки для нового сервера: не работать под root, понимать права файлов, не забывать про обновления.</p>
+  <div class="k2-meta">
+    <span class="k2-meta-day">01-001</span>
+    <span class="k2-meta-sep" aria-hidden="true">·</span>
+    <span class="k2-meta-info">~15 мин</span>
+    <span class="k2-meta-status k2-meta-status-level" title="Уровень: новичку — можно с нуля, опыт не нужен"><i class="k2-meta-dot" aria-hidden="true"></i>новичку</span>
+    <span class="k2-meta-tags">
+      <a class="k2-hashtag" href="tag.html?tag=linux">#linux</a>
+      <a class="k2-hashtag" href="tag.html?tag=permissions">#permissions</a>
+      <a class="k2-hashtag" href="tag.html?tag=security">#security</a>
+    </span>
+  </div>
+  <h2>Зачем это нужно</h2>
+<p>Ты только что получил Linux-сервер (или виртуальную машину). Пока на нём ничего нет, есть три привычки, которые закрывают большинство бед: не работать под root, понимать, кто может читать твои файлы, и не забывать про обновления. Разберём по-человечески.</p>
+<h2>Шаг 1. Не работай под root</h2>
+<p>root — главный администратор: ему можно всё и он ничего не спрашивает. Одна опечатка в команде — и сломанной может оказаться вся система.</p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div><pre class="k2-code-pre">adduser k2
+usermod -aG sudo k2
+</pre></div>
+<p><code>adduser k2</code> создаёт обычного пользователя, <code>usermod -aG sudo k2</code> разрешает ему команды от администратора.</p>
+<p>Дальше вход — под <code>k2</code>, а когда нужен административный шаг — <code>sudo команда</code>. <code>sudo</code> один раз спросит твой пароль и выполнит команду от root. Так безопаснее: ты подтверждаешь каждое сильное действие осознанно. (Как настроить вход по ключу вместо пароля — в 00-001.)</p>
+<h2>Шаг 2. Как читать права файлов</h2>
+<p>Посмотри на вывод <code>ls -l</code> (для папки — <code>ls -ld</code>):</p>
+<div class="k2-code k2-code-example"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">пример</span></div><pre class="k2-code-pre">-rw------- 1 k2   k2    1675 Dec 18 10:00 id_ed25519
+drwxr-xr-x 3 root root  4096 Dec 17 09:12 /var/www
+</pre></div>
+<p>Первая колонка — права, дальше владелец и группа. Разбираем:</p>
+<ul>
+<li>самый первый символ: <code>-</code> — файл, <code>d</code> — папка;</li>
+<li>дальше три тройки: <strong>владелец</strong> | <strong>группа</strong> | <strong>остальные</strong>;</li>
+<li>в каждой тройке <code>r</code> — читать, <code>w</code> — писать, <code>x</code> — запускать (для папки — «заходить внутрь»).</li>
+</ul>
+<p>Значит <code>-rw-------</code>: владелец (k2) читает и пишет, а группа и остальные — ничего. А <code>drwxr-xr-x</code>: папка, владелец может всё, остальные — читать и заходить.</p>
+<h2>Шаг 3. Числа вместо букв</h2>
+<p>Права часто пишут цифрами: <code>r = 4</code>, <code>w = 2</code>, <code>x = 1</code>, цифры тройки складываются.</p>
+<table class="k2-proofs">
+<thead>
+<tr>
+<th>Права</th>
+<th>Что значит</th>
+<th>Для чего</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>644</code></td>
+<td>владелец читает/пишет, остальные читают</td>
+<td>обычный файл</td>
+</tr>
+<tr>
+<td><code>755</code></td>
+<td>то же + запуск у всех</td>
+<td>программы, папки</td>
+</tr>
+<tr>
+<td><code>600</code></td>
+<td>только владелец читает и пишет</td>
+<td>секреты: ключи, пароли</td>
+</tr>
+<tr>
+<td><code>700</code></td>
+<td>только владелец, и читать, и заходить</td>
+<td>личная папка вроде <code>~/.ssh</code></td>
+</tr>
+</tbody>
+</table>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div><pre class="k2-code-pre">chmod 600 ~/.ssh/id_ed25519
+chmod 700 ~/.ssh
+</pre></div>
+<p><code>600</code> — файл читает и пишет только владелец; <code>700</code> — то же плюс заходить в папку.</p>
+<p><code>chmod</code> — «change mode», меняет права. <code>chown</code> — «change owner», меняет владельца: <code>sudo chown -R k2:k2 /var/www/k2ops.example</code>.</p>
+<h2>Шаг 4. Не отдавай root лишнее</h2>
+<p>Файлы сайта должны принадлежать тому, от кого работает веб-сервер (обычно <code>www-data</code>) или пользователю сайта, но не root. Если всё принадлежит root, то обычные службы не смогут писать (ошибка «Permission denied») — а «разрешить всем всё» тоже нельзя: так сайт становится уязвимым.</p>
+<h2>Шаг 5. Обновления — часть безопасности</h2>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div><pre class="k2-code-pre">sudo apt update &amp;&amp; sudo apt upgrade -y
+sudo apt install unattended-upgrades -y
+</pre></div>
+<p><code>unattended-upgrades</code> — автоматические обновления безопасности.</p>
+<p><code>apt update</code> обновляет список доступного, <code>apt upgrade</code> ставит обновления. Большинство взломов — это не «хакеры», а старые дыры, которые давно закрыты обновлением.</p>
+<h2>Шаг 6. Посмотри, что слушает снаружи</h2>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div><pre class="k2-code-pre">sudo ss -ltnp
+</pre></div>
+<p><code>ss</code> показывает, какие программы и на каких портах ждут соединения. На чистом сервере должны быть только то, что нужно: SSH (22) и позже веб (80/443). Всё лишнее — отключаем: <code>sudo systemctl disable --now имя-службы</code> (и тем же принципом — файрвол из 00-001).</p>
+<h2>Как проверить, что всё в порядке</h2>
+<table class="k2-proofs">
+<thead>
+<tr>
+<th>Проверка</th>
+<th>Команда</th>
+<th>Что ждём</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ты не root</td>
+<td><code>whoami</code></td>
+<td><code>k2</code></td>
+</tr>
+<tr>
+<td>ключ закрыт</td>
+<td><code>ls -l ~/.ssh/id_ed25519</code></td>
+<td><code>-rw------- 1 k2 k2</code></td>
+</tr>
+<tr>
+<td>папка ключей закрыта</td>
+<td><code>ls -ld ~/.ssh</code></td>
+<td><code>drwx------</code></td>
+</tr>
+<tr>
+<td>лишние порты не слушаются</td>
+<td><code>sudo ss -ltnp</code></td>
+<td>только 22 (и 80/443, если сайт есть)</td>
+</tr>
+<tr>
+<td>обновления стоят</td>
+<td><code>sudo apt update &amp;&amp; sudo apt upgrade</code></td>
+<td>нет ошибок, «0 upgraded»</td>
+</tr>
+</tbody>
+</table>
+<h2>Что понял(а)</h2>
+<ul>
+<li>Права — это три тройки (владелец / группа / остальные) и три цифры (<code>644</code>, <code>600</code>, …).</li>
+<li>Под root — не работаем; сильные действия — через <code>sudo</code>.</li>
+<li>Файлы сайта — не root; снаружи открыто только то, что нужно.</li>
+<li>Обновления — не «когда-нибудь», а привычка.</li>
+</ul>
+  <p class="k2-tags-row"><a class="k2-hashtag" href="tag.html?tag=linux">#linux</a>
+      <a class="k2-hashtag" href="tag.html?tag=permissions">#permissions</a>
+      <a class="k2-hashtag" href="tag.html?tag=security">#security</a></p>
+</main>
+
+<footer class="k2-footer">
+  <div class="k2-footer-inner">
+    <div class="k2-footer-brand">
+      <a class="k2-footer-logo" href="index.html" aria-label="K2DevOps — на главную">
+        <img src="../brand/k2ops-orby-mark.svg" alt="" width="36" height="36">
+        <b class="k2-footer-name">K2<i>DevOps</i></b>
+      </a>
+      <p class="k2-footer-tagline">Маршрут инженера. Пишу о том, что проверил сам.</p>
+      <p class="k2-footer-note">открытый путь: без регистрации и расписания</p>
+    </div>
+
+    <nav class="k2-footer-col" aria-label="Разделы сайта">
+      <h2 class="k2-footer-h">Разделы</h2>
+      <ul class="k2-footer-list">
+        <li><a href="index.html">Орбита</a></li>
+        <li><a href="journal.html">Бортовой журнал</a></li>
+        <li><a href="atlas.html">Атлас</a></li>
+        <li><a href="mission.html">Миссия</a></li>
+        <li><a href="tag.html">Теги</a></li>
+      </ul>
+    </nav>
+
+    <nav class="k2-footer-col" aria-label="Журнал">
+      <h2 class="k2-footer-h">В журнале</h2>
+      <ul class="k2-footer-list">
+        <li><a href="journal.html">Все записи</a></li>
+      </ul>
+    </nav>
+
+    <nav class="k2-footer-col" aria-label="Связь и подписка">
+      <h2 class="k2-footer-h">Связь</h2>
+      <ul class="k2-footer-list">
+        <li><a href="#">RSS</a></li>
+        <li><a href="#">Telegram</a></li>
+        <li><a href="https://github.com/DenisLoza" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="k2-footer-bottom">
+    <div class="k2-footer-bottom-inner">
+      <span>© 2026 K2DevOps · Denis Loza · «На страже галактики»</span>
+      <a class="k2-footer-top" href="#top">Наверх ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../theme/k2ops/assets/k2.js"></script>
+</body>
+</html>

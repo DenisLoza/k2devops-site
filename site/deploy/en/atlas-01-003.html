@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K2DevOps · Atlas · 01-003</title>
+<link rel="icon" type="image/svg+xml" href="../brand/k2ops-orby-mark.svg">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon-180.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../theme/k2ops/assets/k2-site.css">
+</head>
+<body class="k2-body">
+
+<header class="k2-header">
+  <div class="k2-header-inner">
+    <a class="k2-brand" href="index.html"><img class="k2-brand-logo" src="../brand/k2ops-orby-mark.svg" alt="K2DevOps" width="38" height="38"><b class="k2-brand-name">K2<i class="k2-brand-accent">DevOps</i></b></a>
+    <nav class="k2-nav">
+      <a class="k2-nav-link" href="index.html">Orbit</a>
+      <a class="k2-nav-link" href="journal.html">Ship's Log</a>
+      <a class="k2-nav-link" href="atlas.html">Atlas</a>
+      <a class="k2-nav-link" href="mission.html">Mission</a>
+    </nav>
+    <button class="k2-burger" id="k2-burger" type="button" aria-label="menu" aria-expanded="false" aria-controls="k2-mobile-nav"><span class="k2-burger-line"></span></button>
+  </div>
+
+  <div class="k2-mobile-nav" id="k2-mobile-nav">
+    <a class="k2-mobile-nav-link" href="index.html">Orbit</a>
+    <a class="k2-mobile-nav-link" href="journal.html">Ship's Log</a>
+    <a class="k2-mobile-nav-link" href="atlas.html">Atlas</a>
+    <a class="k2-mobile-nav-link" href="mission.html">Mission</a>
+  </div>
+</header>
+
+<div class="k2-crumbs">
+  <a class="k2-crumbs-link" href="index.html">Home</a><span class="k2-crumbs-separator">/</span><a class="k2-crumbs-link" href="atlas.html">Atlas</a><span class="k2-crumbs-separator">/</span>01-003
+</div>
+
+<main class="k2-main k2-article">
+  <div class="k2-format" data-sec="1">Atlas · 01-003 · stage 01 Linux</div>
+  <h1>01-003 — Files and folders: create, copy, delete</h1>
+  <p class="k2-lede">mkdir, touch, cp, mv, rm and nano: the basic operations with files and folders.</p>
+  <div class="k2-meta">
+    <span class="k2-meta-day">01-003</span>
+    <span class="k2-meta-sep" aria-hidden="true">·</span>
+    <span class="k2-meta-info">~15 min</span>
+    <span class="k2-meta-status k2-meta-status-level" title="Level: beginner — start from scratch, no experience needed"><i class="k2-meta-dot" aria-hidden="true"></i>beginner</span>
+    <span class="k2-meta-tags">
+      <a class="k2-hashtag" href="tag.html?tag=linux">#linux</a>
+      <a class="k2-hashtag" href="tag.html?tag=bash">#bash</a>
+    </span>
+  </div>
+  <h2>Why you need this</h2>
+<p>In Linux everything is files and folders: documents, settings, programs, even logs. Learning to create, copy, rename and delete them is the foundation — without it you cannot get anywhere.</p>
+<h2>Commands</h2>
+<table class="k2-proofs">
+<thead>
+<tr>
+<th>What to do</th>
+<th>Command</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>create a folder</td>
+<td><code>mkdir</code></td>
+<td><code>mkdir projects</code></td>
+</tr>
+<tr>
+<td>create an empty file</td>
+<td><code>touch</code></td>
+<td><code>touch notes.txt</code></td>
+</tr>
+<tr>
+<td>view the contents</td>
+<td><code>cat</code> (for long ones — <code>less</code>, quit with <code>q</code>)</td>
+<td><code>cat notes.txt</code></td>
+</tr>
+<tr>
+<td>copy</td>
+<td><code>cp</code></td>
+<td><code>cp notes.txt notes.copy</code></td>
+</tr>
+<tr>
+<td>rename/move</td>
+<td><code>mv</code></td>
+<td><code>mv notes.copy old-notes.txt</code></td>
+</tr>
+<tr>
+<td>delete a file</td>
+<td><code>rm</code></td>
+<td><code>rm old-notes.txt</code></td>
+</tr>
+<tr>
+<td>delete a folder with everything inside</td>
+<td><code>rm -r</code></td>
+<td><code>rm -r projects</code></td>
+</tr>
+<tr>
+<td>edit text</td>
+<td><code>nano file</code></td>
+<td><code>nano notes.txt</code></td>
+</tr>
+</tbody>
+</table>
+<p>In <code>nano</code>, save with <code>Ctrl+O</code> (Enter), quit with <code>Ctrl+X</code>.</p>
+<h2>A full session</h2>
+<div class="k2-code k2-code-example"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">example</span></div><pre class="k2-code-pre">k2@vps:~$ mkdir projects
+k2@vps:~$ cd projects
+k2@vps:~/projects$ touch notes.txt
+k2@vps:~/projects$ ls
+notes.txt
+k2@vps:~/projects$ cp notes.txt copy.txt
+k2@vps:~/projects$ ls
+copy.txt  notes.txt
+</pre></div>
+<h2>Caution: deletion is irreversible</h2>
+<p><code>rm</code> does not ask and does not use a trash bin — the file disappears at once. Therefore:</p>
+<ul>
+<li>before deleting a folder, look at what is inside: <code>ls folder</code> and <code>ls -la folder</code>;</li>
+<li><strong>never</strong> run <code>rm -rf /</code> or any <code>rm -rf</code> as root — that destroys the system;</li>
+<li>if in doubt, do not delete: rename it first (<code>mv folder folder.old</code>) and look again the next day.</li>
+</ul>
+<h2>How to check that you understood</h2>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div><pre class="k2-code-pre">mkdir test &amp;&amp; cd test &amp;&amp; touch a.txt &amp;&amp; ls
+cp a.txt b.txt &amp;&amp; ls
+mv b.txt c.txt &amp;&amp; ls
+rm c.txt &amp;&amp; ls
+cd .. &amp;&amp; rmdir test 2&gt;/dev/null || rm -r test
+</pre></div>
+<p>In the <code>ls</code> output: after <code>touch</code> — <code>a.txt</code>; after <code>cp</code> — <code>a.txt b.txt</code>; after <code>mv</code> — <code>a.txt c.txt</code>; after <code>rm</code> — <code>a.txt</code>; at the end the <code>test</code> folder is gone.</p>
+<h2>What you learned</h2>
+<ul>
+<li>Create — <code>mkdir</code> / <code>touch</code>, copy — <code>cp</code>, rename — <code>mv</code>, delete — <code>rm</code>.</li>
+<li><code>rm</code> is irreversible: look at what you are deleting first.</li>
+<li>All commands work in the current folder (see it with <code>pwd</code>).</li>
+</ul>
+  <p class="k2-tags-row"><a class="k2-hashtag" href="tag.html?tag=linux">#linux</a>
+      <a class="k2-hashtag" href="tag.html?tag=bash">#bash</a></p>
+</main>
+
+<footer class="k2-footer">
+  <div class="k2-footer-inner">
+    <div class="k2-footer-brand">
+      <a class="k2-footer-logo" href="index.html" aria-label="K2DevOps — home">
+        <img src="../brand/k2ops-orby-mark.svg" alt="" width="36" height="36">
+        <b class="k2-footer-name">K2<i>DevOps</i></b>
+      </a>
+      <p class="k2-footer-tagline">The engineer's route. I write about what I have verified myself.</p>
+      <p class="k2-footer-note">an open path: no sign-up, no schedule</p>
+    </div>
+
+    <nav class="k2-footer-col" aria-label="Site sections">
+      <h2 class="k2-footer-h">Sections</h2>
+      <ul class="k2-footer-list">
+        <li><a href="index.html">Orbit</a></li>
+        <li><a href="journal.html">Ship's Log</a></li>
+        <li><a href="atlas.html">Atlas</a></li>
+        <li><a href="mission.html">Mission</a></li>
+        <li><a href="tag.html">Tags</a></li>
+      </ul>
+    </nav>
+
+    <nav class="k2-footer-col" aria-label="Journal">
+      <h2 class="k2-footer-h">In the journal</h2>
+      <ul class="k2-footer-list">
+        <li><a href="journal.html">All entries</a></li>
+      </ul>
+    </nav>
+
+    <nav class="k2-footer-col" aria-label="Contact and subscription">
+      <h2 class="k2-footer-h">Contact</h2>
+      <ul class="k2-footer-list">
+        <li><a href="#">RSS</a></li>
+        <li><a href="#">Telegram</a></li>
+        <li><a href="https://github.com/DenisLoza" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="k2-footer-bottom">
+    <div class="k2-footer-bottom-inner">
+      <span>© 2026 K2DevOps · Denis Loza · "On guard for the galaxy"</span>
+      <a class="k2-footer-top" href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../theme/k2ops/assets/k2.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# секреты и локальное состояние — никогда в репозиторий
+.env
+.env.*
+!.env.example
+wp-config.php
+*.sql
+*.sql.gz
+*.dump
+*.pem
+*.key
+id_rsa
+id_ed25519
+.htpasswd
+
+# системный мусор
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+node_modules/
+
+# локальные бэкапы и пакеты
+backups/
+*.tar.gz
+*.zip

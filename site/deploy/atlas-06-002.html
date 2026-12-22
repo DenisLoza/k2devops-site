@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K2DevOps · Бортовой журнал · 06-002</title>
+<link rel="icon" type="image/svg+xml" href="../brand/k2ops-orby-mark.svg">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon-180.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../theme/k2ops/assets/k2-site.css">
+</head>
+<body class="k2-body">
+
+<header class="k2-header">
+  <div class="k2-header-inner">
+    <a class="k2-brand" href="index.html"><img class="k2-brand-logo" src="../brand/k2ops-orby-mark.svg" alt="K2DevOps" width="38" height="38"><b class="k2-brand-name">K2<i class="k2-brand-accent">DevOps</i></b></a>
+    <nav class="k2-nav">
+      <a class="k2-nav-link" href="index.html">Орбита</a>
+      <a class="k2-nav-link k2-nav-link-current" href="journal.html">Бортовой журнал</a>
+      <a class="k2-nav-link" href="atlas.html">Атлас</a>
+      <a class="k2-nav-link" href="mission.html">Миссия</a>
+    </nav>
+    <button class="k2-burger" id="k2-burger" type="button" aria-label="меню" aria-expanded="false" aria-controls="k2-mobile-nav"><span class="k2-burger-line"></span></button>
+  </div>
+
+  <div class="k2-mobile-nav" id="k2-mobile-nav">
+    <a class="k2-mobile-nav-link" href="index.html">Орбита</a>
+    <a class="k2-mobile-nav-link" href="journal.html">Бортовой журнал</a>
+    <a class="k2-mobile-nav-link" href="atlas.html">Атлас</a>
+    <a class="k2-mobile-nav-link" href="mission.html">Миссия</a>
+  </div>
+</header>
+
+<div class="k2-crumbs">
+  <a class="k2-crumbs-link" href="index.html">Главная</a><span class="k2-crumbs-separator">/</span><a class="k2-crumbs-link" href="journal.html">Бортовой журнал</a><span class="k2-crumbs-separator">/</span>06-002</div>
+
+<main class="k2-main k2-article">
+  <div class="k2-format" data-sec="1" data-rubric="success">Бортовой журнал · 06-002 · этап 06 Production · Success</div>
+  <h1>06-002 — PageSpeed 58 → 100: четыре виновника, которых я искал по очереди</h1>
+  <p class="k2-lede">Четыре отчёта PageSpeed — и каждый раз новый виновник: картинки, nginx, мой же скрипт и 186 КБ аналитики, которых я не видел.</p>
+  <div class="k2-meta">
+    <span class="k2-meta-day">06-002</span>
+    <span class="k2-meta-sep" aria-hidden="true">·</span>
+    <span class="k2-meta-info">~6 мин</span>
+    <span class="k2-meta-status k2-meta-status-level" title="Уровень: мидлу — нужен базовый опыт"><i class="k2-meta-dot" aria-hidden="true"></i>мидлу</span>
+    <span class="k2-meta-tags">
+      <a class="k2-hashtag" href="tag.html?tag=performance">#performance</a>
+      <a class="k2-hashtag" href="tag.html?tag=nginx">#nginx</a>
+      <a class="k2-hashtag" href="tag.html?tag=wordpress">#wordpress</a>
+    </span>
+  </div>
+<h2>Событие</h2>
+<p>Открыл сайт в PageSpeed Insights с телефона — <strong>58 из 100</strong>. В отчёте красным: <strong>LCP 13,9 с</strong>. Текст на экране при этом был виден почти сразу — 14 секунд это оценка симулятора медленного интернета (Slow 4G): когда главный блок «дозреет». Но Google смотрит именно на эти числа.</p>
+<p>Сайт лёгкий, картинок почти нет — откуда? Виновников оказалось четыре, и каждый находился только после того, как убирал предыдущего: картинки, nginx, собственный скрипт и 186 КБ чужой аналитики.</p>
+<h2>Критичность</h2>
+<p>Средняя. Сайт работал, данные целы. Но на медленном соединении Google считал страницу тяжёлой, а оценки скорости (Core Web Vitals — три метрики из отчёта) влияют на позиции в поиске. Правки — в своих файлах, всё обратимо.</p>
+<h2>Что понадобится</h2>
+<ul>
+<li>доступ к серверу по SSH (nginx + WordPress) и <code>curl</code>;</li>
+<li>PageSpeed Insights — открывается в браузере, ставить ничего не нужно;</li>
+<li>для картинок — <code>cwebp</code> или Python с Pillow;</li>
+<li>полчаса-час времени.</li>
+</ul>
+<h2>Шаги</h2>
+<p><strong>1. Спросите сервер, что он отдаёт.</strong> Две команды показывают главное:</p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div><pre class="k2-code-pre">curl -sI https://k2ops.example/ | head -1
+curl -sI -H 'Accept-Encoding: gzip' https://k2ops.example/wp-content/themes/k2ops/assets/k2-site.css | grep -i content-encoding
+</pre></div>
+<p>Первая строка <code>HTTP/1.1</code> вместо <code>HTTP/2</code> — сервер не умеет новый протокол. Пусто во второй команде — стили уходят без сжатия. У меня было и то, и другое.</p>
+<p>Тяжёлые картинки видны в отчёте (блок «Improve image delivery») или через <code>curl</code>:</p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div><pre class="k2-code-pre">curl -s https://k2ops.example/ | grep -oE 'src=&quot;[^&quot;]+\.(png|jpe?g|webp)&quot;' | sort -u
+</pre></div>
+<p>У меня нашлась картинка <strong>1,85 МБ</strong>, которая на экране занимает 200 пикселей — и скачивалась даже на телефоне, где её вообще не показывают. Пережал в WebP и уменьшил:</p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div><pre class="k2-code-pre">cwebp -q 82 -resize 400 400 main-hero-2048.png -o main-hero-400.webp
+</pre></div>
+<p>Результат: 1,85 МБ → <strong>13 КБ</strong>, картинка Orby 261 КБ → <strong>15 КБ</strong>. Плюс <code>loading="lazy"</code> у скрытого на телефоне рисунка — теперь он там не скачивается вовсе.</p>
+<p><strong>2. Включите сжатие и HTTP/2 в nginx.</strong> Добавьте типы для сжатия (если их ещё нет):</p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">nginx</span></div><pre class="k2-code-pre">gzip on;
+gzip_types text/css application/javascript image/svg+xml application/json;
+</pre></div>
+<p>и <code>http2</code> в строку про 443 в конфиге сайта:</p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">nginx</span></div><pre class="k2-code-pre">listen 443 ssl http2;
+</pre></div>
+<p>Проверить и применить:</p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div><pre class="k2-code-pre">sudo nginx -t &amp;&amp; sudo systemctl reload nginx
+</pre></div>
+<p>Две грабли: <code>gzip on;</code> уже был в главном конфиге — дубль уронил <code>nginx -t</code> (делайте копию конфига до правки); строка <code>listen 443 ssl; # managed by Certbot</code> не поддавалась замене из-за комментария в конце — <code>http2</code> ставьте перед точкой с запятой. После правки: стили 66 → 16 КБ, оценка <strong>64</strong>.</p>
+<p><strong>3. Свой скрипт тоже может тормозить.</strong> Вырос другой показатель — TBT (сколько страница не отвечает, пока её код занят): 550 → <strong>1 380 мс</strong>. В отчёте видно виновника — аудит «Reduce JavaScript execution time» — им оказался мой <code>k2.js</code>: при загрузке он 13 500 раз спрашивал у браузера точку на дуге. Заменил перебор на формулу — 0,6 мс вместо 184. TBT 50, оценка <strong>89</strong>.</p>
+<p>Как искать у себя: тот же аудит в отчёте или DevTools → Performance — показывает файл и время.</p>
+<p><strong>4. Виновник, которого не видно: 186 КБ аналитики.</strong> Осталось 11 баллов; в разбивке LCP — «3,1 с до первого байта», хотя сервер отвечает за 0,3 с. Причина: для текста в оценку попадает <strong>всё</strong>, что успело скачаться до него. В списке — <code>gtag/js</code> от плагина аналитики: <strong>186 КБ</strong>, больше всего остального сайта вместе. Как посмотреть у себя:</p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div><pre class="k2-code-pre">curl -s https://k2ops.example/ | grep -oE '&lt;script[^&gt;]+src=&quot;[^&quot;]+&quot;'
+</pre></div>
+<p>или вкладка Network в DevTools, сортировка по Size. Что сделал: настройки аналитики оставил в <code>&lt;head&gt;</code>, а сам <code>gtag/js</code> подключается после первого действия читателя или через 3,5 с после загрузки:</p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">html</span></div><pre class="k2-code-pre">&lt;script&gt;
+(function () {
+  var loaded = false;
+  function load() {
+    if (loaded) return; loaded = true;
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX';
+    document.head.appendChild(s);
+  }
+  ['scroll','keydown','pointerdown','touchstart'].forEach(function (e) {
+    window.addEventListener(e, load, { once: true, passive: true });
+  });
+  window.addEventListener('load', function () { setTimeout(load, 3500); });
+})();
+&lt;/script&gt;
+</pre></div>
+<p>Проверка: в Network до прокрутки запросов к googletagmanager.com нет, после — есть, ошибок в консоли нет. Отчёт — <strong>100</strong>.</p>
+<h2>Результат</h2>
+<table class="k2-proofs">
+<thead>
+<tr>
+<th>Что проверял (телефон)</th>
+<th>Было</th>
+<th>Стало</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Оценка PageSpeed</td>
+<td>58</td>
+<td><strong>100</strong></td>
+</tr>
+<tr>
+<td>Главный блок готов (LCP)</td>
+<td>13,9 с</td>
+<td>1,7 с</td>
+</tr>
+<tr>
+<td>Первая отрисовка</td>
+<td>2,2 с</td>
+<td>1,1 с</td>
+</tr>
+<tr>
+<td>Паузы из-за кода (TBT)</td>
+<td>550 мс</td>
+<td>0 мс</td>
+</tr>
+<tr>
+<td>Вес страницы</td>
+<td>~2,4 МБ</td>
+<td><strong>~150 КБ</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Четыре проверки, которые стоит сделать на любом сайте: HTTP/2, <code>content-encoding: gzip</code>, размеры картинок, вес чужих скриптов.</li>
+<li>Главный вывод: чинить по одному и мерить заново — виновник каждый раз новый. И верить отчёту: цифры сами подсказывают, куда смотреть.</li>
+</ul>
+  <p class="k2-tags-row"><a class="k2-hashtag" href="tag.html?tag=performance">#performance</a>
+      <a class="k2-hashtag" href="tag.html?tag=nginx">#nginx</a>
+      <a class="k2-hashtag" href="tag.html?tag=wordpress">#wordpress</a></p>
+</main>
+
+<footer class="k2-footer">
+  <div class="k2-footer-inner">
+    <div class="k2-footer-brand">
+      <a class="k2-footer-logo" href="index.html" aria-label="K2DevOps — на главную">
+        <img src="../brand/k2ops-orby-mark.svg" alt="" width="36" height="36">
+        <b class="k2-footer-name">K2<i>DevOps</i></b>
+      </a>
+      <p class="k2-footer-tagline">Маршрут инженера. Пишу о том, что проверил сам.</p>
+      <p class="k2-footer-note">открытый путь: без регистрации и расписания</p>
+    </div>
+
+    <nav class="k2-footer-col" aria-label="Разделы сайта">
+      <h2 class="k2-footer-h">Разделы</h2>
+      <ul class="k2-footer-list">
+        <li><a href="index.html">Орбита</a></li>
+        <li><a href="journal.html">Бортовой журнал</a></li>
+        <li><a href="atlas.html">Атлас</a></li>
+        <li><a href="mission.html">Миссия</a></li>
+        <li><a href="tag.html">Теги</a></li>
+      </ul>
+    </nav>
+
+    <nav class="k2-footer-col" aria-label="Журнал">
+      <h2 class="k2-footer-h">В журнале</h2>
+      <ul class="k2-footer-list">
+        <li><a href="journal.html">Все записи</a></li>
+      </ul>
+    </nav>
+
+    <nav class="k2-footer-col" aria-label="Связь и подписка">
+      <h2 class="k2-footer-h">Связь</h2>
+      <ul class="k2-footer-list">
+        <li><a href="#">RSS</a></li>
+        <li><a href="#">Telegram</a></li>
+        <li><a href="https://github.com/DenisLoza" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="k2-footer-bottom">
+    <div class="k2-footer-bottom-inner">
+      <span>© 2026 K2DevOps · Denis Loza · «На страже галактики»</span>
+      <a class="k2-footer-top" href="#top">Наверх ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../theme/k2ops/assets/k2.js"></script>
+</body>
+</html>

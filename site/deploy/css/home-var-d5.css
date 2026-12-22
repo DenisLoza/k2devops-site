@@ -1,0 +1,496 @@
+/* Вариант D5 — орбита-переключатель ПЕРЕЕХАЛА В HERO: справа вместо
+   статичной картинки — интерактивная сфера с орбитой и узлами; панель этапа — ниже.
+   База: D4. Макет, не продакшн.
+
+   Оригинальный комментарий D4:
+   Вариант D4 — «Орбита-переключатель»: эллиптическая орбита вокруг Orby,
+   6 кликабельных узлов, панель этапа справа переключается мгновенно (без скролла).
+   База: D1. Макет, не продакшн.
+
+   Оригинальный комментарий D1:
+   Вариант D1 — «Маршрут + Orby» с приёмами DESIGN.md (getdesign.md):
+   лестница поверхностей (Raycast), полупрозрачные hairline-рамки (Resend),
+   display-шкала заголовка (ClickHouse), ритм секций 96px, stat-числа.
+   База: home-var-c3.css. Это макет для сравнения — не продакшн.
+
+   Оригинальный комментарий C3:
+   Вариант C3 «Маршрут + Orby» — финальная сборка концепции C2:
+   линия этапов с иконками, панель «что внутри», сфера Orby как визуальный якорь,
+   вопросы от наставника в каждом этапе, живые записи с эмоциями персонажа.
+
+   Активы: site/brand/mascot-emotions/*.png (прозрачный фон),
+           site/brand/icons/*.svg (встроены инлайн — берут цвет из currentColor). */
+
+:root{
+  /* поверхность: 3 ступени вместо двух (canvas #0B0C0E — из токенов темы) */
+  --k2-s1:#111318;      /* вложенные блоки, строки ссылок */
+  --k2-s2:#16181D;      /* карточки, панели */
+  --k2-s3:#1C2027;      /* приподнятые вложенные элементы */
+  /* рамки полупрозрачные — читаются ровно на любой ступени */
+  --k2-hairline:rgba(255,255,255,.07);
+  --k2-hairline-strong:rgba(255,255,255,.13);
+  --k2-space-section:96px;
+}
+
+.k2-guide-page{max-width:1140px;margin:0 auto;padding:0 24px 80px}
+
+/* ---------- hero: текст + сфера ---------- */
+.k2-guide-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;
+  padding:52px 0 34px}
+.k2-guide-hero-text{max-width:600px}
+.k2-guide-kicker{font-family:var(--k2-font-mono);font-size:11.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--k2-muted);margin:0 0 18px}
+.k2-guide-title{font-family:var(--k2-font-mono);font-size:clamp(27px,3.4vw,42px);line-height:1.16;
+  letter-spacing:-.03em;color:#fff;margin:0 0 18px;font-weight:700;max-width:620px}
+.k2-guide-lede{font-size:17px;line-height:1.62;color:var(--k2-muted);margin:0 0 18px;max-width:560px}
+.k2-guide-note{display:flex;align-items:center;gap:9px;font-family:var(--k2-font-mono);
+  font-size:11.5px;color:var(--k2-muted);margin:0}
+.k2-guide-note-dot{width:7px;height:7px;border-radius:50%;background:var(--k2-green);
+  box-shadow:0 0 10px rgba(62,155,106,.8);flex:0 0 auto}
+
+/* stat-числа: крупное золотое число + подпись (приём ClickHouse) */
+.k2-stats{display:flex;gap:36px;margin:30px 0 0;padding-top:22px;
+  border-top:1px solid var(--k2-hairline)}
+.k2-stat{display:flex;flex-direction:column;gap:4px}
+.k2-stat-num{font-family:var(--k2-font-mono);font-size:30px;font-weight:700;line-height:1;
+  letter-spacing:-.02em;color:var(--k2-gold-light)}
+.k2-stat-label{font-family:var(--k2-font-mono);font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--k2-muted)}
+
+/* сцена со сферой: кольца + точка на орбите */
+.k2-orb-scene{position:relative;height:400px;display:flex;align-items:center;justify-content:center}
+.k2-orb-img{width:min(400px,92%);height:auto;position:relative;z-index:2;
+  filter:drop-shadow(0 28px 55px rgba(0,0,0,.65));
+  mix-blend-mode:lighten}   /* чёрный фон рендера растворяется на тёмной странице */
+.k2-orbit{position:absolute;border:1px dashed rgba(201,162,39,.28);border-radius:50%;z-index:1}
+.k2-orbit-1{width:360px;height:360px}
+.k2-orbit-2{width:460px;height:300px;transform:rotate(22deg)}
+.k2-orbit-3{width:300px;height:440px;transform:rotate(-14deg);z-index:0}
+
+/* маленькая точка, идущая по орбите */
+.k2-orbit-run{position:absolute;width:360px;height:360px;z-index:1;
+  animation:k2-orbit-spin 26s linear infinite}
+.k2-orbit-run i{position:absolute;top:-4px;left:calc(50% - 4px);width:8px;height:8px;border-radius:50%;
+  background:var(--k2-gold);box-shadow:0 0 14px rgba(201,162,39,.9)}
+@keyframes k2-orbit-spin{to{transform:rotate(360deg)}}
+
+.k2-orb-caption{position:absolute;bottom:2px;right:6px;font-family:var(--k2-font-mono);
+  font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--k2-muted);opacity:.75}
+
+/* ---------- линия этапов ---------- */
+.k2-route{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;
+  padding:64px 0 8px;margin:0 0 6px}
+.k2-route-line{position:absolute;left:4%;right:4%;top:47px;height:2px;background:var(--k2-steel-light)}
+.k2-stop{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;
+  background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;
+  text-align:center;transition:transform .16s ease}
+.k2-stop-node{width:13px;height:13px;border-radius:50%;background:var(--k2-black);
+  border:2px solid var(--k2-steel-light);position:relative;z-index:1;transition:all .18s ease}
+.k2-stop-icon{width:20px;height:20px;color:#8A9099;margin-top:6px;transition:color .18s ease}
+.k2-stop-num{font-family:var(--k2-font-mono);font-size:10px;color:var(--k2-muted)}
+.k2-stop-name{font-family:var(--k2-font-mono);font-size:13px;color:var(--k2-text)}
+.k2-stop-sub{font-family:var(--k2-font-mono);font-size:9.5px;color:var(--k2-muted)}
+.k2-stop:hover .k2-stop-node{border-color:var(--k2-gold)}
+.k2-stop:hover .k2-stop-icon,.k2-stop:hover .k2-stop-name{color:var(--k2-gold-light)}
+.k2-stop-active .k2-stop-node{background:var(--k2-gold);border-color:var(--k2-gold);
+  box-shadow:0 0 0 6px rgba(201,162,39,.14)}
+.k2-stop-active .k2-stop-icon,.k2-stop-active .k2-stop-name{color:var(--k2-gold-light)}
+.k2-stop-active .k2-stop-sub{color:var(--k2-gold)}
+
+/* ---------- панель этапа ---------- */
+.k2-guide-panels{margin:24px 0 var(--k2-space-section)}
+.k2-guide-panel{background:var(--k2-s2);border:1px solid var(--k2-hairline);
+  border-radius:12px;padding:24px 26px;border-top:2px solid var(--k2-gold)}
+.k2-guide-panel + .k2-guide-panel{margin-top:16px}
+.k2-panel-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.k2-panel-icon{width:26px;height:26px;color:var(--k2-gold);flex:0 0 auto}
+.k2-guide-h{font-family:var(--k2-font-mono);font-size:19px;color:#fff;margin:0;font-weight:700}
+.k2-guide-p{font-size:15.5px;line-height:1.6;color:var(--k2-muted);margin:0 0 16px;max-width:680px}
+.k2-guide-topics{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 18px}
+.k2-guide-topics li{font-family:var(--k2-font-mono);font-size:11.5px;color:#CFCCC4;
+  border:1px solid var(--k2-hairline-strong);border-radius:999px;padding:4px 11px}
+.k2-guide-links{display:grid;gap:1px;background:var(--k2-hairline);border:1px solid var(--k2-hairline);
+  border-radius:10px;overflow:hidden}
+.k2-guide-link{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  background:var(--k2-s1);padding:12px 16px;color:var(--k2-text);font-size:14.5px;
+  transition:background .16s ease,color .16s ease}
+.k2-guide-link:hover, .k2-guide-link:hover span{color:var(--k2-gold-light);text-decoration:none}
+.k2-guide-link:hover{animation:k2-guide-nudge .42s cubic-bezier(.3,.7,.3,1)}
+@keyframes k2-guide-nudge{0%{transform:translateX(0)}35%{transform:translateX(8px)}100%{transform:translateX(0)}}
+.k2-guide-link span{font-family:var(--k2-font-mono);font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--k2-muted);white-space:nowrap}
+
+/* вопрос от Orby внутри этапа */
+.k2-orby-ask{display:flex;align-items:center;gap:16px;margin-top:18px;padding-top:16px;
+  border-top:1px dashed var(--k2-steel-light)}
+.k2-orby-img{width:88px;height:auto;flex:0 0 auto;opacity:.95;mix-blend-mode:lighten}
+.k2-orby-text{margin:0;font-size:14px;line-height:1.55;color:var(--k2-muted)}
+.k2-orby-text b{color:var(--k2-gold);font-weight:600}
+
+/* JS-режим: один этап за раз */
+.k2-guide-js .k2-guide-panels{min-height:200px}
+.k2-guide-js .k2-guide-panel{display:none}
+.k2-guide-js .k2-guide-panel + .k2-guide-panel{margin-top:0}
+.k2-guide-js .k2-guide-panel-active{display:block;animation:k2-fade .22s ease}
+@keyframes k2-fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* prefers-reduced-motion: не глушим — у владельца в Windows эффекты анимации отключены, анимации нужны */
+
+/* ---------- из журнала ---------- */
+.k2-journal{border-top:1px solid var(--k2-hairline);padding-top:64px}
+.k2-journal-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+.k2-journal-title{font-family:var(--k2-font-mono);font-size:12px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--k2-muted);margin:0;font-weight:400}
+.k2-journal-all{font-family:var(--k2-font-mono);font-size:12px;color:var(--k2-gold-light)}
+.k2-journal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.k2-jcard{position:relative;display:flex;flex-direction:column;gap:8px;padding:20px 96px 20px 20px;
+  background:var(--k2-s2);border:1px solid var(--k2-hairline);border-radius:12px;
+  color:var(--k2-text);transition:border-color .16s ease,transform .16s ease}
+.k2-jcard:hover{border-color:var(--k2-gold);transform:translateY(-3px);text-decoration:none}
+.k2-jcard-img{width:68px;height:68px;object-fit:contain;border-radius:10px;background:rgba(255,255,255,.03)}
+.k2-jcard:hover .k2-jcard-img{transform:scale(1.06) rotate(-3deg)}
+.k2-jcard-tag{font-family:var(--k2-font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.k2-jcard-tag-alert{color:#E08580}
+.k2-jcard-tag-check{color:#8FD3B0}
+.k2-jcard-tag-spin{color:var(--k2-gold-light)}
+.k2-jcard-name{font-size:16px;line-height:1.4;color:#fff}
+.k2-jcard-text{font-size:13.5px;line-height:1.55;color:var(--k2-muted);margin-top:auto}
+
+/* ---------- cta ---------- */
+.k2-guide-cta{display:flex;gap:24px;align-items:center;justify-content:space-between;
+  margin-top:46px;padding:22px 24px;background:var(--k2-s2);
+  border:1px solid var(--k2-hairline);border-left:3px solid var(--k2-gold);border-radius:12px}
+.k2-guide-cta-title{font-family:var(--k2-font-mono);font-size:16px;color:#fff;margin:0 0 4px}
+.k2-guide-cta-text{margin:0;color:var(--k2-muted);font-size:14.5px;max-width:560px}
+.k2-btn-solid{font-family:var(--k2-font-mono);font-size:13px;padding:11px 20px;border-radius:8px;
+  background:var(--k2-gold);color:#0B0C0E;font-weight:700;white-space:nowrap;transition:background .16s}
+.k2-btn-solid:hover{background:var(--k2-gold-light);text-decoration:none}
+
+/* ---------- мобильный ---------- */
+@media (max-width:860px){
+  .k2-guide-page{padding:0 18px 60px}
+  .k2-guide-hero{grid-template-columns:1fr;gap:12px;padding:34px 0 20px}
+  .k2-orb-scene{height:270px;order:-1}
+  .k2-orb-img{width:min(260px,80%)}
+  .k2-orbit-1,.k2-orbit-run{width:250px;height:250px}
+  .k2-orbit-2{width:300px;height:200px}
+  .k2-orbit-3{width:200px;height:300px}
+  .k2-orb-caption{display:none}
+  .k2-route{grid-template-columns:repeat(3,1fr);row-gap:20px;padding:24px 0 4px}
+  .k2-route-line{display:none}
+  .k2-stop{align-items:flex-start;text-align:left}
+  .k2-guide-panel{padding:20px}
+  .k2-guide-link{flex-direction:column;gap:4px}
+  .k2-orby-ask{flex-direction:column;align-items:flex-start;gap:8px}
+  .k2-orby-img{width:72px}
+  .k2-journal-grid{grid-template-columns:1fr}
+  .k2-jcard{padding-right:20px}
+  .k2-jcard-img{width:56px;opacity:.85}
+  .k2-guide-cta{flex-direction:column;align-items:flex-start}
+}
+
+/* ---------- code-window (используем .k2-code* из темы) ---------- */
+.k2-guide-panel .k2-code{margin:4px 0 18px;border-color:var(--k2-hairline);
+  background:#0E1013;border-radius:10px}
+.k2-guide-panel .k2-code-bar{border-bottom-color:var(--k2-hairline)}
+.k2-guide-panel .k2-code-pre{max-width:100%}
+
+/* мобильный: stat-числа в ряд не влезают — столбиком */
+@media (max-width:860px){
+  .k2-stats{gap:18px;flex-wrap:wrap}
+  .k2-stat-num{font-size:24px}
+}
+
+/* ==========================================================================
+   D4 — ОРБИТА-ПЕРЕКЛЮЧАТЕЛЬ
+   Слева — эллипс-орбита вокруг сферы, 6 узлов с подписями (клик = переход);
+   справа — панель выбранного этапа. Прямое переключение, без скролла.
+   Пройденный путь (дуга от узла 1 к активному) закрашивается золотом.
+   ========================================================================== */
+.k2-orbstage{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:52px;
+  align-items:center;margin:8px 0 var(--k2-space-section)}
+.k2-orbstage-visual{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
+.k2-orbstage-dial{position:relative;width:100%;aspect-ratio:1}
+.k2-orbstage-glow{position:absolute;inset:14%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 50% 45%, rgba(201,162,39,.12), rgba(201,162,39,.03) 48%, transparent 66%);
+  filter:blur(12px)}
+.k2-orbit-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.k2-orbstage-orb{position:absolute;left:50%;top:50%;width:43%;height:auto;transform:translate(-50%,-50%);
+  mix-blend-mode:lighten;pointer-events:none}
+
+/* трек и пройденная дуга */
+.k2-orbit-track{fill:none;stroke:rgba(255,255,255,.10);stroke-width:1;stroke-dasharray:2 7}
+.k2-orbit-progress{fill:none;stroke:var(--k2-gold);stroke-width:2.4;stroke-linecap:round;
+  stroke-dasharray:100;stroke-dashoffset:100;
+  transition:stroke-dashoffset .45s cubic-bezier(.2,.7,.2,1)}
+
+/* узлы */
+.k2-onode{cursor:pointer;outline:none}
+.k2-onode-hit{fill:transparent}
+.k2-onode-dot{fill:#0B0C0E;stroke:rgba(201,162,39,.5);stroke-width:1.5;
+  transition:fill .25s,stroke .25s}
+.k2-onode-num{font-family:var(--k2-font-mono);font-size:8.5px;fill:var(--k2-muted);pointer-events:none;
+  user-select:none;transition:fill .25s}
+.k2-onode:hover .k2-onode-dot,.k2-onode:focus-visible .k2-onode-dot{stroke:var(--k2-gold-light)}
+.k2-onode.is-done .k2-onode-dot{fill:rgba(201,162,39,.22);stroke:var(--k2-gold)}
+.k2-onode.is-active .k2-onode-dot{fill:var(--k2-gold);stroke:var(--k2-gold-light);stroke-width:1.8}
+.k2-onode.is-active .k2-onode-num{fill:#0B0C0E;font-weight:700}
+.k2-onode:focus-visible .k2-onode-dot{stroke-width:2.4}
+
+/* подписи этапов */
+.k2-otag{font-family:var(--k2-font-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;
+  fill:var(--k2-muted);pointer-events:none;user-select:none;transition:fill .25s}
+.k2-otag.is-active{fill:var(--k2-gold-light);font-weight:700}
+
+/* показания под орбитой */
+.k2-orbstage-readout{display:flex;align-items:baseline;gap:8px;font-family:var(--k2-font-mono)}
+.k2-orbstage-readout b{font-size:24px;font-weight:700;line-height:1;color:#fff;letter-spacing:-.02em}
+.k2-orbstage-readout i{font-style:normal;font-size:12px;color:var(--k2-muted)}
+.k2-orbstage-readout span{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--k2-gold-light);margin-left:6px}
+
+/* панель этапа справа */
+.k2-orbstage .k2-guide-panels{margin:0}
+.k2-orbstage .k2-guide-js .k2-guide-panels{min-height:0}
+.k2-orbstage .k2-guide-panel{animation:none}
+.k2-orbstage .k2-guide-js .k2-guide-panel-active{animation:k2-fade .28s cubic-bezier(.2,.7,.2,1)}
+
+/* чипы для мобильного (на десктопе не нужны — узлы и подписи видны) */
+
+@media (max-width:960px){
+  .k2-orbstage{grid-template-columns:1fr;gap:18px}
+  .k2-orbstage-dial{max-width:360px;margin:0 auto}
+  .k2-otag{display:none}            /* подписи у эллипса на узком экране налезают */
+  .k2-orbstage-visual{order:0}
+}
+
+/* ==========================================================================
+   D5 — ОРБИТА В HERO
+   ========================================================================== */
+/* колонки: текст свободнее, орбита уже и ближе к правому краю — подписи не липнут к лиду */
+@media (min-width:861px){
+  .k2-guide-hero{grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:56px}
+  .k2-guide-hero .k2-orbstage-visual{width:100%;align-items:flex-end}
+  .k2-guide-hero .k2-orbstage-dial{max-width:400px;margin-left:auto}
+}
+.k2-orbstage-caption{font-family:var(--k2-font-mono);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--k2-muted);opacity:.75}
+
+/* секция под hero: чипы + панель (flex-колонка, чтобы order:-1 работал на мобильном) */
+.k2-orbstage{display:flex;flex-direction:column;margin:0 0 var(--k2-space-section)}
+
+@media (max-width:960px){
+  .k2-guide-hero .k2-orbstage-dial{max-width:min(360px,86vw)}
+}
+
+/* подписи орбиты: узел → текст ближе (меньше вынос за эллипс) */
+.k2-otag{letter-spacing:.04em}
+
+/* окно орбиты стало меньше (460→400), поэтому подписи и цифры в SVG крупнее —
+   иначе на экране они ~8px и не читаются */
+.k2-otag{font-size:12px}
+.k2-onode-num{font-size:10px}
+.k2-onode-dot{stroke-width:1.8}
+
+/* ==========================================================================
+   D5 — подсказки, что узлы орбиты кликабельны
+   1) «спутник» медленно идёт по эллипсу (JS, rAF);
+   2) активный узел мягко пульсирует (halo);
+   3) при наведении узел увеличивается, подпись загорается золотом.
+   ========================================================================== */
+.k2-comet-glow{fill:url(#k2-comet-grad)}
+.k2-comet-core{fill:#FFF3C4}
+.k2-comet-dot{fill:var(--k2-gold-light)}
+/* узел, мимо которого пролетает комета, на миг вспыхивает */
+.k2-onode.is-passing .k2-onode-dot{fill:rgba(201,162,39,.55);stroke:#FFF3C4}
+.k2-otag.is-passing{fill:#FFF3C4}
+
+.k2-onode-dot,.k2-onode-halo{transform-box:fill-box;transform-origin:center}
+.k2-onode-halo{fill:none;stroke:var(--k2-gold);stroke-width:1.2;opacity:0;pointer-events:none}
+.k2-onode.is-active .k2-onode-halo{animation:k2-orb-halo 2.6s ease-out infinite}
+@keyframes k2-orb-halo{
+  0%{transform:scale(1);opacity:.55}
+  70%{transform:scale(2.3);opacity:0}
+  100%{transform:scale(2.3);opacity:0}
+}
+.k2-onode:hover .k2-onode-dot{transform:scale(1.28)}
+.k2-onode-dot{transition:fill .25s,stroke .25s,transform .18s}
+
+/* наведение на узел подсвечивает его подпись (узлы идут раньше подписей в SVG) */
+.k2-onode[data-node="1"]:hover ~ .k2-otag[data-tag="1"]
+.k2-onode[data-node="2"]:hover ~ .k2-otag[data-tag="2"]
+.k2-onode[data-node="3"]:hover ~ .k2-otag[data-tag="3"]
+.k2-onode[data-node="4"]:hover ~ .k2-otag[data-tag="4"]
+.k2-onode[data-node="5"]:hover ~ .k2-otag[data-tag="5"]
+.k2-onode[data-node="6"]:hover ~ .k2-otag[data-tag="6"]{fill:var(--k2-gold-light)}
+
+/* prefers-reduced-motion: в этом макете не глушим — у владельца в Windows отключены эффекты анимации */
+
+/* трек орбиты: на уменьшенном окне (400/520) 1px и .10 почти не видно — усиливаем */
+.k2-orbit-track{stroke:rgba(255,255,255,.20);stroke-width:1.2;stroke-dasharray:1.5 7}
+
+/* ==========================================================================
+   D5: линейная линия этапов в hero (дубль навигации к орбите)
+   Колонка уже (≈600px), поэтому мельче шрифты/иконки и линия ставится по центру узлов.
+   ========================================================================== */
+@media (min-width:861px){
+  .k2-guide-hero .k2-route{padding:26px 0 0;margin:22px 0 0;border-top:1px solid var(--k2-hairline);gap:2px}
+  .k2-guide-hero .k2-route-line{top:30px;left:2%;right:2%}
+  .k2-guide-hero .k2-stop{gap:2px}
+  .k2-guide-hero .k2-stop-node{width:11px;height:11px}
+  .k2-guide-hero .k2-stop-icon{width:16px;height:16px;margin-top:5px}
+  .k2-guide-hero .k2-stop-num{font-size:9px}
+  .k2-guide-hero .k2-stop-name{font-size:11px;line-height:1.15}
+  .k2-guide-hero .k2-stop-sub{font-size:8px;line-height:1.15;min-height:18px}
+}
+@media (max-width:860px){
+  .k2-guide-hero .k2-route{padding:14px 0 0;margin:14px 0 0;border-top:1px solid var(--k2-hairline);row-gap:14px}
+  .k2-guide-hero .k2-route-line{display:none}
+  .k2-guide-hero .k2-stop{align-items:flex-start;text-align:left}
+}
+
+/* ==========================================================================
+   D5 — ФУТЕР (современный: 4 колонки, нижняя полоса, доступность)
+   Переопределяет .k2-footer из темы (файл подключается после k2-site.css).
+   ========================================================================== */
+.k2-footer{background:var(--k2-footer);border-top:1px solid var(--k2-hairline);padding:56px 0 0;
+  color:var(--k2-text);font-size:13.5px}
+.k2-footer-inner{max-width:var(--k2-shell);margin:0 auto;padding:0 24px;display:grid;
+  grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;align-items:start}
+
+/* бренд */
+.k2-footer-logo{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.k2-footer-logo img{width:36px;height:36px;border-radius:9px;display:block}
+.k2-footer-name{font-family:var(--k2-font-mono);font-size:16px;letter-spacing:-.01em}
+.k2-footer-name i{font-style:normal;color:var(--k2-gold)}
+.k2-footer-tagline{margin:14px 0 8px;font-size:13px;line-height:1.55;color:var(--k2-muted);max-width:280px}
+.k2-footer-note{margin:0;display:flex;align-items:center;gap:8px;font-family:var(--k2-font-mono);
+  font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--k2-muted);opacity:.85}
+.k2-footer-note::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--k2-green);
+  box-shadow:0 0 8px rgba(62,155,106,.8);flex:0 0 auto}
+
+/* колонки */
+.k2-footer-h{margin:0 0 12px;font-family:var(--k2-font-mono);font-size:10.5px;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--k2-muted)}
+.k2-footer-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.k2-footer-list a{color:var(--k2-text);font-size:13.5px;text-decoration:none;transition:color .15s ease}
+.k2-footer-list a:hover{color:var(--k2-gold-light)}
+
+/* нижняя полоса */
+.k2-footer-bottom{margin-top:40px;border-top:1px solid var(--k2-hairline)}
+.k2-footer-bottom-inner{max-width:var(--k2-shell);margin:0 auto;padding:16px 24px;display:flex;
+  justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  font-family:var(--k2-font-mono);font-size:11.5px;color:var(--k2-muted)}
+.k2-footer-top{color:var(--k2-gold-light);text-decoration:none;white-space:nowrap}
+.k2-footer-top:hover{text-decoration:underline}
+
+/* доступность: видимый фокус для клавиатуры */
+.k2-footer a:focus-visible{outline:2px solid var(--k2-gold);outline-offset:3px;border-radius:2px}
+
+@media (max-width:860px){
+  /* компактный футер: 3 колонки ссылок в один ряд, меньше отступы */
+  .k2-footer{padding-top:32px}
+  .k2-footer-inner{grid-template-columns:1.15fr 1fr .85fr;gap:16px 12px}
+  .k2-footer-brand{grid-column:1 / -1}
+  .k2-footer-tagline{margin:10px 0 6px;font-size:12.5px;line-height:1.45}
+  .k2-footer-note{font-size:9px;letter-spacing:.06em}
+  .k2-footer-h{margin:0 0 8px;font-size:9.5px;letter-spacing:.08em}
+  .k2-footer-list{gap:6px}
+  .k2-footer-list a{font-size:12.5px;line-height:1.3}
+  .k2-footer-bottom{margin-top:20px}
+  .k2-footer-bottom-inner{padding:12px 24px;font-size:10.5px;gap:6px}
+}
+
+/* 7 этапов (00 Start + 01–06): линейка в hero на 7 колонок */
+@media (min-width:861px){
+  .k2-guide-hero .k2-route{grid-template-columns:repeat(7,1fr)}
+}
+@media (max-width:860px){
+  .k2-guide-hero .k2-route{grid-template-columns:repeat(3,1fr)}
+}
+
+
+/* панель этапа — всегда на всю ширину контейнера (align-items:center сжимал её по контенту) */
+.k2-orbstage{align-items:stretch}
+.k2-orbstage > .k2-guide-panels{width:100%;align-self:stretch}
+
+/* Orby спрашивает — раскрывающийся блок (вопрос → ответ) */
+.k2-orby-ask{align-items:flex-start}
+.k2-orby-body{flex:1 1 auto;min-width:0}
+.k2-orby-q{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;padding:0;
+  background:none;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.k2-orby-actions{position:relative;display:flex;align-items:baseline;justify-content:center;gap:16px;min-height:22px}
+.k2-orby-actions .k2-orby-hint{flex:1 1 auto;text-align:center}
+.k2-orby-hint{font-size:12.5px;line-height:1.4;color:var(--k2-gold);font-weight:700;letter-spacing:.01em}
+.k2-orby-q:hover .k2-orby-text{color:#E8E6E0}
+.k2-orby-q:focus-visible{outline:2px solid var(--k2-gold);outline-offset:4px;border-radius:8px}
+.k2-orby-more{position:absolute;right:0;bottom:0;margin-left:0;font-family:var(--k2-font-mono);font-size:11px;letter-spacing:.04em;
+  color:var(--k2-gold-light);white-space:nowrap;border-bottom:1px dashed rgba(201,162,39,.5)}
+.k2-orby-answer{margin:12px 0 0;padding-left:14px;border-left:2px solid var(--k2-gold);
+  font-size:14px;line-height:1.6;color:#D8D6CE}
+.k2-orby-answer a{color:var(--k2-gold-light)}
+.k2-orby-answer code{font-family:var(--k2-font-mono);font-size:12.5px;color:var(--k2-gold-light)}
+@media (max-width:860px){ .k2-orby-more{margin-left:0} }
+
+/* Orby спрашивает: карусель (до 5 вопросов на этап) */
+.k2-orby-slide{display:none}
+.k2-orby-slide.is-active{display:block}
+.k2-orby-nav{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:10px}
+.k2-orby-arrow{width:30px;height:30px;border-radius:50%;border:1px solid var(--k2-hairline-strong);
+  background:none;color:var(--k2-gold-light);display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;padding:0;transition:border-color .15s,color .15s,background .15s}
+.k2-orby-arrow:hover{border-color:var(--k2-gold);color:#fff;background:rgba(201,162,39,.08)}
+.k2-orby-arrow:focus-visible{outline:2px solid var(--k2-gold);outline-offset:2px}
+.k2-orby-count{font-family:var(--k2-font-mono);font-size:11px;color:var(--k2-muted);min-width:34px;text-align:center}
+
+/* материалы этапа: скролл-поле на 5 строк; хэштеги сверху обновляются по видимым строкам (JS) */
+.k2-guide-links.is-scrollable{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  scrollbar-color:rgba(201,162,39,.55) var(--k2-s1)}
+.k2-guide-links.is-scrollable::-webkit-scrollbar{width:6px}
+.k2-guide-links.is-scrollable::-webkit-scrollbar-thumb{background:rgba(201,162,39,.5);border-radius:3px}
+.k2-guide-links.is-scrollable::-webkit-scrollbar-thumb:hover{background:var(--k2-gold)}
+.k2-guide-links.is-scrollable::-webkit-scrollbar-track{background:var(--k2-s1)}
+
+.k2-jcard-tag-ok{color:#7CDB9C}
+
+/* Orby в записях журнала: лёгкое покачивание + наведение — подскок с наклоном */
+@keyframes k2-orby-bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1.5deg)}}
+.k2-jcard-img{animation:k2-orby-bob 3.4s ease-in-out infinite}
+.k2-jcard:hover .k2-jcard-img{animation:none;transform:scale(1.08) rotate(-4deg);transition:transform .2s ease}
+
+/* подпись этапа рядом с «Из бортового журнала» */
+.k2-journal-stage{font-family:var(--k2-font-mono);font-size:12px;letter-spacing:.06em;color:var(--k2-gold-light);font-weight:400;text-transform:none}
+
+/* Orby: «Знаю ✓», счётчик новых, сброс прогресса */
+.k2-orby-know{display:inline-block;margin-top:12px;background:none;border:1px solid var(--k2-hairline-strong);
+  border-radius:999px;padding:3px 12px;font-family:var(--k2-font-mono);font-size:11px;
+  color:var(--k2-gold-light);cursor:pointer;transition:border-color .15s,color .15s}
+.k2-orby-know:hover{border-color:var(--k2-gold);color:#fff}
+.k2-orby-know:focus-visible{outline:2px solid var(--k2-gold);outline-offset:2px}
+.k2-orby-fresh{font-family:var(--k2-font-mono);font-size:11px;color:var(--k2-muted);margin-right:12px}
+.k2-orby-forget{background:none;border:0;padding:0 4px;font-family:var(--k2-font-mono);font-size:10.5px;
+  color:var(--k2-muted);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.k2-orby-forget:hover{color:var(--k2-gold-light)}
+
+.k2-orby-slide:not(.is-revealed) .k2-orby-know{display:none}
+
+/* ==========================================================================
+   МОБИЛЬНЫЙ (≤860): орбита-визуал с Orby из hero убрана (лишняя),
+   «выбор этапов» (линейка) — компактная горизонтальная лента-скролл
+   ========================================================================== */
+@media (max-width:860px){
+  .k2-guide-hero-text{min-width:0}
+  .k2-guide-hero .k2-orbstage-visual{display:none}
+  .k2-guide-hero .k2-route{display:flex;overflow-x:auto;min-width:0;max-width:100%;gap:8px;padding:10px 0 2px;margin:10px 0 0;
+    row-gap:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+  .k2-guide-hero .k2-route::-webkit-scrollbar{display:none}
+  .k2-guide-hero .k2-stop{flex:0 0 auto;min-width:76px;align-items:center;text-align:center;gap:2px;
+    padding:7px 9px;border:1px solid var(--k2-hairline);border-radius:10px;background:var(--k2-s1);
+    scroll-snap-align:start}
+  .k2-guide-hero .k2-stop-sub{display:none}
+}
+
+/* мобильный: в Orby-блоке подсказка и «Показать ответ» — друг под другом (не наезжают) */
+@media (max-width:860px){
+  .k2-orby-actions{flex-direction:column;align-items:center;gap:6px}
+  .k2-orby-more{position:static}
+  .k2-orby-fresh{font-size:10px;letter-spacing:0}
+}

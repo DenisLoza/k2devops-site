@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Иконка: терминал">
+  <title>Терминал</title>
+  <rect x="2.75" y="4.25" width="18.5" height="15.5" rx="2.5"/>
+  <polyline points="6.5 9.5 9.5 12 6.5 14.5"/>
+  <line x1="11.5" y1="15" x2="16.5" y2="15"/>
+</svg>

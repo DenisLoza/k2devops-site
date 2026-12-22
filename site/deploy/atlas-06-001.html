@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K2DevOps · Бортовой журнал · 06-001</title>
+<link rel="icon" type="image/svg+xml" href="../brand/k2ops-orby-mark.svg">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon-180.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../theme/k2ops/assets/k2-site.css">
+</head>
+<body class="k2-body">
+
+<header class="k2-header">
+  <div class="k2-header-inner">
+    <a class="k2-brand" href="index.html"><img class="k2-brand-logo" src="../brand/k2ops-orby-mark.svg" alt="K2DevOps" width="38" height="38"><b class="k2-brand-name">K2<i class="k2-brand-accent">DevOps</i></b></a>
+    <nav class="k2-nav">
+      <a class="k2-nav-link" href="index.html">Орбита</a>
+      <a class="k2-nav-link k2-nav-link-current" href="journal.html">Бортовой журнал</a>
+      <a class="k2-nav-link" href="atlas.html">Атлас</a>
+      <a class="k2-nav-link" href="mission.html">Миссия</a>
+    </nav>
+    <button class="k2-burger" id="k2-burger" type="button" aria-label="меню" aria-expanded="false" aria-controls="k2-mobile-nav"><span class="k2-burger-line"></span></button>
+  </div>
+
+  <div class="k2-mobile-nav" id="k2-mobile-nav">
+    <a class="k2-mobile-nav-link" href="index.html">Орбита</a>
+    <a class="k2-mobile-nav-link" href="journal.html">Бортовой журнал</a>
+    <a class="k2-mobile-nav-link" href="atlas.html">Атлас</a>
+    <a class="k2-mobile-nav-link" href="mission.html">Миссия</a>
+  </div>
+</header>
+
+<div class="k2-crumbs">
+  <a class="k2-crumbs-link" href="index.html">Главная</a><span class="k2-crumbs-separator">/</span><a class="k2-crumbs-link" href="journal.html">Бортовой журнал</a><span class="k2-crumbs-separator">/</span>06-001
+</div>
+
+<main class="k2-main k2-article">
+  <div class="k2-format" data-sec="1" data-rubric="success">Бортовой журнал · 06-001 · этап 06 Production · Success</div>
+  <h1>06-001 — Проверка восстановления: развернул базу WordPress из снимка</h1>
+  <p class="k2-lede">Проверка восстановления: развернул снимок базы WordPress в тестовую базу и сверил счётчики с живой.</p>
+  <div class="k2-meta">
+    <span class="k2-meta-day">06-001</span>
+    <span class="k2-meta-sep" aria-hidden="true">·</span>
+    <span class="k2-meta-info">~2 мин</span>
+    <span class="k2-meta-status k2-meta-status-level" title="Уровень: мидлу — нужен базовый опыт"><i class="k2-meta-dot" aria-hidden="true"></i>мидлу</span>
+    <span class="k2-meta-tags">
+      <a class="k2-hashtag" href="tag.html?tag=backups">#backups</a>
+      <a class="k2-hashtag" href="tag.html?tag=wordpress">#wordpress</a>
+    </span>
+  </div>
+  <h2>Событие</h2>
+<p>Каждую ночь в 20:00 скрипт делает снимок базы WordPress. И вот однажды я задался вопросом: а если сайт сломается — из этого снимка <strong>реально</strong> можно восстановиться? Развернул снимок в отдельную базу <code>k2_restore_test</code> и сверил её с живой.</p>
+<h2>Критичность</h2>
+<p>Высокая. Пока копию не проверили восстановлением — это не бэкап, а надежда. Битый или неполный снимок обнаружится в самый неподходящий момент. Проверка занимает пару минут раз в месяц, цена ошибки — потеря данных.</p>
+<h2>Что понадобится</h2>
+<ul>
+<li>доступ к конфигу WordPress (<code>wp-config.php</code> — файл с настройками подключения к базе) и <code>mysqldump</code> (программа, сохраняющая базу в файл);</li>
+<li>каталог для снимков — по умолчанию <code>/mnt/d/hermes/workspace/backups/db</code>;</li>
+<li>доступ к MySQL через <code>sudo mysql</code> — пользователь <code>k2</code> базы создавать не может (<code>ERROR 1044: Access denied</code>);</li>
+<li>~2 минуты.</li>
+</ul>
+<h2>Шаги <span class="k2-hint">(наведи на команду, чтобы скопировать)</span></h2>
+<table class="k2-proofs k2-proofs-num">
+<thead>
+<tr>
+<th>№</th>
+<th>Команда</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>tools/db-dump.sh</code></td>
+<td>делает снимок: одна согласованная копия базы (<code>--single-transaction</code>), сжимает в <code>.gz</code>, проверяет, что архив целый, и хранит 10 последних</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>ls -lt /mnt/d/hermes/workspace/backups/db/</code></td>
+<td>убедиться, что новый файл на месте и он не 0 байт</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>sudo mysql -e "CREATE DATABASE k2_restore_test CHARACTER SET utf8mb4;"</code></td>
+<td>создать <strong>отдельную</strong> пустую базу для проверки (живую не трогаем)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>sudo mysql -e "GRANT ALL ON k2_restore_test.* TO 'k2'@'localhost'; FLUSH PRIVILEGES;"</code></td>
+<td>дать пользователю WordPress доступ к этой тестовой базе</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>gunzip -c &lt;снимок&gt; &gt; /tmp/k2-restore.sql &amp;&amp; mysql -u k2 k2_restore_test &lt; /tmp/k2-restore.sql</code></td>
+<td>развернуть снимок в тестовую базу (сначала распакуем в файл, потом зальём в базу)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>сверить счётчики (SQL ниже)</td>
+<td>доказательство, что данные те же</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>sudo mysql -e "DROP DATABASE k2_restore_test;"</code></td>
+<td>убрать тестовую базу за собой</td>
+</tr>
+</tbody>
+</table>
+<p>Сравниваем живую базу <code>wordpress</code> и тестовую <code>k2_restore_test</code>:</p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">sql</span></div><pre class="k2-code-pre">SELECT 'tables', (SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='wordpress'),
+                (SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='k2_restore_test')
+UNION ALL SELECT 'posts',    (SELECT COUNT(*) FROM wordpress.wp_posts),
+                             (SELECT COUNT(*) FROM k2_restore_test.wp_posts)
+UNION ALL SELECT 'postmeta', (SELECT COUNT(*) FROM wordpress.wp_postmeta),
+                             (SELECT COUNT(*) FROM k2_restore_test.wp_postmeta)
+UNION ALL SELECT 'acf_k2',   (SELECT COUNT(*) FROM wordpress.wp_postmeta WHERE meta_key LIKE 'k2\_%'),
+                             (SELECT COUNT(*) FROM k2_restore_test.wp_postmeta WHERE meta_key LIKE 'k2\_%')
+UNION ALL SELECT 'options',  (SELECT COUNT(*) FROM wordpress.wp_options),
+                             (SELECT COUNT(*) FROM k2_restore_test.wp_options);
+</pre></div>
+<p>Числа должны совпасть. <code>tables</code> — число таблиц, <code>posts</code> — записей, <code>postmeta</code> — служебных полей записей, <code>acf_k2</code> — наших дополнительных полей (день, формат, ссылка на доказательство), <code>options</code> — настроек.</p>
+<p>Расхождение по <code>options</code> на 1–10 — нормально: это транзиенты (кэш WordPress, который живёт недолго), созданные уже после снимка. Проверить, что снимок ничего не потерял:</p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">sql</span></div><pre class="k2-code-pre">SELECT r.option_name FROM k2_restore_test.wp_options r
+LEFT JOIN wordpress.wp_options o USING(option_name) WHERE o.option_name IS NULL;
+</pre></div>
+<p>Пусто — в снимке есть всё, что есть в живой базе.</p>
+<p>Если сайт уже сломан и нужно восстановиться «на живую» — есть <code>tools/db-restore.sh</code>: он сам сначала делает страховочный снимок текущей базы, просит подтверждение словом <code>RESTORE</code> и только потом импортирует выбранный файл.</p>
+<h2>Результат</h2>
+<ul>
+<li>Снимок базы <code>wordpress</code>: <strong>265 КБ</strong>, <strong>13 таблиц</strong>; разворот в тестовую базу занял <strong>2 секунды</strong>.</li>
+<li>Сверка сошлась: таблиц 13 = 13, <code>wp_posts</code> 30 = 30, <code>wp_postmeta</code> 63 = 63, поля ACF <code>k2_*</code> 16 = 16, пользователей 1 = 1.</li>
+<li><code>wp_options</code>: 220 в живой базе против 216 в снимке — разница 4 транзиента, появившиеся после снимка. Обратная проверка («что есть в снимке и пропало бы») — пусто.</li>
+<li>Тестовую базу удалил. Вывод: снимок рабочий, восстановиться из него можно.</li>
+<li>Снимок делается автоматически каждый день в 20:00 (<code>tools/db-dump.sh</code>, лог — <code>~/k2-dump.log</code>).</li>
+</ul>
+  <p class="k2-tags-row"><a class="k2-hashtag" href="tag.html?tag=backups">#backups</a>
+      <a class="k2-hashtag" href="tag.html?tag=wordpress">#wordpress</a></p>
+</main>
+
+<footer class="k2-footer">
+  <div class="k2-footer-inner">
+    <div class="k2-footer-brand">
+      <a class="k2-footer-logo" href="index.html" aria-label="K2DevOps — на главную">
+        <img src="../brand/k2ops-orby-mark.svg" alt="" width="36" height="36">
+        <b class="k2-footer-name">K2<i>DevOps</i></b>
+      </a>
+      <p class="k2-footer-tagline">Маршрут инженера. Пишу о том, что проверил сам.</p>
+      <p class="k2-footer-note">открытый путь: без регистрации и расписания</p>
+    </div>
+
+    <nav class="k2-footer-col" aria-label="Разделы сайта">
+      <h2 class="k2-footer-h">Разделы</h2>
+      <ul class="k2-footer-list">
+        <li><a href="index.html">Орбита</a></li>
+        <li><a href="journal.html">Бортовой журнал</a></li>
+        <li><a href="atlas.html">Атлас</a></li>
+        <li><a href="mission.html">Миссия</a></li>
+        <li><a href="tag.html">Теги</a></li>
+      </ul>
+    </nav>
+
+    <nav class="k2-footer-col" aria-label="Журнал">
+      <h2 class="k2-footer-h">В журнале</h2>
+      <ul class="k2-footer-list">
+        <li><a href="journal.html">Все записи</a></li>
+      </ul>
+    </nav>
+
+    <nav class="k2-footer-col" aria-label="Связь и подписка">
+      <h2 class="k2-footer-h">Связь</h2>
+      <ul class="k2-footer-list">
+        <li><a href="#">RSS</a></li>
+        <li><a href="#">Telegram</a></li>
+        <li><a href="https://github.com/DenisLoza" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="k2-footer-bottom">
+    <div class="k2-footer-bottom-inner">
+      <span>© 2026 K2DevOps · Denis Loza · «На страже галактики»</span>
+      <a class="k2-footer-top" href="#top">Наверх ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../theme/k2ops/assets/k2.js"></script>
+</body>
+</html>

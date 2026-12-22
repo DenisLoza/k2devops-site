@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Иконка: пайплайн">
+  <title>Пайплайн</title>
+  <circle cx="4.5" cy="12" r="2.25"/>
+  <circle cx="12" cy="12" r="2.25"/>
+  <circle cx="19.5" cy="12" r="2.25"/>
+  <line x1="6.75" y1="12" x2="9.75" y2="12"/>
+  <line x1="14.25" y1="12" x2="17.25" y2="12"/>
+</svg>

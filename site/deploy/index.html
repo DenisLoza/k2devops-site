@@ -1,0 +1,1278 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K2DevOps · ключ к DevOps — от консоли до продакшена</title>
+<link rel="icon" type="image/svg+xml" href="../brand/k2ops-orby-mark.svg">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon-180.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../theme/k2ops/assets/k2-site.css">
+</head>
+<body class="k2-body">
+
+<header class="k2-header">
+  <div class="k2-header-inner">
+    <a class="k2-brand" href="index.html"><img class="k2-brand-logo" src="../brand/k2ops-orby-mark.svg" alt="K2DevOps" width="38" height="38"><b class="k2-brand-name">K2<i class="k2-brand-accent">DevOps</i></b></a>
+    <nav class="k2-nav">
+      <a class="k2-nav-link k2-nav-link-current" href="index.html">Орбита</a>
+      <a class="k2-nav-link" href="journal.html">Бортовой журнал</a>
+      <a class="k2-nav-link" href="atlas.html">Атлас</a>
+      <a class="k2-nav-link" href="mission.html">Миссия</a>
+    </nav>
+    <button class="k2-burger" id="k2-burger" type="button" aria-label="меню" aria-expanded="false" aria-controls="k2-mobile-nav"><span class="k2-burger-line"></span></button>
+  </div>
+
+  <div class="k2-mobile-nav" id="k2-mobile-nav">
+    <a class="k2-mobile-nav-link" href="index.html">Орбита</a>
+    <a class="k2-mobile-nav-link" href="journal.html">Бортовой журнал</a>
+    <a class="k2-mobile-nav-link" href="atlas.html">Атлас</a>
+    <a class="k2-mobile-nav-link" href="mission.html">Миссия</a>
+  </div>
+</header>
+
+<main class="k2-guide-page">
+
+  <section class="k2-guide-hero">
+    <div class="k2-guide-hero-text">
+      <p class="k2-guide-kicker">от консоли до продакшена</p>
+      <h1 class="k2-guide-title">Ключ к DevOps</h1>
+      <p class="k2-guide-lede">Я иду по нему и записываю, что получается: где споткнулся, что проверил, чем доказал. Этапы идут по порядку — каждый опирается на предыдущий.</p>
+      <p class="k2-guide-note"><span class="k2-guide-note-dot" aria-hidden="true"></span>Открытый путь: без регистрации и расписания</p>
+
+      <div class="k2-route k2-route-hero" aria-label="этапы (линейный список)">
+    <div class="k2-route-line" aria-hidden="true"></div>
+
+    <button class="k2-stop k2-stop-active" type="button" data-stage="0" aria-current="true">
+      <span class="k2-stop-node"></span>
+      <svg class="k2-stop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 19 6v6c0 4.5-3.5 7.6-7 9-3.5-1.4-7-4.5-7-9V6Z"/><path d="M9 12.2l2.2 2.2L15.2 10.4"/></svg>
+      <span class="k2-stop-num">00</span>
+      <span class="k2-stop-name">Start</span>
+      <span class="k2-stop-sub">настройка сервера</span>
+    </button>
+
+    <button class="k2-stop" type="button" data-stage="1" aria-current="false">
+      <span class="k2-stop-node"></span>
+      <svg class="k2-stop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.25" width="18" height="6.75" rx="1.75"/><rect x="3" y="13" width="18" height="6.75" rx="1.75"/><line x1="16" y1="7.6" x2="17.8" y2="7.6"/><line x1="16" y1="16.4" x2="17.8" y2="16.4"/></svg>
+      <span class="k2-stop-num">01</span>
+      <span class="k2-stop-name">Linux</span>
+      <span class="k2-stop-sub">фундамент</span>
+    </button>
+
+    <button class="k2-stop" type="button" data-stage="2" aria-current="false">
+      <span class="k2-stop-node"></span>
+      <svg class="k2-stop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.25"/><circle cx="6" cy="19" r="2.25"/><circle cx="18" cy="6.5" r="2.25"/><path d="M6 7.25v9.5"/><path d="M18 8.75C18 12.6 13.9 14.25 6 14.25"/></svg>
+      <span class="k2-stop-num">02</span>
+      <span class="k2-stop-name">Git &amp; CI</span>
+      <span class="k2-stop-sub">код под контролем</span>
+    </button>
+
+    <button class="k2-stop" type="button" data-stage="3" aria-current="false">
+      <span class="k2-stop-node"></span>
+      <svg class="k2-stop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.75 20.25 7v10L12 21.25 3.75 17V7Z"/><path d="M3.75 7 12 11.5l8.25-4.5"/><path d="M12 11.5v9.75"/></svg>
+      <span class="k2-stop-num">03</span>
+      <span class="k2-stop-name">Docker</span>
+      <span class="k2-stop-sub">упаковка</span>
+    </button>
+
+    <button class="k2-stop" type="button" data-stage="4" aria-current="false">
+      <span class="k2-stop-node"></span>
+      <svg class="k2-stop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5.6"/><circle cx="12" cy="12" r="2.2"/><path d="M19.3 12h2.3M17.16 17.16l1.63 1.63M12 19.3v2.3M6.84 17.16 5.21 18.79M4.7 12H2.4M6.84 6.84 5.21 5.21M12 4.7V2.4M17.16 6.84l1.63-1.63" stroke-width="2"/></svg>
+      <span class="k2-stop-num">04</span>
+      <span class="k2-stop-name">IaC</span>
+      <span class="k2-stop-sub">сервер как код</span>
+    </button>
+
+    <button class="k2-stop" type="button" data-stage="5" aria-current="false">
+      <span class="k2-stop-node"></span>
+      <svg class="k2-stop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+      <span class="k2-stop-num">05</span>
+      <span class="k2-stop-name">Kubernetes</span>
+      <span class="k2-stop-sub">оркестрация</span>
+    </button>
+
+    <button class="k2-stop" type="button" data-stage="6" aria-current="false">
+      <span class="k2-stop-node"></span>
+      <svg class="k2-stop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+      <span class="k2-stop-num">06</span>
+      <span class="k2-stop-name">Production</span>
+      <span class="k2-stop-sub">на страже галактики</span>
+    </button>
+  
+      </div>
+    </div>
+
+    <div class="k2-orbstage-visual">
+      <div class="k2-orbstage-dial">
+      <div class="k2-orbstage-glow" aria-hidden="true"></div>
+      <svg class="k2-orbit-svg" viewBox="0 0 520 520" role="group" aria-label="Орбита этапов">
+        <defs>
+          <radialGradient id="k2-comet-grad">
+            <stop offset="0" stop-color="#FFE9A8" stop-opacity=".75"/>
+            <stop offset="0.45" stop-color="#E8C766" stop-opacity=".30"/>
+            <stop offset="1" stop-color="#E8C766" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse class="k2-orbit-track" cx="260" cy="260" rx="232.0" ry="128.0" transform="rotate(-18.0 260 260)"/>
+        <path class="k2-orbit-progress" id="k2-orbit-progress" d="M 220.4 138.3 A 232.0 128.0 -18.0 0 1 407.8 128.0 A 232.0 128.0 -18.0 0 1 483.9 217.2 A 232.0 128.0 -18.0 0 1 391.4 338.6 A 232.0 128.0 -18.0 0 1 199.9 400.8 A 232.0 128.0 -18.0 0 1 53.7 357.0 A 232.0 128.0 -18.0 0 1 62.8 240.2" pathLength="100"/>
+                <g class="k2-onode" data-node="0" data-name="Start" role="button" tabindex="0" aria-label="Этап 00: Start">
+          <circle class="k2-onode-hit" cx="220.4" cy="138.3" r="24"/>
+          <circle class="k2-onode-dot" cx="220.4" cy="138.3" r="7"/><circle class="k2-onode-halo" cx="220.4" cy="138.3" r="8"/>
+          <text class="k2-onode-num" x="220.4" y="141.8" text-anchor="middle">00</text>
+        </g>
+        <g class="k2-onode" data-node="1" data-name="Linux" role="button" tabindex="0" aria-label="Этап 01: Linux">
+          <circle class="k2-onode-hit" cx="407.8" cy="128.0" r="24"/>
+          <circle class="k2-onode-dot" cx="407.8" cy="128.0" r="7"/><circle class="k2-onode-halo" cx="407.8" cy="128.0" r="8"/>
+          <text class="k2-onode-num" x="407.8" y="131.5" text-anchor="middle">01</text>
+        </g>
+        <g class="k2-onode" data-node="2" data-name="Git & CI" role="button" tabindex="0" aria-label="Этап 02: Git & CI">
+          <circle class="k2-onode-hit" cx="483.9" cy="217.2" r="24"/>
+          <circle class="k2-onode-dot" cx="483.9" cy="217.2" r="7"/><circle class="k2-onode-halo" cx="483.9" cy="217.2" r="8"/>
+          <text class="k2-onode-num" x="483.9" y="220.7" text-anchor="middle">02</text>
+        </g>
+        <g class="k2-onode" data-node="3" data-name="Docker" role="button" tabindex="0" aria-label="Этап 03: Docker">
+          <circle class="k2-onode-hit" cx="391.4" cy="338.6" r="24"/>
+          <circle class="k2-onode-dot" cx="391.4" cy="338.6" r="7"/><circle class="k2-onode-halo" cx="391.4" cy="338.6" r="8"/>
+          <text class="k2-onode-num" x="391.4" y="342.1" text-anchor="middle">03</text>
+        </g>
+        <g class="k2-onode" data-node="4" data-name="IaC" role="button" tabindex="0" aria-label="Этап 04: IaC">
+          <circle class="k2-onode-hit" cx="199.9" cy="400.8" r="24"/>
+          <circle class="k2-onode-dot" cx="199.9" cy="400.8" r="7"/><circle class="k2-onode-halo" cx="199.9" cy="400.8" r="8"/>
+          <text class="k2-onode-num" x="199.9" y="404.3" text-anchor="middle">04</text>
+        </g>
+        <g class="k2-onode" data-node="5" data-name="Kubernetes" role="button" tabindex="0" aria-label="Этап 05: Kubernetes">
+          <circle class="k2-onode-hit" cx="53.7" cy="357.0" r="24"/>
+          <circle class="k2-onode-dot" cx="53.7" cy="357.0" r="7"/><circle class="k2-onode-halo" cx="53.7" cy="357.0" r="8"/>
+          <text class="k2-onode-num" x="53.7" y="360.5" text-anchor="middle">05</text>
+        </g>
+        <g class="k2-onode" data-node="6" data-name="Production" role="button" tabindex="0" aria-label="Этап 06: Production">
+          <circle class="k2-onode-hit" cx="62.8" cy="240.2" r="24"/>
+          <circle class="k2-onode-dot" cx="62.8" cy="240.2" r="7"/><circle class="k2-onode-halo" cx="62.8" cy="240.2" r="8"/>
+          <text class="k2-onode-num" x="62.8" y="243.7" text-anchor="middle">06</text>
+        </g>
+        <text class="k2-otag" data-tag="0" x="193.8" y="103.3" text-anchor="end">Start</text>
+        <text class="k2-otag" data-tag="1" x="469.2" y="89.8" text-anchor="start">Linux</text>
+        <text class="k2-otag" data-tag="2" x="498.0" y="207.5" text-anchor="start">Git & CI</text>
+        <text class="k2-otag" data-tag="3" x="447.4" y="367.7" text-anchor="start">Docker</text>
+        <text class="k2-otag" data-tag="4" x="166.7" y="449.8" text-anchor="end">IaC</text>
+        <text class="k2-otag" data-tag="5" x="22.0" y="392.0" text-anchor="end">Kubernetes</text>
+        <text class="k2-otag" data-tag="6" x="22.0" y="237.8" text-anchor="end">Production</text>
+              <g id="k2-comet-tail" aria-hidden="true"></g>
+        <g id="k2-comet" class="k2-comet" aria-hidden="true">
+          <circle class="k2-comet-glow" r="26"/>
+          <circle class="k2-comet-core" r="4.6"/>
+        </g>
+      </svg>
+      <img class="k2-orbstage-orb" src="../brand/orb/hero/main-hero-2048.png" alt="" width="200" height="200">
+      </div>
+      <div class="k2-orbstage-readout"><b id="k2-ostage-num">00</b><i>/ 07</i><span id="k2-ostage-name">Start</span></div>
+      <span class="k2-orbstage-caption">Привет! Я Orby — выбери этап на орбите</span>
+    </div>
+
+  </section>
+
+    <section class="k2-orbstage" id="k2-orbstage" aria-label="этапы орбиты">
+
+    <div class="k2-guide-panels k2-guide-js" id="k2-orbit-panels">
+    <article class="k2-guide-panel k2-guide-panel-active" data-panel="0">
+      <div class="k2-panel-head">
+        <svg class="k2-panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 19 6v6c0 4.5-3.5 7.6-7 9-3.5-1.4-7-4.5-7-9V6Z"/><path d="M9 12.2l2.2 2.2L15.2 10.4"/></svg>
+        <h2 class="k2-guide-h">Этап 0 · Start</h2>
+      </div>
+      <p class="k2-guide-p">Только арендовал сервер — начни отсюда. Закрой его от чужих, прежде чем сайт появится в интернете: вход по ключу, без пароля и без root, плюс базовый чек-лист для WordPress.</p>
+      <ul class="k2-guide-topics"><li><a href="tag.html?tag=ssh">первый вход по SSH</a></li><li><a href="tag.html?tag=ssh">ключ вместо пароля</a></li><li><a href="tag.html?tag=firewall">файрвол ufw</a></li><li><a href="tag.html?tag=wordpress">безопасность WordPress</a></li></ul>
+      <div class="k2-guide-links">
+        <a class="k2-guide-link" href="atlas-00-001.html" data-tags="ssh,firewall,security">00-001 — Первый вход на VPS и базовая защита сервера <span>ранбук</span></a>
+        <a class="k2-guide-link" href="atlas-00-002.html" data-tags="wordpress,security">00-002 — Минимальный чек-лист безопасности WordPress <span>ранбук</span></a>
+        <a class="k2-guide-link" href="atlas-00-003.html" data-tags="wordpress,security">00-003 — Как безопасно заходить в админку WordPress <span>ранбук</span></a>
+        <a class="k2-guide-link" href="atlas-00-004.html" data-tags="https,nginx">00-004 — HTTPS за 10 минут: сертификат Let's Encrypt <span>ранбук</span></a>
+        <a class="k2-guide-link" href="atlas-00-005.html" data-tags="backups,wordpress">00-005 — Бэкап сайта: что, куда и как часто <span>ранбук</span></a>
+        <a class="k2-guide-link" href="atlas-00-006.html" data-tags="dns,nginx">00-006 — Домен и DNS: как связать имя сайта с сервером <span>ранбук</span></a>
+        <a class="k2-guide-link" href="atlas-00-007.html" data-tags="nginx,packages">00-007 — Что установить на сервер: nginx, PHP, MySQL <span>ранбук</span></a>
+        <a class="k2-guide-link" href="atlas-00-008.html" data-tags="firewall,nginx">00-008 — Проверка снаружи: порты 80 и 443 открыты? <span>ранбук</span></a>
+      </div>
+      <div class="k2-orby-ask" data-stage="0">
+        <img class="k2-orby-img" src="../brand/orb/hero/orby-hero-512.png" alt="Orby" width="96" height="96" loading="lazy">
+        <div class="k2-orby-body">
+          <div class="k2-orby-track">
+        <div class="k2-orby-slide is-active" data-qid="0">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-0-0">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> сервер только что заказан, а пароль от root — в письме. Что сделать в первые полчаса, чтобы его не увели?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-0-0" hidden>Первые полчаса — это <a href="atlas-00-001.html">00-001</a>: обновить систему, создать своего пользователя, включить вход по ключу, запретить вход root и по паролю, включить файрвол ufw. Каждый шаг — с командой и проверкой.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="1">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-0-1">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> зачем отказываться от входа по паролю, если пароль и так сложный?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-0-1" hidden>Пароль можно подобрать перебором или украсть фишингом. Ключ (ed25519) перебором не берётся и с сервера не уходит — поэтому вход по паролю выключают совсем.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="2">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-0-2">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> что закроет файрвол ufw, если включить его «как есть»?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-0-2" hidden>Всё входящее — кроме того, что разрешил руками. Сначала разреши OpenSSH (порт 22), а то запрёшься сам, потом 80/443 для сайта.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="3">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-0-3">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> почему не работать под root, это ведь «просто домашний сервер»?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-0-3" hidden>root не спрашивает подтверждений: одна опечатка в команде — и системы нет, а утечка = полный контроль. Обычный пользователь + <code>sudo</code> — тот же root, но с осознанным подтверждением.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="4">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-0-4">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> WordPress только что поставлен. Что из чек-листа закрывает половину способов взлома?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-0-4" hidden>Обновления, удаление лишних плагинов и тем, вход не под admin и 2FA — это <a href="atlas-00-002.html">00-002</a>. С этого начинают, остальное — потом.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="5">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-0-5">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> зачем отказываться от входа по паролю, если пароль и так сложный?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-0-5" hidden>Пароль можно подобрать перебором или украсть фишингом. Ключ (ed25519) перебором не берётся и с сервера не уходит — поэтому вход по паролю выключают совсем.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="6">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-0-6">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> почему базу данных никогда не выставляют в интернет?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-0-6" hidden>MySQL слушает только localhost: снаружи его не видно. Откроешь порт 3306 — боты начнут подбирать пароли и вешать сервер. Базу наружу не выставляют.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="7">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-0-7">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> что даёт сертификат Let's Encrypt — и чего он НЕ даёт?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-0-7" hidden>Даёт шифрование канала и замок в браузере (сертификат на твой домен). Не даёт защиты от взлома сайта: пароли, плагины и права всё равно твои.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="8">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-0-8">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> зачем у домена A-запись, а не просто IP сервера?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-0-8" hidden>DNS связывает имя с IP. Переедешь на другой сервер — поменяешь A-запись; имя останется тем же. Пользователь не заметит переезда.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="9">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-0-9">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> чем «сайт работает у меня» отличается от «сайт работает у всех»?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-0-9" hidden>Снаружи запрос идёт через DNS, файрвол и порт 80/443. Локальный curl на localhost их обходит. Проверять всегда надо с другого компьютера.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+          </div>
+          <div class="k2-orby-nav">
+            <button class="k2-orby-arrow k2-orby-prev" type="button" aria-label="Предыдущий вопрос">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+            </button>
+            <span class="k2-orby-count" aria-live="polite">1 / 5</span>
+            <button class="k2-orby-arrow k2-orby-next" type="button" aria-label="Следующий вопрос">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="k2-guide-panel" data-panel="1">
+      <div class="k2-panel-head">
+        <svg class="k2-panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.25" width="18" height="6.75" rx="1.75"/><rect x="3" y="13" width="18" height="6.75" rx="1.75"/></svg>
+        <h2 class="k2-guide-h">Этап 1 · Linux</h2>
+      </div>
+      <p class="k2-guide-p">Сервер, который ты видишь насквозь: файлы, права, службы, процессы, сеть. Без этого дальше некуда — всё остальное ломается и чинится здесь.</p>
+      <ul class="k2-guide-topics">
+        <li><a href="tag.html?tag=permissions">файловая система и права</a></li><li><a href="tag.html?tag=packages">пакеты и службы</a></li><li><a href="tag.html?tag=processes">процессы и сигналы</a></li>
+        <li><a href="tag.html?tag=ssh">SSH и ключи</a></li><li><a href="tag.html?tag=logs">логи и journalctl</a></li><li><a href="tag.html?tag=bash">bash и автоматизация</a></li>
+      </ul>
+      <div class="k2-guide-links">
+        <a class="k2-guide-link" href="atlas-01-001.html" data-tags="linux,permissions,security">01-001 — Linux с первого входа: права и безопасность <span>ранбук</span></a>
+        <a class="k2-guide-link" href="atlas-01-002.html" data-tags="linux,bash">01-002 — Первые команды в терминале: где я и что вокруг <span>ранбук</span></a>
+        <a class="k2-guide-link" href="atlas-01-003.html" data-tags="linux,bash">01-003 — Файлы и папки: создать, скопировать, удалить <span>ранбук</span></a>
+        <a class="k2-guide-link" href="atlas-01-004.html" data-tags="linux,bash">01-004 — Где что лежит в Linux: карта главных папок <span>ранбук</span></a>
+        <a class="k2-guide-link" href="atlas-01-005.html" data-tags="linux,packages">01-005 — Программы: установить, обновить, убрать <span>ранбук</span></a>
+      </div>
+      <div class="k2-orby-ask" data-stage="1">
+        <img class="k2-orby-img" src="../brand/orb/hero/orby-hero-512.png" alt="Orby" width="96" height="96" loading="lazy">
+        <div class="k2-orby-body">
+          <div class="k2-orby-track">
+        <div class="k2-orby-slide is-active" data-qid="0">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-1-0">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> что произойдёт, если дать файлу права 700 и владельца root?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-1-0" hidden>700 значит: владелец (root) читает, пишет и запускает, остальные — ничего. Если владелец root, ни веб-сервер (www-data), ни ты под своим пользователем файл не прочитаете — получите Permission denied. Так и выглядит «сайт ругается на права».</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="1">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-1-1">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> чем права 644 отличаются от 755?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-1-1" hidden>644 — владелец читает и пишет, остальные только читают (так у файлов). 755 — то же плюс все могут запускать (так у папок и программ).</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="2">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-1-2">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> команда не сработала. Что смотреть первым делом?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-1-2" hidden>Текст ошибки и <code>echo $?</code> (0 — успех, другое число — код ошибки). Дальше: <code>ls -l</code> на файл из ошибки, <code>journalctl</code> на службу. Гадать не надо — система всё сказала.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="3">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-1-3">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> чем <code>systemctl status</code> отличается от <code>journalctl -u</code>?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-1-3" hidden>status — краткое «что сейчас»: загружен, работает или упал, и последние строки. journalctl -u — полный журнал службы, с фильтром по времени и поиску.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="4">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-1-4">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> как узнать, какая программа заняла порт 80?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-1-4" hidden><code>sudo ss -ltnp | grep :80</code> — покажет процесс и его PID. Дальше <code>ps -fp PID</code> — что это за программа.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="5">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-1-5">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> что означают `~` и `/` в приглашении терминала?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-1-5" hidden>`~` — твоя домашняя папка (/home/k2), `/` — корень файловой системы. Путь удобно читать по приглашению: после cd он меняется.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="6">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-1-6">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> чем запуск ./script.sh отличается от script.sh?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-1-6" hidden>./script.sh — запустить файл из текущей папки. Без ./ оболочка ищет команду в PATH и не найдёт. И файлу нужно право x (chmod +x).</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="7">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-1-7">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> почему service не запускается, а `systemctl status` пишет inactive?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-1-7" hidden>Служба может быть просто не запущена или упала. Смотри `systemctl status имя` → «Active» и последние строки; журнал — `journalctl -u имя`.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="8">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-1-8">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> что будет, если дать папке права 777?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-1-8" hidden>Любой пользователь сможет в ней читать, писать и удалять всё. Так делать нельзя — это открытая дверь. Папке — 755, файлам — 644, секретам — 600.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="9">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-1-9">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> зачем `less`, если есть `cat`?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-1-9" hidden>cat вываливает весь файл, less показывает по экрану и позволяет листать/искать. Для больших файлов (журналов) — только less.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+          </div>
+          <div class="k2-orby-nav">
+            <button class="k2-orby-arrow k2-orby-prev" type="button" aria-label="Предыдущий вопрос">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+            </button>
+            <span class="k2-orby-count" aria-live="polite">1 / 5</span>
+            <button class="k2-orby-arrow k2-orby-next" type="button" aria-label="Следующий вопрос">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="k2-guide-panel" data-panel="2">
+      <div class="k2-panel-head">
+        <svg class="k2-panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.25"/><circle cx="6" cy="19" r="2.25"/><circle cx="18" cy="6.5" r="2.25"/><path d="M6 7.25v9.5"/><path d="M18 8.75C18 12.6 13.9 14.25 6 14.25"/></svg>
+        <h2 class="k2-guide-h">Этап 2 · Git &amp; CI</h2>
+      </div>
+      <p class="k2-guide-p">История изменений, ветки, откат — и автоматическая проверка каждого пуша: линтеры, тесты, скан секретов.</p>
+      <ul class="k2-guide-topics"><li><a href="tag.html?tag=git">ветки и конфликты</a></li><li><a href="tag.html?tag=git">revert против reset</a></li><li><a href="tag.html?tag=ci">GitLab CI и GitHub Actions</a></li><li><a href="tag.html?tag=secrets">секреты в пайплайне</a></li></ul>
+      <div class="k2-orby-ask" data-stage="2">
+        <img class="k2-orby-img" src="../brand/orb/hero/orby-hero-512.png" alt="Orby" width="96" height="96" loading="lazy">
+        <div class="k2-orby-body">
+          <div class="k2-orby-track">
+        <div class="k2-orby-slide is-active" data-qid="0">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-2-0">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> коммит уже в main. Как откатить его, не переписывая историю у коллег?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-2-0" hidden><code>git revert &lt;хеш&gt;</code> создаёт новый коммит, который отменяет изменения. История не переписывается, коллеги просто делают <code>git pull</code>. Историю переписывает только <code>git reset</code> — и то, если её ещё никто не забрал.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="1">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-2-1">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> чем merge отличается от rebase — когда что?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-2-1" hidden>merge добавляет коммит слияния — история как была, безопасно для общих веток. rebase переносит твои коммиты поверх другой ветки — история линейная, но только для своих, ещё не запушенных веток.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="2">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-2-2">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> после git push --force пропали чужие коммиты. Почему?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-2-2" hidden>--force переписывает удалённую ветку тем, что у тебя локально; чего локально нет — стирается. В общих ветках только <code>--force-with-lease</code> и после согласования.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="3">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-2-3">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> зачем CI, если я и так запускаю тесты перед коммитом?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-2-3" hidden>CI запускает их на чистой машине на каждый пуш — забыть нельзя, и результат виден всем. Он ловит «у меня работало», когда окружение отличается.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="4">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-2-4">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> где хранить пароль от деплоя в пайплайне?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-2-4" hidden>В секретах CI (Secrets репозитория) — в коде только имя переменной. В логи секреты не выводятся, в репозиторий ключи не попадают.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="5">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-2-5">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> что такое коммит одной фразой?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-2-5" hidden>Снимок изменений с сообщением. История — цепочка таких снимков; каждый можно сравнить и откатить.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="6">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-2-6">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> зачем нужен .gitignore?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-2-6" hidden>Чтобы не тащить в репозиторий мусор и секреты: .env, node_modules, логи, ключи. Файл перечисляет шаблоны, которые git не отслеживает.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="7">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-2-7">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> что будет, если в репозиторий попадёт пароль?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-2-7" hidden>Он останется в истории даже после удаления файла. Правильно — сразу сменить пароль (он уже скомпрометирован) и чистить историю.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="8">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-2-8">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> чем ветка в Git отличается от копии папки?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-2-8" hidden>Ветка — просто ссылка на коммит. Переключение мгновенное, места почти не занимает; копировать папки не надо.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="9">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-2-9">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> что такое pull request?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-2-9" hidden>Предложение влить одну ветку в другую: с обсуждением, просмотром изменений и проверками (CI) до слияния.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+          </div>
+          <div class="k2-orby-nav">
+            <button class="k2-orby-arrow k2-orby-prev" type="button" aria-label="Предыдущий вопрос">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+            </button>
+            <span class="k2-orby-count" aria-live="polite">1 / 5</span>
+            <button class="k2-orby-arrow k2-orby-next" type="button" aria-label="Следующий вопрос">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="k2-guide-panel" data-panel="3">
+      <div class="k2-panel-head">
+        <svg class="k2-panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.75 20.25 7v10L12 21.25 3.75 17V7Z"/><path d="M3.75 7 12 11.5l8.25-4.5"/><path d="M12 11.5v9.75"/></svg>
+        <h2 class="k2-guide-h">Этап 3 · Docker</h2>
+      </div>
+      <p class="k2-guide-p">Приложение вместе с зависимостями: одинаково работает на ноутбуке и на сервере. Слои, образы, тома, лимиты.</p>
+      <ul class="k2-guide-topics"><li><a href="tag.html?tag=docker">Dockerfile и слои</a></li><li><a href="tag.html?tag=docker">docker compose</a></li><li><a href="tag.html?tag=docker">реестры и теги</a></li><li><a href="tag.html?tag=docker">лимиты памяти</a></li></ul>
+      <div class="k2-orby-ask" data-stage="3">
+        <img class="k2-orby-img" src="../brand/orb/hero/orby-hero-512.png" alt="Orby" width="96" height="96" loading="lazy">
+        <div class="k2-orby-body">
+          <div class="k2-orby-track">
+        <div class="k2-orby-slide is-active" data-qid="0">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-3-0">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> почему образ весит гигабайт, если приложение — 80 МБ?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-3-0" hidden>Потому что образ — это все слои Dockerfile: установленные пакеты и кэш apt/pip/npm остаются в слоях. Найди лишнее: <code>docker history &lt;образ&gt;</code>, объедини команды в один <code>RUN</code>, чисти кэш и собирай в два этапа (multi-stage) — во второй образ пойдёт только результат.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="1">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-3-1">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> чем COPY отличается от ADD в Dockerfile?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-3-1" hidden>ADD умеет распаковывать локальные архивы и качать URL — отсюда сюрпризы с безопасностью. COPY просто копирует. По умолчанию используй COPY.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="2">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-3-2">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> контейнер пересоздали — данные пропали. Почему?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-3-2" hidden>Файлы, изменённые внутри контейнера, живут в его слое и умирают вместе с ним. То, что должно сохраниться, кладут в том (volume) или монтируют с хоста.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="3">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-3-3">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> что делает -p 8080:80 при запуске контейнера?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-3-3" hidden>Пробрасывает порт: 8080 на сервере → 80 внутри контейнера. Внутри программа должна слушать 0.0.0.0, иначе снаружи её не услышать.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="4">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-3-4">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> почему внутри контейнера нет systemctl?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-3-4" hidden>У контейнера один главный процесс (PID 1), а не полноценная init-система. Роль systemd тут играет сам контейнер: сервис должен быть его главной командой (CMD/entrypoint).</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="5">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-3-5">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> что такое слой образа Docker?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-3-5" hidden>Каждая команда Dockerfile — слой. Слои кэшируются: поэтому команды, которые меняются редко, ставят сверху.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="6">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-3-6">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> почему контейнер не видит файл, который лежит рядом с Dockerfile?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-3-6" hidden>Контейнер видит только то, что скопировано (COPY) или смонтировано (-v). Файл рядом с Dockerfile сам собой в образ не попадает.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="7">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-3-7">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> чем docker run отличается от docker start?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-3-7" hidden>run — создать контейнер из образа и запустить. start — запустить уже существующий (остановленный).</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="8">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-3-8">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> что такое volume и зачем он?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-3-8" hidden>Хранилище вне контейнера: данные переживают пересоздание. Контейнеры можно менять как угодно — данные в volume.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="9">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-3-9">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> зачем .dockerignore?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-3-9" hidden>Чтобы не отправлять в образ лишнее (node_modules, .git, логи) — сборка быстрее, образ меньше, секреты не утекают.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+          </div>
+          <div class="k2-orby-nav">
+            <button class="k2-orby-arrow k2-orby-prev" type="button" aria-label="Предыдущий вопрос">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+            </button>
+            <span class="k2-orby-count" aria-live="polite">1 / 5</span>
+            <button class="k2-orby-arrow k2-orby-next" type="button" aria-label="Следующий вопрос">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="k2-guide-panel" data-panel="4">
+      <div class="k2-panel-head">
+        <svg class="k2-panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5.6"/><circle cx="12" cy="12" r="2.2"/><path d="M19.3 12h2.3M17.16 17.16l1.63 1.63M12 19.3v2.3M6.84 17.16 5.21 18.79M4.7 12H2.4M6.84 6.84 5.21 5.21M12 4.7V2.4M17.16 6.84l1.63-1.63" stroke-width="2"/></svg>
+        <h2 class="k2-guide-h">Этап 4 · IaC</h2>
+      </div>
+      <p class="k2-guide-p">Сервер описан кодом: Ansible, Terraform, мониторинг. Одинаковый результат при каждом запуске, без «руками поправлю».</p>
+      <ul class="k2-guide-topics"><li><a href="tag.html?tag=ansible">Ansible: playbooks и роли</a></li><li><a href="tag.html?tag=terraform">Terraform: plan и apply</a></li><li><a href="tag.html?tag=monitoring">Prometheus и Grafana</a></li><li><a href="tag.html?tag=monitoring">алерты и лимиты</a></li></ul>
+      <div class="k2-orby-ask" data-stage="4">
+        <img class="k2-orby-img" src="../brand/orb/hero/orby-hero-512.png" alt="Orby" width="96" height="96" loading="lazy">
+        <div class="k2-orby-body">
+          <div class="k2-orby-track">
+        <div class="k2-orby-slide is-active" data-qid="0">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-4-0">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> что случится со вторым прогоном playbook? Что докажет, что роль идемпотентна?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-4-0" hidden>Ничего не изменится: в выводе не должно быть <code>changed</code>, только <code>ok</code>. Это и есть идемпотентность — повторный запуск приводит систему к тому же результату, а не делает работу заново.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="1">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-4-1">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> чем Ansible отличается от Terraform?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-4-1" hidden>Terraform создаёт инфраструктуру: сети, машины, DNS — и хранит состояние. Ansible настраивает то, что уже есть: пакеты, файлы, службы.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="2">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-4-2">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> что такое state и почему его нельзя править руками?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-4-2" hidden>state — файл, где записано, что уже создано. Правка руками расходится с реальностью: plan начнёт врать. Для чужих ресурсов есть import, для живых — команды.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="3">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-4-3">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> чем plan отличается от apply?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-4-3" hidden>plan — только показывает, что будет: <code>+</code> создать, <code>~</code> изменить, <code>−</code> удалить. apply — выполняет. Всегда читай plan перед apply.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="4">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-4-4">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> что такое идемпотентность одной фразой?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-4-4" hidden>Повторный запуск даёт тот же результат и ничего не ломает: второй раз — changed=0.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="5">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-4-5">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> что такое playbook в Ansible?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-4-5" hidden>YAML-файл со сценарием: какие пакеты поставить, какие файлы положить, какие службы запустить. Один файл — одно описание состояния.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="6">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-4-6">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> почему Ansible не ставит агента на сервер?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-4-6" hidden>Ему хватает SSH: пришёл, выполнил, ушёл. Поэтому стартовать проще: ничего не надо ставить на машины.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="7">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-4-7">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> что делает `terraform init`?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-4-7" hidden>Готовит папку к работе: скачивает провайдеров и создаёт файл состояния. Без него plan/apply не запустятся.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="8">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-4-8">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> чем «настроил руками» плохо?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-4-8" hidden>Не повторяется: новый сервер — всё заново; забыл, что правил; ошибки не видны заранее. Код же можно прочитать и повторить.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="9">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-4-9">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> что такое drift (дрейф конфигурации)?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-4-9" hidden>Реальность разошлась с кодом: кто-то поправил руками. Terraform plan покажет расхождение; Ansible — changed на ровном месте.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+          </div>
+          <div class="k2-orby-nav">
+            <button class="k2-orby-arrow k2-orby-prev" type="button" aria-label="Предыдущий вопрос">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+            </button>
+            <span class="k2-orby-count" aria-live="polite">1 / 5</span>
+            <button class="k2-orby-arrow k2-orby-next" type="button" aria-label="Следующий вопрос">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="k2-guide-panel" data-panel="5">
+      <div class="k2-panel-head">
+        <svg class="k2-panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+        <h2 class="k2-guide-h">Этап 5 · Kubernetes</h2>
+      </div>
+      <p class="k2-guide-p">Оркестрация: поды, сервисы, конфиги, откаты. И понимание, когда кластер не нужен.</p>
+      <ul class="k2-guide-topics"><li><a href="tag.html?tag=kubernetes">pods, deployments, services</a></li><li><a href="tag.html?tag=kubernetes">k3s на одном сервере</a></li><li><a href="tag.html?tag=kubernetes">Helm и Kustomize</a></li><li><a href="tag.html?tag=kubernetes">GitOps и откат</a></li></ul>
+      <div class="k2-orby-ask" data-stage="5">
+        <img class="k2-orby-img" src="../brand/orb/hero/orby-hero-512.png" alt="Orby" width="96" height="96" loading="lazy">
+        <div class="k2-orby-body">
+          <div class="k2-orby-track">
+        <div class="k2-orby-slide is-active" data-qid="0">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-5-0">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> чем pod отличается от контейнера — и почему это важно на собеседовании?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-5-0" hidden>Pod — это обёртка Kubernetes вокруг одного или нескольких контейнеров: они делят сеть (один IP) и хранилища. Контейнер — единица Docker. Поэтому это не одно и то же: контейнеры в поде видят друг друга по localhost.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="1">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-5-1">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> чем Deployment отличается от Pod?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-5-1" hidden>Deployment следит, чтобы нужное число pod'ов жило, и умеет обновлять (rolling update) и откатывать. Pod сам не чинится и не обновляется.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="2">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-5-2">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> pod Running, а сервис не отвечает. Что смотреть?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-5-2" hidden><code>kubectl get pods</code> → <code>kubectl describe pod</code> (события внизу) → <code>kubectl logs</code>. Если pod жив — проверь Service: селектор совпадает с метками пода, порт и targetPort верные?</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="3">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-5-3">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> зачем Service, если у пода уже есть IP?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-5-3" hidden>IP пода меняется при каждом пересоздании. Service даёт постоянный адрес и имя (DNS) и распределяет трафик по подам по меткам.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="4">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-5-4">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> что такое Helm chart?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-5-4" hidden>Упаковка манифестов Kubernetes с шаблонами и значениями (values.yaml) — как пакет для установки одного приложения в кластер: <code>helm install</code>.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="5">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-5-5">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> что такое namespace в Kubernetes?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-5-5" hidden>Логическая «папка» внутри кластера: разделяет ресурсы по командам/проектам. Свои pod'ы можно держать в своём namespace.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="6">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-5-6">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> зачем `kubectl port-forward`?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-5-6" hidden>Временно пробросить порт пода на свою машину — для отладки. Это не для пользователей: проброс живёт, пока открыт терминал.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="7">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-5-7">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> чем ConfigMap отличается от Secret?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-5-7" hidden>ConfigMap — обычные настройки. Secret — секреты (пароли, токены). Но по умолчанию он хранится в base64, а не в шифрованном виде — обращаться бережно.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="8">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-5-8">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> что такое liveness-проба?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-5-8" hidden>Проверка, что контейнер жив и отвечает. Не отвечает — Kubernetes перезапустит его автоматически.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="9">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-5-9">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> pod висит в Pending — куда смотреть?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-5-9" hidden>`kubectl describe pod` → внизу Events: не хватает ресурсов, не монтируется volume, не скачивается образ. Там прямая подсказка.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+          </div>
+          <div class="k2-orby-nav">
+            <button class="k2-orby-arrow k2-orby-prev" type="button" aria-label="Предыдущий вопрос">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+            </button>
+            <span class="k2-orby-count" aria-live="polite">1 / 5</span>
+            <button class="k2-orby-arrow k2-orby-next" type="button" aria-label="Следующий вопрос">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="k2-guide-panel" data-panel="6">
+      <div class="k2-panel-head">
+        <svg class="k2-panel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+        <h2 class="k2-guide-h">Этап 6 · Production</h2>
+      </div>
+      <p class="k2-guide-p">Собрать всё вместе: от коммита до рабочего сервиса с мониторингом, бэкапами и понятной документацией.</p>
+      <ul class="k2-guide-topics"><li><a href="tag.html?tag=deploy">полная цепочка деплоя</a></li><li><a href="tag.html?tag=security">безопасность и секреты</a></li><li><a href="tag.html?tag=backups">бэкапы и восстановление</a></li><li><a href="tag.html?tag=runbooks">ранбуки и передача</a></li></ul>
+            <div class="k2-guide-links">
+        <a class="k2-guide-link" href="atlas-06-001.html" data-tags="backups,wordpress">06-001 — Бэкап базы WordPress и проверка восстановления <span>журнал</span></a>
+      </div>
+      <div class="k2-orby-ask" data-stage="6">
+        <img class="k2-orby-img" src="../brand/orb/hero/orby-hero-512.png" alt="Orby" width="96" height="96" loading="lazy">
+        <div class="k2-orby-body">
+          <div class="k2-orby-track">
+        <div class="k2-orby-slide is-active" data-qid="0">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-6-0">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> сможет ли другой человек поднять сервис по твоему ранбуку, не задавая тебе ни одного вопроса?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-6-0" hidden>Только если ранбук — инструкция: команды, ожидаемый вывод, откат. Проверка одна: дать его человеку, который не задаёт вопросов. Так написан <a href="atlas-06-001.html">06-001</a> — и любой ранбук Атласа.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="1">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-6-1">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> зачем бэкап, если я ещё ничего не сломал?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-6-1" hidden>Бэкап делают до аварии — после уже поздно. И бэкапом считается только тот, из которого ты пробовал восстановиться: остальное — надежда.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="2">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-6-2">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> что проверить сразу после деплоя?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-6-2" hidden>Сайт отвечает 200 (<code>curl -I</code>), в логах нет ошибок, на месте нужная версия, а перед деплоем снят бэкап.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="3">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-6-3">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> зачем в деплое заранее описать откат?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-6-3" hidden>Чтобы через минуту после «ой, сломалось» не искать в спешке, что запустить. Откат — это старый образ или коммит и одна команда, описанная до деплоя.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="4">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-6-4">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> где хранить секреты деплоя, если сервер один?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-6-4" hidden>Не в git и не в скрипте: файл с правами 600 у владельца, в коде — <code>source ~/.k2.env</code>. На сервере — отдельный пользователь для деплоя.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="5">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-6-5">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> что такое uptime-мониторинг?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-6-5" hidden>Внешняя проверка, что сайт отвечает. Упал — приходит алерт. Без неё о падении узнаёшь от людей.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="6">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-6-6">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> зачем staging — копия прода?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-6-6" hidden>Проверять изменения на ней, а не на живом сайте. Здесь можно сломать и переделать без последствий.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="7">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-6-7">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> что такое сине-зелёный деплой?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-6-7" hidden>Две версии рядом: поднимаешь новую, переключаешь трафик. Что-то не так — переключил обратно на старую.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="8">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-6-8">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> зачем health-check у сервиса?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-6-8" hidden>Чтобы балансировщик и оркестратор видели, жив ли инстанс, и не слали трафик на сломанный.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+
+        <div class="k2-orby-slide" data-qid="9">
+          <button class="k2-orby-q" type="button" aria-expanded="false" aria-controls="k2-orby-a-6-9">
+            <span class="k2-orby-text"><b>Orby спрашивает:</b> что делать, если после деплоя всё сломалось?</span>
+            <span class="k2-orby-actions">
+              <span class="k2-orby-hint">Подумай 10 секунд, прежде чем ответить</span>
+              <span class="k2-orby-more" aria-hidden="true">Показать ответ ↓</span>
+            </span>
+          </button>
+          <p class="k2-orby-answer" id="k2-orby-a-6-9" hidden>Сначала откатить (старый образ/коммит), потом разбираться. Инцидент записать в бортовой журнал — пригодится.</p>
+          <button class="k2-orby-know" type="button">Знаю ✓</button>
+        </div>
+          </div>
+          <div class="k2-orby-nav">
+            <button class="k2-orby-arrow k2-orby-prev" type="button" aria-label="Предыдущий вопрос">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+            </button>
+            <span class="k2-orby-count" aria-live="polite">1 / 5</span>
+            <button class="k2-orby-arrow k2-orby-next" type="button" aria-label="Следующий вопрос">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+    </div>
+  </section>
+
+<section class="k2-journal">
+    <div class="k2-journal-head">
+      <h2 class="k2-journal-title">Из бортового журнала <span class="k2-journal-stage" id="k2-journal-stage"></span></h2>
+      <a class="k2-journal-all" href="journal.html">все записи →</a>
+    </div>
+    <div class="k2-journal-grid" id="k2-journal-grid"></div>
+  </section>
+
+  <section class="k2-guide-cta">
+    <div>
+      <p class="k2-guide-cta-title">Хочешь пройти сам?</p>
+      <p class="k2-guide-cta-text">Начни с первого этапа — там паспорт сервера, права и первые службы. Без них остальное не соберётся.</p>
+    </div>
+    <a class="k2-btn-solid" href="#k2-orbit-panels" id="k2-goto-start">С первого этапа →</a>
+  </section>
+
+</main>
+
+<footer class="k2-footer">
+  <div class="k2-footer-inner">
+    <div class="k2-footer-brand">
+      <a class="k2-footer-logo" href="index.html" aria-label="K2DevOps — на главную">
+        <img src="../brand/k2ops-orby-mark.svg" alt="" width="36" height="36">
+        <b class="k2-footer-name">K2<i>DevOps</i></b>
+      </a>
+      <p class="k2-footer-tagline">Маршрут инженера. Пишу о том, что проверил сам.</p>
+      <p class="k2-footer-note">открытый путь: без регистрации и расписания</p>
+    </div>
+
+    <nav class="k2-footer-col" aria-label="Разделы сайта">
+      <h2 class="k2-footer-h">Разделы</h2>
+      <ul class="k2-footer-list">
+        <li><a href="index.html">Орбита</a></li>
+        <li><a href="journal.html">Бортовой журнал</a></li>
+        <li><a href="atlas.html">Атлас</a></li>
+        <li><a href="mission.html">Миссия</a></li>
+        <li><a href="tag.html">Теги</a></li>
+      </ul>
+    </nav>
+
+    <nav class="k2-footer-col" aria-label="Журнал">
+      <h2 class="k2-footer-h">В журнале</h2>
+      <ul class="k2-footer-list">
+        <li><a href="journal.html">Все записи</a></li>
+      </ul>
+    </nav>
+
+    <nav class="k2-footer-col" aria-label="Связь и подписка">
+      <h2 class="k2-footer-h">Связь</h2>
+      <ul class="k2-footer-list">
+        <li><a href="#">RSS</a></li>
+        <li><a href="#">Telegram</a></li>
+        <li><a href="https://github.com/DenisLoza" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="k2-footer-bottom">
+    <div class="k2-footer-bottom-inner">
+      <span>© 2026 K2DevOps · Denis Loza · «На страже галактики»</span>
+      <a class="k2-footer-top" href="#top">Наверх ↑</a>
+    </div>
+  </div>
+</footer>
+
+
+
+
+
+
+
+<script src="../theme/k2ops/assets/k2.js"></script>
+</body>
+</html>

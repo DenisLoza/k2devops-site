@@ -1,0 +1,168 @@
+/* inner-pages.css — общие стили внутренних страниц (Бортовой журнал, Атлас, Миссия).
+   Подключается после k2-site.css и home-var-d5.css. Только классы k2-*. */
+
+.k2-inner{padding-bottom:80px}
+
+/* ---------- шапка страницы ---------- */
+.k2-page-head{padding:56px 0 8px;max-width:760px}
+.k2-page-title{font-family:var(--k2-font-mono);font-size:clamp(30px,3.6vw,46px);line-height:1.08;
+  letter-spacing:-.03em;font-weight:700;color:#fff;margin:0 0 16px}
+.k2-page-head .k2-guide-lede{margin-bottom:0}
+
+/* ---------- рубрики (фильтр журнала) ---------- */
+.k2-rubrics{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 20px}
+.k2-rubic{font-family:var(--k2-font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  padding:7px 13px;border-radius:999px;border:1px solid var(--k2-hairline-strong);background:none;
+  color:var(--k2-muted);cursor:pointer;transition:color .15s,border-color .15s,background .15s}
+.k2-rubic:hover{color:var(--k2-text);border-color:var(--k2-gold)}
+.k2-rubic:focus-visible{outline:2px solid var(--k2-gold);outline-offset:2px}
+.k2-rubic.is-active{background:var(--k2-gold);border-color:var(--k2-gold);color:#0B0C0E;font-weight:700}
+
+/* ---------- журнал: список ---------- */
+.k2-journal-list{border-top:0;padding-top:0}
+.k2-journal-list .k2-journal-grid{grid-template-columns:repeat(3,1fr);gap:14px}
+.k2-jcard-tag-core{color:var(--k2-amber)}
+
+/* ---------- атлас ---------- */
+.k2-atlas{display:grid;gap:14px;margin:8px 0 40px}
+.k2-atlas-group{background:var(--k2-s2);border:1px solid var(--k2-hairline);border-radius:12px;padding:18px 22px}
+.k2-atlas-stage{margin:0 0 6px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  font-family:var(--k2-font-mono);font-size:15px;color:#fff;font-weight:700}
+.k2-atlas-num{color:var(--k2-gold);font-size:12px;letter-spacing:.06em}
+.k2-atlas-sub{color:var(--k2-muted);font-size:11px;font-weight:400;letter-spacing:.06em;text-transform:uppercase}
+.k2-atlas-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.k2-atlas-link{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  padding:10px 2px;border-top:1px solid var(--k2-hairline);color:var(--k2-text);text-decoration:none;
+  font-size:14.5px;transition:color .15s}
+.k2-atlas-link:first-child{border-top:0}
+.k2-atlas-link:hover{color:var(--k2-gold-light);text-decoration:none;animation:k2-atlas-nudge .42s cubic-bezier(.3,.7,.3,1)}
+@keyframes k2-atlas-nudge{0%{transform:translateX(0)}35%{transform:translateX(8px)}100%{transform:translateX(0)}}
+.k2-atlas-link:hover span{color:var(--k2-muted)}
+.k2-atlas-link:hover span .k2-atlas-ok{color:#7CDB9C}
+.k2-atlas-link span{font-family:var(--k2-font-mono);font-size:10px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--k2-muted);white-space:nowrap}
+.k2-atlas-link:focus-visible{outline:2px solid var(--k2-gold);outline-offset:2px}
+
+/* ---------- миссия ---------- */
+.k2-mission{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:26px 0 34px}
+.k2-mission-card{background:var(--k2-s2);border:1px solid var(--k2-hairline);border-radius:12px;padding:20px 22px}
+.k2-mission-h{margin:0 0 8px;font-family:var(--k2-font-mono);font-size:14px;color:#fff;font-weight:700}
+.k2-mission-p{margin:0;font-size:14px;line-height:1.55;color:var(--k2-muted)}
+.k2-mission-story{max-width:720px}
+.k2-mission-h2{font-family:var(--k2-font-mono);font-size:20px;color:#fff;margin:0 0 12px;letter-spacing:-.01em}
+.k2-mission-text{font-size:15.5px;line-height:1.6;color:var(--k2-muted);margin:0 0 12px}
+.k2-mission-cta{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:30px}
+
+@media (max-width:860px){
+  .k2-page-head{padding:34px 0 4px}
+  .k2-journal-list .k2-journal-grid{grid-template-columns:1fr}
+  .k2-mission{grid-template-columns:1fr}
+  .k2-atlas-link{flex-direction:column;gap:4px}
+}
+
+/* ---------- теги ---------- */
+.k2-rubic{display:inline-block;text-decoration:none}
+.k2-tag-all{margin-top:34px;padding-top:22px;border-top:1px solid var(--k2-hairline)}
+.k2-tag-empty{font-size:15px;line-height:1.6;color:var(--k2-muted);max-width:640px}
+.k2-tag-empty a{color:var(--k2-gold-light)}
+.k2-tags{margin:34px 0 0;padding-top:16px;border-top:1px solid var(--k2-hairline);
+  font-family:var(--k2-font-mono);font-size:12px;color:var(--k2-muted)}
+.k2-tags a{color:var(--k2-gold-light);text-decoration:none;margin-right:12px}
+.k2-tags a:hover{text-decoration:underline}
+
+/* плашки-темы этапов на главной — теперь ссылки на подборку по тегу */
+.k2-guide-topics li{padding:0;border:0;background:none}
+.k2-guide-topics a{display:block;padding:4px 11px;color:inherit;text-decoration:none;
+  border:1px solid var(--k2-hairline-strong);border-radius:999px}
+.k2-guide-topics a:hover{color:var(--k2-gold-light);border-color:var(--k2-gold)}
+.k2-guide-topics a:focus-visible{outline:2px solid var(--k2-gold);outline-offset:2px}
+
+/* ссылки-теги внутри строки метаданных статьи */
+.k2-meta-chip a{color:inherit;text-decoration:none}
+.k2-meta-chip a:hover{color:var(--k2-gold-light)}
+.k2-meta-chip a:focus-visible{outline:2px solid var(--k2-gold);outline-offset:2px;border-radius:6px}
+
+/* ==========================================================================
+   Строка метаданных статьи: статус/дата — НЕ хэштеги, визуально разные.
+   - день/дата/время — просто текст (моно, приглушённый);
+   - статус — с цветной точкой и мягкой подложкой;
+   - хэштеги — обведённые плашки с «#» (значит — кликабельно, ведёт на подборку).
+   ========================================================================== */
+.k2-meta{align-items:center;gap:8px}
+.k2-meta-day{color:var(--k2-gold);font-weight:600}
+.k2-meta-info{color:var(--k2-muted)}
+.k2-meta-sep{color:var(--k2-steel-light)}
+.k2-meta-status{display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 8px;
+  border-radius:999px;background:rgba(62,155,106,.10);color:#8FD3B0;font-family:var(--k2-font-mono);
+  font-size:11px;letter-spacing:.02em}
+.k2-meta-dot{width:6px;height:6px;border-radius:50%;background:#3E9B6A;box-shadow:0 0 8px rgba(62,155,106,.75);flex:0 0 auto}
+.k2-meta-tags{display:inline-flex;gap:8px;margin-left:6px}
+.k2-hashtag{font-family:var(--k2-font-mono);font-size:11.5px;color:var(--k2-gold-light);text-decoration:none;
+  border:1px solid var(--k2-hairline-strong);border-radius:999px;padding:2px 10px;transition:border-color .15s,color .15s}
+.k2-hashtag:hover{border-color:var(--k2-gold);color:#fff}
+.k2-hashtag:focus-visible{outline:2px solid var(--k2-gold);outline-offset:2px}
+@media (max-width:860px){ .k2-meta-tags{margin-left:0} }
+
+/* уровень материала (новичку / мидлу / синьору) — золотой чип */
+.k2-meta-status-level{background:rgba(201,162,39,.10);color:var(--k2-gold-light)}
+.k2-meta-status-level .k2-meta-dot{background:var(--k2-gold);box-shadow:0 0 8px rgba(201,162,39,.7)}
+
+/* дубль хэштегов в конце статьи (тот же набор, что в шапке) */
+.k2-tags-row{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 0;padding-top:16px;
+  border-top:1px solid var(--k2-hairline)}
+
+.k2-journal-empty{margin:18px 0 0;font-size:15px;line-height:1.6;color:var(--k2-muted)}
+
+/* Атлас: список группы — максимум 10 строк, дальше внутренняя прокрутка */
+.k2-atlas-list.is-scrollable{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  scrollbar-color:rgba(201,162,39,.55) var(--k2-s2)}
+.k2-atlas-list.is-scrollable::-webkit-scrollbar{width:6px}
+.k2-atlas-list.is-scrollable::-webkit-scrollbar-thumb{background:rgba(201,162,39,.5);border-radius:3px}
+.k2-atlas-list.is-scrollable::-webkit-scrollbar-thumb:hover{background:var(--k2-gold)}
+.k2-atlas-list.is-scrollable::-webkit-scrollbar-track{background:transparent}
+
+/* легенда статусов Атласа и подсказка на чипах статуса */
+.k2-atlas-legend{margin:14px 0 0;font-size:13.5px;line-height:1.55;color:var(--k2-muted)}
+.k2-atlas-legend b{color:var(--k2-text);font-weight:600}
+.k2-atlas-legend em{font-style:normal;color:var(--k2-gold-light);font-family:var(--k2-font-mono);font-size:12px}
+
+.k2-meta-check{display:inline-block;font-size:12px;line-height:1;font-weight:700;color:#8FD3B0}
+
+/* «проверено ✓» — зелёный (в списке Атласа и в чипе статьи) */
+.k2-atlas-ok, .k2-atlas-ok b{font-style:normal;color:#7CDB9C;font-weight:600}
+.k2-atlas-legend .k2-atlas-ok, .k2-atlas-legend .k2-atlas-ok b{color:#7CDB9C;text-shadow:0 0 10px rgba(124,219,156,.45)}
+.k2-meta-status-done{background:rgba(62,155,106,.14);color:#7CDB9C}
+.k2-meta-check{color:#7CDB9C}
+
+/* «Проверено руками» — зелёный + галочка */
+.k2-mission-h-ok{color:#7CDB9C;text-shadow:0 0 10px rgba(124,219,156,.35)}
+.k2-mission-check{display:inline-block;margin-right:8px;font-size:13px}
+
+/* «не проверено» — серая пометка для теоретических материалов */
+.k2-meta-status-unverified{background:rgba(255,255,255,.05);color:var(--k2-muted)}
+.k2-atlas-unver{font-style:normal;color:var(--k2-muted);opacity:.85}
+.k2-atlas-legend .k2-atlas-unver b{color:var(--k2-muted);font-weight:600}
+
+/* кнопка «Копировать» в блоке кода */
+.k2-code-copy{margin-left:8px;background:none;border:1px solid var(--k2-hairline-strong);border-radius:999px;
+  padding:2px 10px;font-family:var(--k2-font-mono);font-size:10.5px;letter-spacing:.02em;
+  color:var(--k2-gold-light);cursor:pointer;transition:border-color .15s,color .15s}
+.k2-code-copy:hover{border-color:var(--k2-gold);color:#fff}
+.k2-code-copy:focus-visible{outline:2px solid var(--k2-gold);outline-offset:2px}
+.k2-code-copy-done{color:#7CDB9C;border-color:rgba(124,219,156,.55)}
+
+/* блок «пример» (вывод/сеанс) — не код: без кнопки копирования, чуть приглушённее */
+.k2-code-example{opacity:.86}
+.k2-code-example .k2-code-lang{color:var(--k2-muted);font-style:normal}
+
+/* инлайн-код: клик — скопировать */
+.k2-article code.k2-code-inline{cursor:pointer;transition:background .15s,color .15s}
+.k2-article code.k2-code-inline:hover{background:rgba(201,162,39,.16);color:var(--k2-gold-light)}
+.k2-article code.k2-code-copied{background:rgba(124,219,156,.2);color:#7CDB9C}
+
+.k2-hint{font-family:var(--k2-font-mono);font-size:11.5px;font-weight:400;letter-spacing:.02em;color:var(--k2-muted)}
+
+/* таблицы «Шаги» (первая колонка — №): узкая первая колонка, остальные поровну */
+.k2-proofs.k2-proofs-num th:nth-child(1), .k2-proofs.k2-proofs-num td:nth-child(1){width:2.4em;padding-right:6px}
+.k2-proofs.k2-proofs-num th:nth-child(2), .k2-proofs.k2-proofs-num td:nth-child(2),
+.k2-proofs.k2-proofs-num th:nth-child(3), .k2-proofs.k2-proofs-num td:nth-child(3){width:auto}

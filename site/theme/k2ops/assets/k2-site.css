@@ -1,0 +1,978 @@
+/* ============================================================================
+   K2DevOps · k2-site.css — ЕДИНСТВЕННЫЙ файл стилей сайта.
+   Всё, что относится к оформлению сайта, живёт здесь: тема + главная (D5) +
+   внутренние страницы. Других css-файлов у сайта нет (кроме fonts.css).
+
+   ОГЛАВЛЕНИЕ (поиск по разделу: Ctrl+F «NН. »)
+   A. ТЕМА (база старого k2-site.css)
+     A01. Токены — цвета, шрифты, размеры
+     A02. База — сброс, фон, ссылки, утилиты
+     A03. Шапка — лого, меню, бургер, мобильная панель
+     A04. Статья — крошки, формат, заголовок, лид, мета, оглавление
+     A05. Блоки кода и вывод команд
+     A06. Врезки, примеры
+     A07. Таблица доказательств
+     A08. Схемы (figure + SVG)
+     A09. Выводы, карточки, подвал (старый)
+     A10. Мобильные правила (≤ 820px)
+   B. ГЛАВНАЯ (D5): орбита в hero, линейка, панели, Orby, журнал, футер
+   C. ВНУТРЕННИЕ СТРАНИЦЫ: атлас, теги, статья, шапка-паспорт, код-копия
+
+   ПРАВИЛА: только классы k2-*; схема k2-<блок>-<элемент>[-модификатор];
+   никаких стилей по id (id — только JS-хуки); никаких style="" и <style>;
+   все анимации — @keyframes, все @media — в конце своих разделов.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   01. ТОКЕНЫ
+   Зачем: палитра и типографика задаются в одном месте. Смена фирменного золота —
+   одна строка здесь, и цвет меняется на всём сайте.
+   Источник: docs/BRAND-GUIDE.md §2, site/DESIGN-SPEC.md.
+   --------------------------------------------------------------------------- */
+:root{
+  /* палитра */
+  --k2-black:#0B0C0E;       /* основной фон */
+  --k2-panel:#16181D;       /* панели, карточки, оглавление */
+  --k2-panel-alt:#14171B;   /* шапки таблиц, строка терминала */
+  --k2-steel:#2A2E35;       /* тонкие границы */
+  --k2-steel-light:#3A4048; /* границы заметных элементов, чипы */
+  --k2-gold:#C9A227;        /* акцент бренда */
+  --k2-gold-light:#E8C766;  /* акцент для текста и ссылок (контраст на тёмном) */
+  --k2-amber:#FFB000;       /* метки формата, сигналы внимания */
+  --k2-red:#C2453D;         /* ошибка, опасность */
+  --k2-green:#3E9B6A;       /* успех, «исправлено» */
+  --k2-text:#E8E6E0;        /* основной текст */
+  --k2-muted:#9AA0A8;       /* подписи, метаданные */
+  --k2-footer:#0F1114;      /* подвал */
+
+  /* типографика */
+  --k2-font-body:Inter,"Segoe UI",system-ui,sans-serif;
+  --k2-font-mono:"JetBrains Mono",Consolas,monospace;
+
+  /* геометрия */
+  --k2-shell:1140px;        /* ширина «оболочки» сайта */
+  --k2-column:780px;        /* ширина текстовой колонки статьи */
+  --k2-radius:10px;
+
+  /* поверхности/рамки (из D5) */
+  --k2-s1:#111318;
+  --k2-s2:#16181D;
+  --k2-s3:#1C2027;
+  --k2-hairline:rgba(255,255,255,.07);
+  --k2-hairline-strong:rgba(255,255,255,.13);
+  --k2-space-section:96px;
+}
+
+/* ---------------------------------------------------------------------------
+   02. БАЗА
+   Зачем: предсказуемая коробка (border-box) и общий ритм текста.
+   --------------------------------------------------------------------------- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}   /* плавный переход по якорям оглавления */
+body{margin:0;background:var(--k2-black);color:var(--k2-text);
+     font-family:var(--k2-font-body);line-height:1.65;letter-spacing:.01em}
+a{color:var(--k2-gold-light);text-decoration:none}
+a:hover{text-decoration:underline}
+.k2-mono{font-family:var(--k2-font-mono)}   /* утилита: моноширинный фрагмент в тексте */
+
+/* Фон и цвет дублируются с повышенной специфичностью: тема WordPress грузит
+   свои стили (block themes), и правило body{...} может быть перекрыто. */
+body.k2-body{background:var(--k2-black);color:var(--k2-text);margin:0}
+.k2-post-content img{max-width:100%;height:auto;border-radius:var(--k2-radius)}
+.k2-post-content a{color:var(--k2-gold-light)}
+.k2-post-content code{font-family:var(--k2-font-mono);font-size:.92em;background:#0E1013;
+                      padding:2px 6px;border-radius:4px;color:#D8D6CE}
+.k2-post-content pre{background:#0E1013;border:1px solid var(--k2-steel);border-radius:var(--k2-radius);
+                     padding:14px 16px;overflow-x:auto;font-family:var(--k2-font-mono);font-size:13px;
+                     line-height:1.55;color:#D8D6CE;white-space:pre-wrap;word-break:break-word}
+
+/* ---------------------------------------------------------------------------
+   03. ШАПКА
+   Зачем: навигация и поиск всегда под рукой. Шапка «прилипает» к верху —
+   на длинной статье это экономит прокрутку к меню.
+   На узком экране меню прячется, появляется бургер и панель k2-mobile-nav.
+   --------------------------------------------------------------------------- */
+.k2-header{position:sticky;top:0;z-index:10;height:64px;background:rgba(11,12,14,.88);
+           backdrop-filter:blur(10px);border-bottom:1px solid var(--k2-steel)}
+.k2-header-inner{max-width:var(--k2-shell);margin:0 auto;padding:0 24px;height:100%;
+                  display:flex;align-items:center;justify-content:space-between}
+.k2-brand{display:flex;align-items:center;gap:10px;color:var(--k2-text)}
+.k2-brand-orb{width:34px;height:34px;border-radius:50%;border:2px solid var(--k2-gold);
+               display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--k2-gold)}
+.k2-brand-logo{width:44px;height:44px;border-radius:11px;display:block;flex:0 0 auto}
+  /* логотип из brand/site-icon-512.png вместо CSS-кружка */
+.k2-brand-name{font-family:var(--k2-font-mono);font-size:17px}
+.k2-brand-accent{font-style:normal;color:var(--k2-gold)}   /* «Ops» золотым */
+.k2-nav{font-family:var(--k2-font-mono);font-size:13px}
+.k2-nav-link{color:var(--k2-muted);margin-left:22px}
+.k2-nav-link-current{color:var(--k2-gold)}               /* текущий раздел */
+.k2-search{border:1px solid var(--k2-steel-light);border-radius:8px;padding:6px 10px;
+           color:var(--k2-muted);font-size:12px}
+
+/* бургер: три полоски из одной линии и её псевдоэлементов.
+   Центрирование — flex, а не расчёт left/top: при border-box рамка 1px
+   съедала ширину, и полоски уезжали влево, а «крестик» — вверх-влево.
+   Цвет — золото бренда: белые полоски читались как «пустая кнопка». */
+.k2-burger{display:none;align-items:center;justify-content:center;padding:0;
+           background:none;border:1px solid rgba(201,162,39,.5);border-radius:8px;
+           width:38px;height:34px;cursor:pointer}
+.k2-burger-line{position:relative;width:18px;height:2px;border-radius:1px;
+                background:var(--k2-gold);transition:background .18s}
+.k2-burger-line::before,.k2-burger-line::after{content:"";position:absolute;left:0;
+                width:18px;height:2px;border-radius:1px;background:var(--k2-gold);transition:transform .18s}
+.k2-burger-line::before{top:-6px}
+.k2-burger-line::after{top:6px}
+/* открытое состояние: полоски сходятся к центру и складываются в «крестик» */
+.k2-burger[aria-expanded="true"] .k2-burger-line{background:transparent}
+.k2-burger[aria-expanded="true"] .k2-burger-line::before{transform:translateY(6px) rotate(45deg);background:var(--k2-gold-light)}
+.k2-burger[aria-expanded="true"] .k2-burger-line::after{transform:translateY(-6px) rotate(-45deg);background:var(--k2-gold-light)}
+
+/* мобильная панель меню: показывается только на узком экране (см. 10) */
+.k2-mobile-nav{display:none;border-bottom:1px solid var(--k2-steel);background:var(--k2-panel)}
+.k2-mobile-nav-link{display:block;padding:12px 24px;color:var(--k2-muted);
+                     font-family:var(--k2-font-mono);font-size:13px;border-bottom:1px solid var(--k2-steel)}
+.k2-mobile-nav-link:last-child{border-bottom:0}
+
+/* ---------------------------------------------------------------------------
+   04. СТАТЬЯ
+   Зачем: единый вид любой записи — от «Halo Alert» до «Ring Check».
+   Порядок блоков: формат → заголовок → лид → мета → оглавление → текст.
+   Вся типографика ограничена .k2-article, чтобы не задевать админку и плагины.
+   --------------------------------------------------------------------------- */
+.k2-crumbs{max-width:var(--k2-column);margin:0 auto;padding:22px 24px 0;
+           font-family:var(--k2-font-mono);font-size:12px;color:var(--k2-muted)}
+.k2-crumbs-link{color:var(--k2-muted)}
+.k2-crumbs-separator{margin:0 8px;opacity:.5}
+
+.k2-main{max-width:var(--k2-column);margin:0 auto;padding:0 24px 80px}
+
+.k2-format{display:inline-flex;align-items:center;gap:8px;font-family:var(--k2-font-mono);
+           font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--k2-amber);
+           margin:18px 0 10px}
+.k2-format::before{content:"";width:26px;height:2px;background:var(--k2-amber)}  /* штрих перед меткой */
+
+.k2-article h1{font-family:var(--k2-font-mono);font-size:32px;line-height:1.25;margin:0 0 14px;
+               font-weight:700;color:#FFFFFF;text-wrap:balance}
+.k2-article h1 b{color:var(--k2-gold)}   /* акцент на названии инструмента */
+.k2-lede{color:var(--k2-muted);font-size:17px;margin:0 0 20px}
+/* обложка материала (ACF k2_cover): 16:9, подпись под картинкой */
+.k2-article-cover{margin:0 0 26px;border:1px solid var(--k2-hairline-strong);border-radius:12px;
+  overflow:hidden;background:var(--k2-panel)}
+.k2-article-cover img{display:block;width:100%;height:auto}
+.k2-article-cover figcaption{padding:10px 14px;font-size:13px;line-height:1.5;color:var(--k2-muted);
+  border-top:1px solid var(--k2-hairline)}
+
+.k2-artifacts{font-family:var(--k2-font-mono);font-size:12.5px;color:var(--k2-muted);margin:0 0 8px}
+.k2-meta-chip{border:1px solid var(--k2-steel-light);border-radius:999px;padding:3px 11px}
+.k2-meta-chip-day{color:var(--k2-gold);border-color:rgba(201,162,39,.45)}      /* номер дня */
+.k2-meta-chip-done{color:#8FD3B0;border-color:rgba(62,155,106,.5)}             /* «исправлено» */
+
+.k2-toc{background:var(--k2-panel);border:1px solid var(--k2-steel);
+        border-left:3px solid var(--k2-gold);border-radius:var(--k2-radius);
+        padding:16px 20px;margin:0 0 30px}
+.k2-toc-title{display:block;font-family:var(--k2-font-mono);font-size:11px;letter-spacing:.14em;
+               text-transform:uppercase;color:var(--k2-gold);margin-bottom:8px}
+.k2-toc-list{margin:0;padding-left:20px;color:var(--k2-muted);font-size:14px}
+.k2-toc-list li{margin:3px 0}
+.k2-toc-link{color:var(--k2-muted)}
+
+/* заголовки разделов: «#» перед текстом — отсылка к терминалу */
+.k2-article h2{font-family:var(--k2-font-mono);font-size:22px;margin:44px 0 12px;line-height:1.3}
+.k2-article h2::before{content:"# ";color:var(--k2-gold);opacity:.65}
+.k2-article h3{font-size:16.5px;margin:24px 0 8px}
+.k2-article p{margin:0 0 14px;font-size:16px}
+.k2-article strong{color:#fff}      /* смысловые акценты внутри текста */
+.k2-article em{color:var(--k2-muted)}
+
+/* ---------------------------------------------------------------------------
+   05. БЛОКИ КОДА
+   Зачем: статья — это команды и их вывод; читаемость кода важнее украшений.
+   Почему перенос строк, а не горизонтальный скролл: длинные строки логов
+   уезжали за край на мобильном (проверено на 390px). Перенесённая строка
+   получает отступ, чтобы её не путали с новой командой.
+   --------------------------------------------------------------------------- */
+.k2-code{background:#0E1013;border:1px solid var(--k2-steel);border-radius:var(--k2-radius);
+         margin:16px 0 20px;overflow:hidden}
+.k2-code-bar{display:flex;align-items:center;gap:8px;background:var(--k2-panel-alt);
+              border-bottom:1px solid var(--k2-steel);padding:8px 14px}
+.k2-code-dot{width:9px;height:9px;border-radius:50%;background:var(--k2-steel-light)}  /* «светофор» окна */
+.k2-code-dot-close{background:var(--k2-red)}
+.k2-code-dot-minimize{background:var(--k2-amber)}
+.k2-code-dot-maximize{background:var(--k2-green)}
+.k2-code-lang{margin-left:auto;font-family:var(--k2-font-mono);font-size:11px;color:var(--k2-muted)}
+.k2-code-pre{margin:0;padding:14px 16px 14px 2.4em;text-indent:-1.1em;
+              font-family:var(--k2-font-mono);font-size:13px;line-height:1.55;color:#D8D6CE;
+              white-space:pre-wrap;word-break:break-word}
+.k2-code-prompt{color:var(--k2-gold)}    /* приглашение $ */
+.k2-code-ok{color:#8FD3B0}               /* успешный результат */
+.k2-code-warn{color:#E8A33D}             /* предупреждение */
+.k2-code-err{color:#E08580}              /* ошибка */
+
+/* ---------------------------------------------------------------------------
+   06. ВРЕЗКИ
+   Зачем: отделить «что это значит» от основного текста.
+   Базовый вид — пояснение; вариант k2-note-danger — предупреждение или ошибка.
+   --------------------------------------------------------------------------- */
+.k2-note{border-left:3px solid var(--k2-gold);background:rgba(201,162,39,.07);
+         padding:14px 18px;border-radius:0 var(--k2-radius) var(--k2-radius) 0;margin:18px 0}
+.k2-note-label{color:var(--k2-gold)}
+.k2-note-danger{border-left-color:var(--k2-red);background:rgba(194,69,61,.08)}
+.k2-note-danger .k2-note-label{color:#E08580}
+
+/* ---------------------------------------------------------------------------
+   07. ТАБЛИЦА ДОКАЗАТЕЛЬСТВ
+   Зачем: «доказательства» — ключевой блок записи (проверка → команда → результат).
+   table-layout:fixed и word-break обязательны: без них длинные команды
+   растягивали таблицу за контейнер и она наезжала на заголовок.
+   --------------------------------------------------------------------------- */
+.k2-proofs{width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse;
+           margin:16px 0 24px;font-size:14px}
+.k2-proofs th{background:var(--k2-panel-alt);color:var(--k2-gold);font-family:var(--k2-font-mono);
+              font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-align:left;
+              padding:9px 12px;border-bottom:1px solid var(--k2-steel-light)}
+.k2-proofs td{padding:10px 12px;border-bottom:1px solid var(--k2-steel);vertical-align:top;
+              color:#CFCCC4;word-break:break-word}
+.k2-proofs th:nth-child(1),.k2-proofs td:nth-child(1){width:26%}   /* проверка */
+.k2-proofs th:nth-child(2),.k2-proofs td:nth-child(2){width:38%}   /* команда */
+.k2-proofs th:nth-child(3),.k2-proofs td:nth-child(3){width:36%}   /* результат */
+.k2-proofs code{font-family:var(--k2-font-mono);font-size:12px;color:var(--k2-gold-light);word-break:break-all}
+.k2-proofs-status{color:var(--k2-green)}                          /* маркер «подтверждено» */
+
+/* ---------------------------------------------------------------------------
+   08. СХЕМЫ
+   Зачем: SVG-инфографика (tools/infographics/) — светлые схемы на тёмной странице,
+   поэтому у figure светлая подложка. Схема шире текстовой колонки на 96px:
+   внутри колонки 780px подписи становятся нечитаемыми.
+   --------------------------------------------------------------------------- */
+.k2-figure{margin:24px 0;background:#F4F6FA;border-radius:12px;padding:10px;
+           border:1px solid var(--k2-steel-light);width:calc(100% + 96px);margin-left:-48px}
+.k2-figure-caption{font-family:var(--k2-font-mono);font-size:11px;color:var(--k2-muted);
+                    padding:8px 6px 2px;text-align:center}
+
+/* ---------------------------------------------------------------------------
+   09. ВЫВОДЫ, КАРТОЧКИ, ПОДВАЛ
+   Зачем: конец записи должен вести дальше — к рунбуку и следующим темам.
+   --------------------------------------------------------------------------- */
+.k2-lessons{list-style:none;padding:0;margin:16px 0}      /* «что понял» */
+.k2-lessons li{position:relative;padding:0 0 12px 30px}
+.k2-lessons li::before{content:"→";position:absolute;left:0;top:0;color:var(--k2-gold)}
+
+.k2-next{display:flex;gap:16px;align-items:flex-start;background:var(--k2-panel);
+         border:1px solid var(--k2-steel);border-radius:12px;padding:18px 20px;margin:28px 0}
+.k2-next-label{font-family:var(--k2-font-mono);font-size:26px;color:var(--k2-gold);line-height:1}
+.k2-next-title{margin:0 0 4px;font-size:15px}
+.k2-next-text{margin:0;color:var(--k2-muted);font-size:14px}
+
+.k2-related{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.k2-card{background:var(--k2-panel);border:1px solid var(--k2-steel);
+         border-radius:var(--k2-radius);padding:14px 16px}
+.k2-card-title{font-size:14px;color:var(--k2-text);display:block;margin-bottom:6px}
+.k2-card-meta{font-family:var(--k2-font-mono);font-size:10.5px;color:var(--k2-muted)}
+.k2-footer-link{color:var(--k2-muted)}
+
+/* ---------------------------------------------------------------------------
+   10. МОБИЛЬНЫЕ ПРАВИЛА (≤ 820px)
+   Зачем: на телефоне меню не помещается — прячем его, показываем бургер.
+   Схемы и карточки требуют отдельной раскладки.
+   --------------------------------------------------------------------------- */
+@media (max-width:820px){
+  .k2-mobile-nav-open{display:block}   /* панель видна, только когда открыта И узкий экран */
+  .k2-nav{display:none}
+  .k2-search{display:none}
+  .k2-burger{display:flex;align-items:center;justify-content:center}
+  .k2-article h1{font-size:26px}
+  .k2-main{padding:0 18px 60px}
+  .k2-figure{margin-left:-18px;width:calc(100% + 36px)}   /* схема почти во всю ширину */
+  .k2-related{grid-template-columns:1fr}                   /* карточки в столбик */
+}
+
+/* ---------------------------------------------------------------------------
+   11. РЕЕСТР КЛАССОВ
+   Назначение: через месяц не гадать, живой класс или мусор.
+   Правило: класс в разметке без записи здесь — ошибка (ловится ревью);
+   класс здесь без использования в макетах — кандидат на удаление.
+
+   ШАПКА (03)
+     k2-header               корень шапки
+     k2-header-inner        контейнер шапки
+     k2-brand                лого-блок
+     k2-brand-orb           знак ORB-1 (CSS-кружок, старый)
+     k2-brand-logo          логотип-картинка из brand/site-icon-512.png
+     k2-brand-name          название «K2DevOps»
+     k2-brand-accent        «Ops» золотым
+     k2-nav                  навигация (десктоп)
+     k2-nav-link            пункт меню
+     k2-nav-link-current   активный раздел
+     k2-search               поле поиска
+     k2-burger               кнопка меню (мобильный)
+     k2-burger-line         полоска бургера
+     k2-mobile-nav           мобильная панель
+     k2-mobile-nav-open     панель открыта
+     k2-mobile-nav-link     пункт мобильного меню
+
+   СТАТЬЯ (04)
+     k2-crumbs               хлебные крошки
+     k2-crumbs-link         ссылка крошек
+     k2-crumbs-separator    разделитель «/»
+     k2-main                 контейнер статьи
+     k2-article              область типографики
+     k2-format               метка формата записи
+     k2-lede                 лид (первый абзац)
+     k2-artifacts            строка ссылок на артефакты
+     k2-meta                 строка метаданных
+     k2-meta-chip           чип метаданных
+     k2-meta-chip-day      чип с номером дня
+     k2-meta-chip-done     чип «исправлено»
+     k2-toc                  оглавление
+     k2-toc-title           заголовок оглавления
+     k2-toc-list            список оглавления
+     k2-toc-link            ссылка оглавления
+
+   КОД (05)
+     k2-code                 блок кода
+     k2-code-bar            строка терминала
+     k2-code-dot            «светофор» окна
+     k2-code-dot-close     красная точка
+     k2-code-dot-minimize  жёлтая точка
+     k2-code-dot-maximize  зелёная точка
+     k2-code-lang           подпись языка/хоста
+     k2-code-pre            сам вывод
+     k2-code-prompt         приглашение $
+     k2-code-ok             успех
+     k2-code-warn           предупреждение
+     k2-code-err            ошибка
+
+   ВРЕЗКИ (06)
+     k2-note                 пояснение
+     k2-note-danger         предупреждение
+     k2-note-label          выделенная подпись
+
+   ТАБЛИЦЫ (07)
+     k2-proofs               таблица доказательств
+     k2-proofs-status       маркер «подтверждено»
+
+   СХЕМЫ (08)
+     k2-figure               контейнер схемы
+     k2-figure-caption      подпись схемы
+
+   ЗАВЕРШЕНИЕ (09)
+     k2-lessons              выводы «что понял»
+     k2-next                 блок «следующий шаг»
+     k2-next-label          номер рунбука
+     k2-next-title          заголовок блока
+     k2-next-text           описание
+     k2-related              сетка похожих записей
+     k2-card                 карточка записи
+     k2-card-title          заголовок карточки
+     k2-card-meta           метаданные карточки
+     k2-footer               подвал
+     k2-footer-inner        контейнер подвала
+     k2-footer-link         ссылка подвала
+   --------------------------------------------------------------------------- */
+
+
+/* ==========================================================================
+   B. ГЛАВНАЯ (D5): орбита в hero, линейка этапов, панели, Orby, журнал, футер
+   ========================================================================== */
+/* Вариант D5 — орбита-переключатель ПЕРЕЕХАЛА В HERO: справа вместо
+   статичной картинки — интерактивная сфера с орбитой и узлами; панель этапа — ниже.
+   База: D4. Макет, не продакшн.
+
+   Оригинальный комментарий D4:
+   Вариант D4 — «Орбита-переключатель»: эллиптическая орбита вокруг Orby,
+   6 кликабельных узлов, панель этапа справа переключается мгновенно (без скролла).
+   База: D1. Макет, не продакшн.
+
+   Оригинальный комментарий D1:
+   Вариант D1 — «Маршрут + Orby» с приёмами DESIGN.md (getdesign.md):
+   лестница поверхностей (Raycast), полупрозрачные hairline-рамки (Resend),
+   display-шкала заголовка (ClickHouse), ритм секций 96px, stat-числа.
+   База: home-var-c3.css. Это макет для сравнения — не продакшн.
+
+   Оригинальный комментарий C3:
+   Вариант C3 «Маршрут + Orby» — финальная сборка концепции C2:
+   линия этапов с иконками, панель «что внутри», сфера Orby как визуальный якорь,
+   вопросы от наставника в каждом этапе, живые записи с эмоциями персонажа.
+
+   Активы: site/brand/mascot-emotions/*.png (прозрачный фон),
+           site/brand/icons/*.svg (встроены инлайн — берут цвет из currentColor). */
+
+
+.k2-guide-page{max-width:1140px;margin:0 auto;padding:0 24px 80px}
+
+/* ---------- hero: текст + сфера ---------- */
+.k2-guide-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;
+  padding:52px 0 34px}
+.k2-guide-hero-text{max-width:600px}
+.k2-guide-kicker{font-family:var(--k2-font-mono);font-size:11.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--k2-muted);margin:0 0 18px}
+.k2-guide-title{font-family:var(--k2-font-mono);font-size:clamp(27px,3.4vw,42px);line-height:1.16;
+  letter-spacing:-.03em;color:#fff;margin:0 0 18px;font-weight:700;max-width:620px}
+.k2-guide-lede{font-size:17px;line-height:1.62;color:var(--k2-muted);margin:0 0 18px;max-width:560px}
+.k2-guide-note{display:flex;align-items:center;gap:9px;font-family:var(--k2-font-mono);
+  font-size:11.5px;color:var(--k2-muted);margin:0}
+.k2-guide-note-dot{width:7px;height:7px;border-radius:50%;background:var(--k2-green);
+  box-shadow:0 0 10px rgba(62,155,106,.8);flex:0 0 auto}
+
+/* stat-числа: крупное золотое число + подпись (приём ClickHouse) */
+.k2-stats{display:flex;gap:36px;margin:30px 0 0;padding-top:22px;
+  border-top:1px solid var(--k2-hairline)}
+.k2-stat{display:flex;flex-direction:column;gap:4px}
+.k2-stat-num{font-family:var(--k2-font-mono);font-size:30px;font-weight:700;line-height:1;
+  letter-spacing:-.02em;color:var(--k2-gold-light)}
+.k2-stat-label{font-family:var(--k2-font-mono);font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--k2-muted)}
+
+/* сцена со сферой: кольца + точка на орбите */
+.k2-orb-scene{position:relative;height:400px;display:flex;align-items:center;justify-content:center}
+.k2-orb-img{width:min(400px,92%);height:auto;position:relative;z-index:2;
+  filter:drop-shadow(0 28px 55px rgba(0,0,0,.65));
+  mix-blend-mode:lighten}   /* чёрный фон рендера растворяется на тёмной странице */
+.k2-orbit{position:absolute;border:1px dashed rgba(201,162,39,.28);border-radius:50%;z-index:1}
+.k2-orbit-1{width:360px;height:360px}
+.k2-orbit-2{width:460px;height:300px;transform:rotate(22deg)}
+.k2-orbit-3{width:300px;height:440px;transform:rotate(-14deg);z-index:0}
+
+/* маленькая точка, идущая по орбите */
+.k2-orbit-run{position:absolute;width:360px;height:360px;z-index:1;
+  animation:k2-orbit-spin 26s linear infinite}
+.k2-orbit-run i{position:absolute;top:-4px;left:calc(50% - 4px);width:8px;height:8px;border-radius:50%;
+  background:var(--k2-gold);box-shadow:0 0 14px rgba(201,162,39,.9)}
+@keyframes k2-orbit-spin{to{transform:rotate(360deg)}}
+
+.k2-orb-caption{position:absolute;bottom:2px;right:6px;font-family:var(--k2-font-mono);
+  font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--k2-muted);opacity:.75}
+
+/* ---------- линия этапов ---------- */
+.k2-route{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;
+  padding:64px 0 8px;margin:0 0 6px}
+.k2-route-line{position:absolute;left:4%;right:4%;top:47px;height:2px;background:var(--k2-steel-light)}
+.k2-stop{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;
+  background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;
+  text-align:center;transition:transform .16s ease}
+.k2-stop-node{width:13px;height:13px;border-radius:50%;background:var(--k2-black);
+  border:2px solid var(--k2-steel-light);position:relative;z-index:1;transition:all .18s ease}
+.k2-stop-icon{width:20px;height:20px;color:#8A9099;margin-top:6px;transition:color .18s ease}
+.k2-stop-num{font-family:var(--k2-font-mono);font-size:10px;color:var(--k2-muted)}
+.k2-stop-name{font-family:var(--k2-font-mono);font-size:13px;color:var(--k2-text)}
+.k2-stop-sub{font-family:var(--k2-font-mono);font-size:9.5px;color:var(--k2-muted)}
+.k2-stop:hover .k2-stop-node{border-color:var(--k2-gold)}
+.k2-stop:hover .k2-stop-icon,.k2-stop:hover .k2-stop-name{color:var(--k2-gold-light)}
+.k2-stop-active .k2-stop-node{background:var(--k2-gold);border-color:var(--k2-gold);
+  box-shadow:0 0 0 6px rgba(201,162,39,.14)}
+.k2-stop-active .k2-stop-icon,.k2-stop-active .k2-stop-name{color:var(--k2-gold-light)}
+.k2-stop-active .k2-stop-sub{color:var(--k2-gold)}
+
+/* ---------- панель этапа ---------- */
+.k2-guide-panels{margin:24px 0 var(--k2-space-section)}
+.k2-guide-panel{background:var(--k2-s2);border:1px solid var(--k2-hairline);
+  border-radius:12px;padding:24px 26px;border-top:2px solid var(--k2-gold)}
+.k2-guide-panel + .k2-guide-panel{margin-top:16px}
+.k2-panel-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.k2-panel-icon{width:26px;height:26px;color:var(--k2-gold);flex:0 0 auto}
+.k2-guide-h{font-family:var(--k2-font-mono);font-size:19px;color:#fff;margin:0;font-weight:700}
+.k2-guide-p{font-size:15.5px;line-height:1.6;color:var(--k2-muted);margin:0 0 16px;max-width:680px}
+.k2-guide-topics{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 18px}
+.k2-guide-links{display:grid;gap:1px;background:var(--k2-hairline);border:1px solid var(--k2-hairline);
+  border-radius:10px;overflow:hidden}
+.k2-guide-link{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  background:var(--k2-s1);padding:12px 16px;color:var(--k2-text);font-size:14.5px;
+  transition:background .16s ease,color .16s ease}
+.k2-guide-link:hover, .k2-guide-link:hover span{color:var(--k2-gold-light);text-decoration:none}
+.k2-guide-link:hover{animation:k2-guide-nudge .42s cubic-bezier(.3,.7,.3,1)}
+@keyframes k2-guide-nudge{0%{transform:translateX(0)}35%{transform:translateX(8px)}100%{transform:translateX(0)}}
+.k2-guide-link span{font-family:var(--k2-font-mono);font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--k2-muted);white-space:nowrap}
+.k2-orby-img{width:88px;height:auto;flex:0 0 auto;opacity:.95;mix-blend-mode:lighten}
+.k2-orby-text{margin:0;font-size:14px;line-height:1.55;color:var(--k2-muted)}
+.k2-orby-text b{color:var(--k2-gold);font-weight:600}
+
+/* JS-режим: один этап за раз */
+.k2-guide-js .k2-guide-panels{min-height:200px}
+.k2-guide-js .k2-guide-panel{display:none}
+.k2-guide-js .k2-guide-panel + .k2-guide-panel{margin-top:0}
+.k2-guide-js .k2-guide-panel-active{display:block;animation:k2-fade .22s ease}
+@keyframes k2-fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* prefers-reduced-motion: не глушим — у владельца в Windows эффекты анимации отключены, анимации нужны */
+
+/* ---------- из журнала ---------- */
+.k2-journal{border-top:1px solid var(--k2-hairline);padding-top:64px}
+.k2-journal-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+.k2-journal-title{font-family:var(--k2-font-mono);font-size:12px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--k2-muted);margin:0;font-weight:400}
+.k2-journal-all{font-family:var(--k2-font-mono);font-size:12px;color:var(--k2-gold-light)}
+.k2-journal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.k2-jcard{position:relative;display:flex;flex-direction:column;gap:8px;padding:20px 96px 20px 20px;
+  background:var(--k2-s2);border:1px solid var(--k2-hairline);border-radius:12px;
+  color:var(--k2-text);transition:border-color .16s ease,transform .16s ease}
+.k2-jcard:hover{border-color:var(--k2-gold);transform:translateY(-3px);text-decoration:none}
+.k2-jcard-tag{font-family:var(--k2-font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.k2-jcard-tag-alert{color:#E08580}
+.k2-jcard-tag-check{color:#8FD3B0}
+.k2-jcard-tag-spin{color:var(--k2-gold-light)}
+.k2-jcard-name{font-size:16px;line-height:1.4;color:#fff}
+.k2-jcard-text{font-size:13.5px;line-height:1.55;color:var(--k2-muted);margin-top:auto}
+
+/* ---------- cta ---------- */
+.k2-guide-cta{display:flex;gap:24px;align-items:center;justify-content:space-between;
+  margin-top:46px;padding:22px 24px;background:var(--k2-s2);
+  border:1px solid var(--k2-hairline);border-left:3px solid var(--k2-gold);border-radius:12px}
+.k2-guide-cta-title{font-family:var(--k2-font-mono);font-size:16px;color:#fff;margin:0 0 4px}
+.k2-guide-cta-text{margin:0;color:var(--k2-muted);font-size:14.5px;max-width:560px}
+.k2-btn-solid{font-family:var(--k2-font-mono);font-size:13px;padding:11px 20px;border-radius:8px;
+  background:var(--k2-gold);color:#0B0C0E;font-weight:700;white-space:nowrap;transition:background .16s}
+.k2-btn-solid:hover{background:var(--k2-gold-light);text-decoration:none}
+
+/* ---------- мобильный ---------- */
+@media (max-width:860px){
+  .k2-guide-page{padding:0 18px 60px}
+  .k2-guide-hero{grid-template-columns:1fr;gap:12px;padding:34px 0 20px}
+  .k2-orb-scene{height:270px;order:-1}
+  .k2-orb-img{width:min(260px,80%)}
+  .k2-orbit-1,.k2-orbit-run{width:250px;height:250px}
+  .k2-orbit-2{width:300px;height:200px}
+  .k2-orbit-3{width:200px;height:300px}
+  .k2-orb-caption{display:none}
+  .k2-route{grid-template-columns:repeat(3,1fr);row-gap:20px;padding:24px 0 4px}
+  .k2-route-line{display:none}
+  .k2-stop{align-items:flex-start;text-align:left}
+  .k2-guide-panel{padding:20px}
+  .k2-guide-link{flex-direction:column;gap:4px}
+  .k2-orby-ask{flex-direction:column;align-items:flex-start;gap:8px}
+  .k2-orby-img{width:72px}
+  .k2-journal-grid{grid-template-columns:1fr}
+  .k2-jcard{padding-right:20px}
+  .k2-jcard-img{width:56px;opacity:.85}
+  .k2-guide-cta{flex-direction:column;align-items:flex-start}
+}
+
+/* ---------- code-window (используем .k2-code* из темы) ---------- */
+.k2-guide-panel .k2-code{margin:4px 0 18px;border-color:var(--k2-hairline);
+  background:#0E1013;border-radius:10px}
+.k2-guide-panel .k2-code-bar{border-bottom-color:var(--k2-hairline)}
+.k2-guide-panel .k2-code-pre{max-width:100%}
+
+/* мобильный: stat-числа в ряд не влезают — столбиком */
+@media (max-width:860px){
+  .k2-stats{gap:18px;flex-wrap:wrap}
+  .k2-stat-num{font-size:24px}
+}
+.k2-orbstage-visual{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
+.k2-orbstage-dial{position:relative;width:100%;aspect-ratio:1}
+.k2-orbstage-glow{position:absolute;inset:14%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 50% 45%, rgba(201,162,39,.12), rgba(201,162,39,.03) 48%, transparent 66%);
+  filter:blur(12px)}
+.k2-orbit-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.k2-orbstage-orb{position:absolute;left:50%;top:50%;width:43%;height:auto;transform:translate(-50%,-50%);
+  mix-blend-mode:lighten;pointer-events:none}
+.k2-orbit-progress{fill:none;stroke:var(--k2-gold);stroke-width:2.4;stroke-linecap:round;
+  stroke-dasharray:100;stroke-dashoffset:100;
+  transition:stroke-dashoffset .45s cubic-bezier(.2,.7,.2,1)}
+
+/* узлы */
+.k2-onode{cursor:pointer;outline:none}
+.k2-onode-hit{fill:transparent}
+.k2-onode:hover .k2-onode-dot,.k2-onode:focus-visible .k2-onode-dot{stroke:var(--k2-gold-light)}
+.k2-onode.is-done .k2-onode-dot{fill:rgba(201,162,39,.22);stroke:var(--k2-gold)}
+.k2-onode.is-active .k2-onode-dot{fill:var(--k2-gold);stroke:var(--k2-gold-light);stroke-width:1.8}
+.k2-onode.is-active .k2-onode-num{fill:#0B0C0E;font-weight:700}
+.k2-onode:focus-visible .k2-onode-dot{stroke-width:2.4}
+.k2-otag.is-active{fill:var(--k2-gold-light);font-weight:700}
+
+/* показания под орбитой */
+.k2-orbstage-readout{display:flex;align-items:baseline;gap:8px;font-family:var(--k2-font-mono)}
+.k2-orbstage-readout b{font-size:24px;font-weight:700;line-height:1;color:#fff;letter-spacing:-.02em}
+.k2-orbstage-readout i{font-style:normal;font-size:12px;color:var(--k2-muted)}
+.k2-orbstage-readout span{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--k2-gold-light);margin-left:6px}
+
+/* панель этапа справа */
+.k2-orbstage .k2-guide-panels{margin:0}
+.k2-orbstage .k2-guide-js .k2-guide-panels{min-height:0}
+.k2-orbstage .k2-guide-panel{animation:none}
+.k2-orbstage .k2-guide-js .k2-guide-panel-active{animation:k2-fade .28s cubic-bezier(.2,.7,.2,1)}
+
+/* чипы для мобильного (на десктопе не нужны — узлы и подписи видны) */
+
+@media (max-width:960px){
+  .k2-orbstage{grid-template-columns:1fr;gap:18px}
+  .k2-orbstage-dial{max-width:360px;margin:0 auto}
+  .k2-otag{display:none}            /* подписи у эллипса на узком экране налезают */
+  .k2-orbstage-visual{order:0}
+}
+
+/* ==========================================================================
+   D5 — ОРБИТА В HERO
+   ========================================================================== */
+/* колонки: текст свободнее, орбита уже и ближе к правому краю — подписи не липнут к лиду */
+@media (min-width:861px){
+  .k2-guide-hero{grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:56px}
+  .k2-guide-hero .k2-orbstage-visual{width:100%;align-items:flex-end}
+  .k2-guide-hero .k2-orbstage-dial{max-width:400px;margin-left:auto}
+}
+.k2-orbstage-caption{font-family:var(--k2-font-mono);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--k2-muted);opacity:.75}
+
+@media (max-width:960px){
+  .k2-guide-hero .k2-orbstage-dial{max-width:min(360px,86vw)}
+}/* окно орбиты стало меньше (460→400), поэтому подписи и цифры в SVG крупнее —
+   иначе на экране они ~8px и не читаются */.k2-otag{font-family:var(--k2-font-mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;fill:var(--k2-muted);pointer-events:none;user-select:none;transition:fill .25s}.k2-onode-num{font-family:var(--k2-font-mono);font-size:10px;fill:var(--k2-muted);pointer-events:none;user-select:none;transition:fill .25s}
+
+/* ==========================================================================
+   D5 — подсказки, что узлы орбиты кликабельны
+   1) «спутник» медленно идёт по эллипсу (JS, rAF);
+   2) активный узел мягко пульсирует (halo);
+   3) при наведении узел увеличивается, подпись загорается золотом.
+   ========================================================================== */
+.k2-comet-glow{fill:url(#k2-comet-grad)}
+.k2-comet-core{fill:#FFF3C4}
+.k2-comet-dot{fill:var(--k2-gold-light)}
+/* узел, мимо которого пролетает комета, на миг вспыхивает */
+.k2-onode.is-passing .k2-onode-dot{fill:rgba(201,162,39,.55);stroke:#FFF3C4}
+.k2-otag.is-passing{fill:#FFF3C4}
+
+.k2-onode-dot,.k2-onode-halo{transform-box:fill-box;transform-origin:center}
+.k2-onode-halo{fill:none;stroke:var(--k2-gold);stroke-width:1.2;opacity:0;pointer-events:none}
+.k2-onode.is-active .k2-onode-halo{animation:k2-orb-halo 2.6s ease-out infinite}
+@keyframes k2-orb-halo{
+  0%{transform:scale(1);opacity:.55}
+  70%{transform:scale(2.3);opacity:0}
+  100%{transform:scale(2.3);opacity:0}
+}
+.k2-onode:hover .k2-onode-dot{transform:scale(1.28)}.k2-onode-dot{fill:#0B0C0E;stroke:rgba(201,162,39,.5);stroke-width:1.8;transition:fill .25s,stroke .25s,transform .18s}
+
+/* наведение на узел подсвечивает его подпись (узлы идут раньше подписей в SVG) */
+.k2-onode[data-node="1"]:hover ~ .k2-otag[data-tag="1"]
+.k2-onode[data-node="2"]:hover ~ .k2-otag[data-tag="2"]
+.k2-onode[data-node="3"]:hover ~ .k2-otag[data-tag="3"]
+.k2-onode[data-node="4"]:hover ~ .k2-otag[data-tag="4"]
+.k2-onode[data-node="5"]:hover ~ .k2-otag[data-tag="5"]
+.k2-onode[data-node="6"]:hover ~ .k2-otag[data-tag="6"]{fill:var(--k2-gold-light)}/* prefers-reduced-motion: в этом макете не глушим — у владельца в Windows отключены эффекты анимации *//* трек орбиты: на уменьшенном окне (400/520) 1px и .10 почти не видно — усиливаем */.k2-orbit-track{fill:none;stroke:rgba(255,255,255,.20);stroke-width:1.2;stroke-dasharray:1.5 7}
+
+/* ==========================================================================
+   D5: линейная линия этапов в hero (дубль навигации к орбите)
+   Колонка уже (≈600px), поэтому мельче шрифты/иконки и линия ставится по центру узлов.
+   ========================================================================== */
+@media (min-width:861px){
+  .k2-guide-hero .k2-route{padding:26px 0 0;margin:22px 0 0;border-top:1px solid var(--k2-hairline);gap:2px}
+  .k2-guide-hero .k2-route-line{top:30px;left:2%;right:2%}
+  .k2-guide-hero .k2-stop{gap:2px}
+  .k2-guide-hero .k2-stop-node{width:11px;height:11px}
+  .k2-guide-hero .k2-stop-icon{width:16px;height:16px;margin-top:5px}
+  .k2-guide-hero .k2-stop-num{font-size:9px}
+  .k2-guide-hero .k2-stop-name{font-size:11px;line-height:1.15}
+  .k2-guide-hero .k2-stop-sub{font-size:8px;line-height:1.15;min-height:18px}
+}
+@media (max-width:860px){
+  .k2-guide-hero .k2-route{padding:14px 0 0;margin:14px 0 0;border-top:1px solid var(--k2-hairline);row-gap:14px}
+  .k2-guide-hero .k2-route-line{display:none}
+  .k2-guide-hero .k2-stop{align-items:flex-start;text-align:left}
+}/* ==========================================================================
+   D5 — ФУТЕР (современный: 4 колонки, нижняя полоса, доступность)
+   Переопределяет .k2-footer из темы (файл подключается после k2-site.css).
+   ========================================================================== */.k2-footer{background:var(--k2-footer);border-top:1px solid var(--k2-hairline);padding:56px 0 0;color:var(--k2-text);font-size:13.5px}.k2-footer-inner{max-width:var(--k2-shell);margin:0 auto;padding:0 24px;display:grid;justify-content:space-between;flex-wrap:wrap;gap:32px;grid-template-columns:1.6fr 1fr 1fr 1fr;align-items:start}
+
+/* бренд */
+.k2-footer-logo{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.k2-footer-logo img{width:36px;height:36px;border-radius:9px;display:block}
+.k2-footer-name{font-family:var(--k2-font-mono);font-size:16px;letter-spacing:-.01em}
+.k2-footer-name i{font-style:normal;color:var(--k2-gold)}
+.k2-footer-tagline{margin:14px 0 8px;font-size:13px;line-height:1.55;color:var(--k2-muted);max-width:280px}
+.k2-footer-note{margin:0;display:flex;align-items:center;gap:8px;font-family:var(--k2-font-mono);
+  font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--k2-muted);opacity:.85}
+.k2-footer-note::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--k2-green);
+  box-shadow:0 0 8px rgba(62,155,106,.8);flex:0 0 auto}
+
+/* колонки */
+.k2-footer-h{margin:0 0 12px;font-family:var(--k2-font-mono);font-size:10.5px;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--k2-muted)}
+.k2-footer-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.k2-footer-list a{color:var(--k2-text);font-size:13.5px;text-decoration:none;transition:color .15s ease}
+.k2-footer-list a:hover{color:var(--k2-gold-light)}
+
+/* нижняя полоса */
+.k2-footer-bottom{margin-top:40px;border-top:1px solid var(--k2-hairline)}
+.k2-footer-bottom-inner{max-width:var(--k2-shell);margin:0 auto;padding:16px 24px;display:flex;
+  justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  font-family:var(--k2-font-mono);font-size:11.5px;color:var(--k2-muted)}
+.k2-footer-top{color:var(--k2-gold-light);text-decoration:none;white-space:nowrap}
+.k2-footer-top:hover{text-decoration:underline}
+
+/* доступность: видимый фокус для клавиатуры */
+.k2-footer a:focus-visible{outline:2px solid var(--k2-gold);outline-offset:3px;border-radius:2px}
+
+@media (max-width:860px){
+  /* компактный футер: 3 колонки ссылок в один ряд, меньше отступы */
+  .k2-footer{padding-top:32px}
+  .k2-footer-inner{grid-template-columns:1.15fr 1fr .85fr;gap:16px 12px}
+  .k2-footer-brand{grid-column:1 / -1}
+  .k2-footer-tagline{margin:10px 0 6px;font-size:12.5px;line-height:1.45}
+  .k2-footer-note{font-size:9px;letter-spacing:.06em}
+  .k2-footer-h{margin:0 0 8px;font-size:9.5px;letter-spacing:.08em}
+  .k2-footer-list{gap:6px}
+  .k2-footer-list a{font-size:12.5px;line-height:1.3}
+  .k2-footer-bottom{margin-top:20px}
+  .k2-footer-bottom-inner{padding:12px 24px;font-size:10.5px;gap:6px}
+}
+
+/* 7 этапов (00 Start + 01–06): линейка в hero на 7 колонок */
+@media (min-width:861px){
+  .k2-guide-hero .k2-route{grid-template-columns:repeat(7,1fr)}
+}
+@media (max-width:860px){
+  .k2-guide-hero .k2-route{grid-template-columns:repeat(3,1fr)}
+}/* панель этапа — всегда на всю ширину контейнера (align-items:center сжимал её по контенту) */.k2-orbstage{display:flex;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:52px;align-items:stretch;margin:0 0 var(--k2-space-section);flex-direction:column}
+.k2-orbstage > .k2-guide-panels{width:100%;align-self:stretch}/* Orby спрашивает — раскрывающийся блок (вопрос → ответ) */.k2-orby-ask{display:flex;align-items:flex-start;gap:16px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--k2-steel-light)}
+.k2-orby-body{flex:1 1 auto;min-width:0}
+.k2-orby-q{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;padding:0;
+  background:none;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.k2-orby-actions{position:relative;display:flex;align-items:baseline;justify-content:center;gap:16px;min-height:22px}
+.k2-orby-actions .k2-orby-hint{flex:1 1 auto;text-align:center}
+.k2-orby-hint{font-size:12.5px;line-height:1.4;color:var(--k2-gold);font-weight:700;letter-spacing:.01em}
+.k2-orby-q:hover .k2-orby-text{color:#E8E6E0}
+.k2-orby-q:focus-visible{outline:2px solid var(--k2-gold);outline-offset:4px;border-radius:8px}
+.k2-orby-more{position:absolute;right:0;bottom:0;margin-left:0;font-family:var(--k2-font-mono);font-size:11px;letter-spacing:.04em;
+  color:var(--k2-gold-light);white-space:nowrap;border-bottom:1px dashed rgba(201,162,39,.5)}
+.k2-orby-answer{margin:12px 0 0;padding-left:14px;border-left:2px solid var(--k2-gold);
+  font-size:14px;line-height:1.6;color:#D8D6CE}
+.k2-orby-answer a{color:var(--k2-gold-light)}
+.k2-orby-answer code{font-family:var(--k2-font-mono);font-size:12.5px;color:var(--k2-gold-light)}
+@media (max-width:860px){ .k2-orby-more{margin-left:0} }
+
+/* Orby спрашивает: карусель (до 5 вопросов на этап) */
+.k2-orby-slide{display:none}
+.k2-orby-slide.is-active{display:block}
+.k2-orby-nav{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:10px}
+.k2-orby-arrow{width:30px;height:30px;border-radius:50%;border:1px solid var(--k2-hairline-strong);
+  background:none;color:var(--k2-gold-light);display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;padding:0;transition:border-color .15s,color .15s,background .15s}
+.k2-orby-arrow:hover{border-color:var(--k2-gold);color:#fff;background:rgba(201,162,39,.08)}
+.k2-orby-arrow:focus-visible{outline:2px solid var(--k2-gold);outline-offset:2px}
+.k2-orby-count{font-family:var(--k2-font-mono);font-size:11px;color:var(--k2-muted);min-width:34px;text-align:center}
+
+/* материалы этапа: скролл-поле на 5 строк; хэштеги сверху обновляются по видимым строкам (JS) */
+.k2-guide-links.is-scrollable{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  scrollbar-color:rgba(201,162,39,.55) var(--k2-s1)}
+.k2-guide-links.is-scrollable::-webkit-scrollbar{width:6px}
+.k2-guide-links.is-scrollable::-webkit-scrollbar-thumb{background:rgba(201,162,39,.5);border-radius:3px}
+.k2-guide-links.is-scrollable::-webkit-scrollbar-thumb:hover{background:var(--k2-gold)}
+.k2-guide-links.is-scrollable::-webkit-scrollbar-track{background:var(--k2-s1)}
+
+.k2-jcard-tag-ok{color:#7CDB9C}
+
+/* мини-обложка в карточке журнала (если у записи есть k2_cover_thumb): 16:9 + бейдж-эмоция Orby */
+.k2-jcard:has(.k2-jcard-thumb){padding-right:20px}
+.k2-jcard-thumb{position:relative;display:block;border-radius:10px;overflow:hidden;border:1px solid var(--k2-hairline);background:var(--k2-panel)}
+.k2-jcard-thumb-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.k2-jcard-badge{position:absolute;left:10px;top:10px;width:36px;height:36px;object-fit:contain;padding:4px;border-radius:10px;background:rgba(11,12,14,.8);border:1px solid var(--k2-hairline-strong);animation:k2-orby-bob 3.4s ease-in-out infinite}
+.k2-jcard:hover .k2-jcard-badge{transform:scale(1.08) rotate(-4deg);animation:none;transition:transform .2s ease}
+
+/* Orby в записях журнала: лёгкое покачивание + наведение — подскок с наклоном */
+@keyframes k2-orby-bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1.5deg)}}.k2-jcard-img{width:68px;height:68px;object-fit:contain;border-radius:10px;background:rgba(255,255,255,.03);animation:k2-orby-bob 3.4s ease-in-out infinite}.k2-jcard:hover .k2-jcard-img{transform:scale(1.08) rotate(-4deg);animation:none;transition:transform .2s ease}
+
+/* подпись этапа рядом с «Из бортового журнала» */
+.k2-journal-stage{font-family:var(--k2-font-mono);font-size:12px;letter-spacing:.06em;color:var(--k2-gold-light);font-weight:400;text-transform:none}
+
+/* Orby: «Знаю ✓», счётчик новых, сброс прогресса */
+.k2-orby-know{display:inline-block;margin-top:12px;background:none;border:1px solid var(--k2-hairline-strong);
+  border-radius:999px;padding:3px 12px;font-family:var(--k2-font-mono);font-size:11px;
+  color:var(--k2-gold-light);cursor:pointer;transition:border-color .15s,color .15s}
+.k2-orby-know:hover{border-color:var(--k2-gold);color:#fff}
+.k2-orby-know:focus-visible{outline:2px solid var(--k2-gold);outline-offset:2px}
+.k2-orby-fresh{font-family:var(--k2-font-mono);font-size:11px;color:var(--k2-muted);margin-right:12px}
+.k2-orby-forget{background:none;border:0;padding:0 4px;font-family:var(--k2-font-mono);font-size:10.5px;
+  color:var(--k2-muted);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.k2-orby-forget:hover{color:var(--k2-gold-light)}
+
+.k2-orby-slide:not(.is-revealed) .k2-orby-know{display:none}
+
+/* ==========================================================================
+   МОБИЛЬНЫЙ (≤860): орбита-визуал с Orby из hero убрана (лишняя),
+   «выбор этапов» (линейка) — компактная горизонтальная лента-скролл
+   ========================================================================== */
+@media (max-width:860px){
+  .k2-guide-hero-text{min-width:0}
+  .k2-guide-hero .k2-orbstage-visual{display:none}
+  .k2-guide-hero .k2-route{display:flex;overflow-x:auto;min-width:0;max-width:100%;gap:8px;padding:10px 0 2px;margin:10px 0 0;
+    row-gap:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+  .k2-guide-hero .k2-route::-webkit-scrollbar{display:none}
+  .k2-guide-hero .k2-stop{flex:0 0 auto;min-width:76px;align-items:center;text-align:center;gap:2px;
+    padding:7px 9px;border:1px solid var(--k2-hairline);border-radius:10px;background:var(--k2-s1);
+    scroll-snap-align:start}
+  .k2-guide-hero .k2-stop-sub{display:none}
+}
+
+/* мобильный: в Orby-блоке подсказка и «Показать ответ» — друг под другом (не наезжают) */
+@media (max-width:860px){
+  .k2-orby-actions{flex-direction:column;align-items:center;gap:6px}
+  .k2-orby-more{position:static}
+  .k2-orby-fresh{font-size:10px;letter-spacing:0}
+}
+
+
+/* ==========================================================================
+   C. ВНУТРЕННИЕ СТРАНИЦЫ
+   ========================================================================== */
+/* inner-pages.css — общие стили внутренних страниц (Бортовой журнал, Атлас, Миссия).
+   Подключается после k2-site.css и home-var-d5.css. Только классы k2-*. */
+
+.k2-inner{padding-bottom:80px}
+
+/* ---------- шапка страницы ---------- */
+.k2-page-head{padding:56px 0 8px;max-width:760px}
+.k2-page-title{font-family:var(--k2-font-mono);font-size:clamp(30px,3.6vw,46px);line-height:1.08;
+  letter-spacing:-.03em;font-weight:700;color:#fff;margin:0 0 16px}
+.k2-page-head .k2-guide-lede{margin-bottom:0}
+
+/* ---------- рубрики (фильтр журнала) ---------- */
+.k2-rubrics{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 20px}
+.k2-rubic:hover{color:var(--k2-text);border-color:var(--k2-gold)}
+.k2-rubic:focus-visible{outline:2px solid var(--k2-gold);outline-offset:2px}
+.k2-rubic.is-active{background:var(--k2-gold);border-color:var(--k2-gold);color:#0B0C0E;font-weight:700}
+
+/* ---------- журнал: список ---------- */
+.k2-journal-list{border-top:0;padding-top:0}
+.k2-journal-list .k2-journal-grid{grid-template-columns:repeat(3,1fr);gap:14px}
+.k2-jcard-tag-core{color:var(--k2-amber)}
+.k2-jcard-tag-guard{color:#8FB8E0}
+
+/* ---------- атлас ---------- */
+.k2-atlas{display:grid;gap:14px;margin:8px 0 40px}
+.k2-atlas-group{background:var(--k2-s2);border:1px solid var(--k2-hairline);border-radius:12px;padding:18px 22px}
+.k2-atlas-stage{margin:0 0 6px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  font-family:var(--k2-font-mono);font-size:15px;color:#fff;font-weight:700}
+.k2-atlas-num{color:var(--k2-gold);font-size:12px;letter-spacing:.06em}
+.k2-atlas-sub{color:var(--k2-muted);font-size:11px;font-weight:400;letter-spacing:.06em;text-transform:uppercase}
+.k2-atlas-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.k2-atlas-link{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  padding:10px 2px;border-top:1px solid var(--k2-hairline);color:var(--k2-text);text-decoration:none;
+  font-size:14.5px;transition:color .15s}
+.k2-atlas-link:first-child{border-top:0}
+.k2-atlas-link:hover{color:var(--k2-gold-light);text-decoration:none;animation:k2-atlas-nudge .42s cubic-bezier(.3,.7,.3,1)}
+@keyframes k2-atlas-nudge{0%{transform:translateX(0)}35%{transform:translateX(8px)}100%{transform:translateX(0)}}
+.k2-atlas-link:hover span{color:var(--k2-muted)}
+.k2-atlas-link:hover span .k2-atlas-ok{color:#7CDB9C}
+.k2-atlas-link span{font-family:var(--k2-font-mono);font-size:10px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--k2-muted);white-space:nowrap}
+.k2-atlas-link:focus-visible{outline:2px solid var(--k2-gold);outline-offset:2px}
+
+/* ---------- миссия ---------- */
+.k2-mission{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:26px 0 34px}
+.k2-mission-card{background:var(--k2-s2);border:1px solid var(--k2-hairline);border-radius:12px;padding:20px 22px}
+.k2-mission-h{margin:0 0 8px;font-family:var(--k2-font-mono);font-size:14px;color:#fff;font-weight:700}
+.k2-mission-p{margin:0;font-size:14px;line-height:1.55;color:var(--k2-muted)}
+.k2-mission-story{max-width:720px}
+.k2-mission-h2{font-family:var(--k2-font-mono);font-size:20px;color:#fff;margin:0 0 12px;letter-spacing:-.01em}
+.k2-mission-text{font-size:15.5px;line-height:1.6;color:var(--k2-muted);margin:0 0 12px}
+.k2-mission-cta{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:30px}
+
+@media (max-width:860px){
+  .k2-page-head{padding:34px 0 4px}
+  .k2-journal-list .k2-journal-grid{grid-template-columns:1fr}
+  .k2-mission{grid-template-columns:1fr}
+  .k2-atlas-link{flex-direction:column;gap:4px}
+}/* ---------- теги ---------- */.k2-rubic{font-family:var(--k2-font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:7px 13px;border-radius:999px;border:1px solid var(--k2-hairline-strong);background:none;color:var(--k2-muted);cursor:pointer;transition:color .15s,border-color .15s,background .15s;display:inline-block;text-decoration:none}
+.k2-tag-all{margin-top:34px;padding-top:22px;border-top:1px solid var(--k2-hairline)}
+.k2-tag-empty{font-size:15px;line-height:1.6;color:var(--k2-muted);max-width:640px}
+.k2-tag-empty a{color:var(--k2-gold-light)}
+.k2-tags{margin:34px 0 0;padding-top:16px;border-top:1px solid var(--k2-hairline);
+  font-family:var(--k2-font-mono);font-size:12px;color:var(--k2-muted)}
+.k2-tags a{color:var(--k2-gold-light);text-decoration:none;margin-right:12px}
+.k2-tags a:hover{text-decoration:underline}/* плашки-темы этапов на главной — теперь ссылки на подборку по тегу */.k2-guide-topics li{font-family:var(--k2-font-mono);font-size:11.5px;color:#CFCCC4;border:0;border-radius:999px;padding:0;background:none}
+.k2-guide-topics a{display:block;padding:4px 11px;color:inherit;text-decoration:none;
+  border:1px solid var(--k2-hairline-strong);border-radius:999px}
+.k2-guide-topics a:hover{color:var(--k2-gold-light);border-color:var(--k2-gold)}
+.k2-guide-topics a:focus-visible{outline:2px solid var(--k2-gold);outline-offset:2px}
+
+/* ссылки-теги внутри строки метаданных статьи */
+.k2-meta-chip a{color:inherit;text-decoration:none}
+.k2-meta-chip a:hover{color:var(--k2-gold-light)}
+.k2-meta-chip a:focus-visible{outline:2px solid var(--k2-gold);outline-offset:2px;border-radius:6px}/* ==========================================================================
+   Строка метаданных статьи: статус/дата — НЕ хэштеги, визуально разные.
+   - день/дата/время — просто текст (моно, приглушённый);
+   - статус — с цветной точкой и мягкой подложкой;
+   - хэштеги — обведённые плашки с «#» (значит — кликабельно, ведёт на подборку).
+   ========================================================================== */.k2-meta{display:flex;flex-wrap:wrap;gap:8px;font-family:var(--k2-font-mono);font-size:11.5px;color:var(--k2-muted);margin-bottom:26px;align-items:center}
+.k2-meta-day{color:var(--k2-gold);font-weight:600}
+.k2-meta-info{color:var(--k2-muted)}
+.k2-meta-sep{color:var(--k2-steel-light)}
+.k2-meta-status{display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 8px;
+  border-radius:999px;background:rgba(62,155,106,.10);color:#8FD3B0;font-family:var(--k2-font-mono);
+  font-size:11px;letter-spacing:.02em}
+.k2-meta-dot{width:6px;height:6px;border-radius:50%;background:#3E9B6A;box-shadow:0 0 8px rgba(62,155,106,.75);flex:0 0 auto}
+.k2-meta-tags{display:inline-flex;gap:8px;margin-left:6px}
+.k2-hashtag{font-family:var(--k2-font-mono);font-size:11.5px;color:var(--k2-gold-light);text-decoration:none;
+  border:1px solid var(--k2-hairline-strong);border-radius:999px;padding:2px 10px;transition:border-color .15s,color .15s}
+.k2-hashtag:hover{border-color:var(--k2-gold);color:#fff}
+.k2-hashtag:focus-visible{outline:2px solid var(--k2-gold);outline-offset:2px}
+@media (max-width:860px){ .k2-meta-tags{margin-left:0} }
+
+/* уровень материала (новичку / мидлу / синьору) — золотой чип */
+.k2-meta-status-level{background:rgba(201,162,39,.10);color:var(--k2-gold-light)}
+.k2-meta-status-level .k2-meta-dot{background:var(--k2-gold);box-shadow:0 0 8px rgba(201,162,39,.7)}
+
+/* дубль хэштегов в конце статьи (тот же набор, что в шапке) */
+.k2-tags-row{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 0;padding-top:16px;
+  border-top:1px solid var(--k2-hairline)}
+
+.k2-journal-empty{margin:18px 0 0;font-size:15px;line-height:1.6;color:var(--k2-muted)}
+
+/* Атлас: список группы — максимум 10 строк, дальше внутренняя прокрутка */
+.k2-atlas-list.is-scrollable{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  scrollbar-color:rgba(201,162,39,.55) var(--k2-s2)}
+.k2-atlas-list.is-scrollable::-webkit-scrollbar{width:6px}
+.k2-atlas-list.is-scrollable::-webkit-scrollbar-thumb{background:rgba(201,162,39,.5);border-radius:3px}
+.k2-atlas-list.is-scrollable::-webkit-scrollbar-thumb:hover{background:var(--k2-gold)}
+.k2-atlas-list.is-scrollable::-webkit-scrollbar-track{background:transparent}
+
+/* легенда статусов Атласа и подсказка на чипах статуса */
+.k2-atlas-legend{margin:14px 0 0;font-size:13.5px;line-height:1.55;color:var(--k2-muted)}
+.k2-atlas-legend b{color:var(--k2-text);font-weight:600}
+.k2-atlas-legend em{font-style:normal;color:var(--k2-gold-light);font-family:var(--k2-font-mono);font-size:12px}
+
+/* «проверено ✓» — зелёный (в списке Атласа и в чипе статьи) */
+.k2-atlas-ok, .k2-atlas-ok b{font-style:normal;color:#7CDB9C;font-weight:600}
+.k2-atlas-legend .k2-atlas-ok, .k2-atlas-legend .k2-atlas-ok b{color:#7CDB9C;text-shadow:0 0 10px rgba(124,219,156,.45)}
+.k2-meta-status-done{background:rgba(62,155,106,.14);color:#7CDB9C}.k2-meta-check{display:inline-block;font-size:12px;line-height:1;font-weight:700;color:#7CDB9C}
+
+/* «Проверено руками» — зелёный + галочка */
+.k2-mission-h-ok{color:#7CDB9C;text-shadow:0 0 10px rgba(124,219,156,.35)}
+.k2-mission-check{display:inline-block;margin-right:8px;font-size:13px}
+
+/* «не проверено» — серая пометка для теоретических материалов */
+.k2-meta-status-unverified{background:rgba(255,255,255,.05);color:var(--k2-muted)}
+.k2-atlas-unver{font-style:normal;color:var(--k2-muted);opacity:.85}
+.k2-atlas-legend .k2-atlas-unver b{color:var(--k2-muted);font-weight:600}
+
+/* кнопка «Копировать» в блоке кода */
+.k2-code-copy{margin-left:8px;background:none;border:1px solid var(--k2-hairline-strong);border-radius:999px;
+  padding:2px 10px;font-family:var(--k2-font-mono);font-size:10.5px;letter-spacing:.02em;
+  color:var(--k2-gold-light);cursor:pointer;transition:border-color .15s,color .15s}
+.k2-code-copy:hover{border-color:var(--k2-gold);color:#fff}
+.k2-code-copy:focus-visible{outline:2px solid var(--k2-gold);outline-offset:2px}
+.k2-code-copy-done{color:#7CDB9C;border-color:rgba(124,219,156,.55)}
+
+/* блок «пример» (вывод/сеанс) — не код: без кнопки копирования, чуть приглушённее */
+.k2-code-example{opacity:.86}
+.k2-code-example .k2-code-lang{color:var(--k2-muted);font-style:normal}
+
+/* инлайн-код: клик — скопировать */
+.k2-article code.k2-code-inline{cursor:pointer;transition:background .15s,color .15s}
+.k2-article code.k2-code-inline:hover{background:rgba(201,162,39,.16);color:var(--k2-gold-light)}
+.k2-article code.k2-code-copied{background:rgba(124,219,156,.2);color:#7CDB9C}
+
+.k2-hint{font-family:var(--k2-font-mono);font-size:11.5px;font-weight:400;letter-spacing:.02em;color:var(--k2-muted)}
+
+/* таблицы «Шаги» (первая колонка — №): узкая первая колонка, остальные поровну */
+.k2-proofs.k2-proofs-num th:nth-child(1), .k2-proofs.k2-proofs-num td:nth-child(1){width:2.4em;padding-right:6px}
+.k2-proofs.k2-proofs-num th:nth-child(2), .k2-proofs.k2-proofs-num td:nth-child(2),
+.k2-proofs.k2-proofs-num th:nth-child(3), .k2-proofs.k2-proofs-num td:nth-child(3){width:auto}
+/* --- переключатель языков (Polylang) --- */
+.k2-lang{display:inline-flex;gap:4px;align-items:center;margin-left:16px}
+.k2-lang-link{font-family:var(--k2-font-mono);font-size:12px;letter-spacing:.06em;color:var(--k2-muted);padding:2px 6px;border-radius:6px}
+.k2-lang-link:hover{color:var(--k2-gold-light)}
+.k2-lang-link.is-active{color:var(--k2-gold);border:1px solid var(--k2-hairline-strong)}
+.k2-lang-mobile{margin:8px 24px 14px}
+
+/* меню + переключатель языка прижаты к правому краю шапки */
+.k2-header-inner .k2-nav{margin-left:auto}
+.k2-header-inner .k2-burger{margin-left:12px}

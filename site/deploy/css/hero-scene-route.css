@@ -1,0 +1,82 @@
+/* ==========================================================================
+   hero-scene-route.css — вариант A: орбита как маршрут + свет и глубина
+   Подключать ТОЛЬКО к home-var-c3-route.html (после home-var-c3.css).
+   ========================================================================== */
+
+/* --- общая сцена: свечение и пол ----------------------------------------- */
+.k2-scene-route{position:relative;width:100%;max-width:560px;margin-inline:auto;height:420px;display:flex;align-items:center;justify-content:center}
+
+.k2-scene-glow{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 45%, rgba(201,162,39,.09) 0%, rgba(201,162,39,.03) 38%, transparent 62%);
+  filter:blur(6px);
+}
+.k2-scene-floor{
+  position:absolute;left:50%;bottom:24px;transform:translateX(-50%);
+  width:58%;height:34px;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at center, rgba(201,162,39,.08) 0%, rgba(201,162,39,.03) 45%, transparent 72%);
+  filter:blur(8px);
+}
+
+/* --- сама орбита-маршрут -------------------------------------------------- */
+.k2-orb-map{
+  position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;
+  overflow:visible;
+}
+.k2-map-track{
+  fill:none;stroke:rgba(201,162,39,.14);stroke-width:1;stroke-dasharray:2 9;
+  stroke-linecap:round;
+}
+.k2-map-progress{
+  fill:none;stroke:rgba(201,162,39,.55);stroke-width:1.5;stroke-linecap:round;
+  stroke-dasharray:1332;stroke-dashoffset:333;  /* дуга до 9 часов: 75% круга */
+}
+.k2-map-node{fill:#0B0C0E;stroke:rgba(201,162,39,.55);stroke-width:1.5}
+.k2-map-node-k2-map-node-done{fill:#C9A227;stroke:#C9A227}
+.k2-map-node-done{fill:#C9A227;stroke:#C9A227}
+.k2-map-node-now{fill:#0B0C0E;stroke:#C9A227;stroke-width:2}
+
+/* подписи этапов у узлов */
+.k2-map-label{
+  font-family:"JetBrains Mono",Consolas,monospace;font-size:9px;letter-spacing:.07em;
+  fill:rgba(150,156,164,.60);text-transform:uppercase;
+}
+.k2-map-label-done{fill:rgba(255,255,255,.92);font-weight:700}
+.k2-map-label-now{fill:rgba(255,255,255,.96);font-weight:700;letter-spacing:.09em}
+
+/* бегущая точка на орбите (оставляем как «живость») */
+.k2-scene-route .k2-orbit-run{display:none}      /* старые круги убираем */
+
+/* --- частицы -------------------------------------------------------------- */
+.k2-particles{position:absolute;inset:0;z-index:0;pointer-events:none}
+.k2-particles i{
+  position:absolute;width:2px;height:2px;border-radius:50%;
+  background:rgba(201,162,39,.55);
+  animation:k2-drift 14s linear infinite;
+}
+.k2-particles i:nth-child(1){left:18%;top:26%;animation-delay:0s}
+.k2-particles i:nth-child(2){left:74%;top:18%;animation-delay:-3s}
+.k2-particles i:nth-child(3){left:86%;top:58%;animation-delay:-6s}
+.k2-particles i:nth-child(4){left:10%;top:64%;animation-delay:-9s}
+.k2-particles i:nth-child(5){left:46%;top:8%;animation-delay:-4s}
+.k2-particles i:nth-child(6){left:62%;top:84%;animation-delay:-11s}
+@keyframes k2-drift{
+  0%{transform:translateY(0);opacity:.15}
+  50%{opacity:.7}
+  100%{transform:translateY(-14px);opacity:.1}
+}
+
+/* --- мобильная версия ------------------------------------------------------ */
+@media (max-width:600px){
+  .k2-scene-route{height:300px;max-width:330px}
+  .k2-map-label{font-size:7px}
+  .k2-scene-floor{bottom:10px;height:22px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .k2-particles i{animation:none}
+}
+
+/* Orby чуть меньше, чтобы орбита дышала */
+.k2-scene-route .k2-orb-img{width:min(358px,86%)}
+@media (max-width:600px){ .k2-scene-route .k2-orb-img{width:min(250px,78%)} }

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K2DevOps · Atlas · 00-003</title>
+<link rel="icon" type="image/svg+xml" href="../brand/k2ops-orby-mark.svg">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon-180.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../theme/k2ops/assets/k2-site.css">
+</head>
+<body class="k2-body">
+
+<header class="k2-header">
+  <div class="k2-header-inner">
+    <a class="k2-brand" href="index.html"><img class="k2-brand-logo" src="../brand/k2ops-orby-mark.svg" alt="K2DevOps" width="38" height="38"><b class="k2-brand-name">K2<i class="k2-brand-accent">DevOps</i></b></a>
+    <nav class="k2-nav">
+      <a class="k2-nav-link" href="index.html">Orbit</a>
+      <a class="k2-nav-link" href="journal.html">Ship's Log</a>
+      <a class="k2-nav-link k2-nav-link-current" href="atlas.html">Atlas</a>
+      <a class="k2-nav-link" href="mission.html">Mission</a>
+    </nav>
+    <button class="k2-burger" id="k2-burger" type="button" aria-label="menu" aria-expanded="false" aria-controls="k2-mobile-nav"><span class="k2-burger-line"></span></button>
+  </div>
+
+  <div class="k2-mobile-nav" id="k2-mobile-nav">
+    <a class="k2-mobile-nav-link" href="index.html">Orbit</a>
+    <a class="k2-mobile-nav-link" href="journal.html">Ship's Log</a>
+    <a class="k2-mobile-nav-link" href="atlas.html">Atlas</a>
+    <a class="k2-mobile-nav-link" href="mission.html">Mission</a>
+  </div>
+</header>
+
+<div class="k2-crumbs">
+  <a class="k2-crumbs-link" href="index.html">Home</a><span class="k2-crumbs-separator">/</span><a class="k2-crumbs-link" href="atlas.html">Atlas</a><span class="k2-crumbs-separator">/</span>00-003
+</div>
+
+<main class="k2-main k2-article">
+  <div class="k2-format" data-sec="1">Atlas · 00-003 · stage 00 Start</div>
+  <h1>00-003 — How to log in to the WordPress admin panel safely</h1>
+  <p class="k2-lede">How to change the login address, turn on 2FA and not leave the door wide open.</p>
+  <div class="k2-meta">
+    <span class="k2-meta-day">00-003</span>
+    <span class="k2-meta-sep" aria-hidden="true">·</span>
+    <span class="k2-meta-info">~10 min</span>
+    <span class="k2-meta-status k2-meta-status-level" title="Level: beginner — start from scratch, no experience needed"><i class="k2-meta-dot" aria-hidden="true"></i>beginner</span>
+    <span class="k2-meta-tags">
+      <a class="k2-hashtag" href="tag.html?tag=wordpress">#wordpress</a>
+      <a class="k2-hashtag" href="tag.html?tag=security">#security</a>
+    </span>
+  </div>
+  <h2>Why you need this</h2>
+<p>The WordPress admin panel (<code>/wp-admin/</code>, <code>/wp-login.php</code>) is the main door of the site. Every bot knows its address and tries passwords around the clock. So: change the login address, and close the door to everyone but you.</p>
+<h2>Steps</h2>
+<table class="k2-proofs k2-proofs-num">
+<thead>
+<tr>
+<th>№</th>
+<th>What to do</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Open <code>https://your-site/wp-admin/</code> and look at the lock in the address bar</td>
+<td>without HTTPS the password travels in plain text — see 00-004</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Install a plugin that changes the login address (for example "WPS Hide Login") and set your own address instead of <code>/wp-login.php</code></td>
+<td>bots knock on the standard address — nobody is waiting for them there</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Turn on 2FA (two-factor authentication — see 00-002)</td>
+<td>a password can be stolen, a code from your phone cannot</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Turn on the login attempt limit (see 00-002)</td>
+<td>endless guessing is stopped after 5 attempts</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Create a separate user for yourself to work with, do not log in with a shared one</td>
+<td>easier to cut off access if something happens</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Log out of the admin panel with the "Log Out" button when you are done</td>
+<td>an open session in someone else's browser is a gift</td>
+</tr>
+</tbody>
+</table>
+<h2>How to check</h2>
+<ul>
+<li>The old address <code>https://your-site/wp-login.php</code> now returns 404.</li>
+<li>Login works via the new address, and it asks for a code from the app.</li>
+<li>There are no extra users in the user list.</li>
+</ul>
+<h2>If you lock yourself out</h2>
+<p>Forgot the new login address? Log in to the server over SSH, go to <code>wp-content/plugins/</code> and rename the plugin folder (for example <code>wps-hide-login</code> → <code>wps-hide-login.off</code>) — login returns to <code>/wp-login.php</code>. Then enable the plugin back and remember the address.</p>
+<h2>Rollback</h2>
+<p>Deactivate the address-changing plugin (login returns to <code>/wp-login.php</code>) or turn off 2FA in the plugin settings. This will not break access to the site.</p>
+  <p class="k2-tags-row"><a class="k2-hashtag" href="tag.html?tag=wordpress">#wordpress</a>
+      <a class="k2-hashtag" href="tag.html?tag=security">#security</a></p>
+</main>
+
+<footer class="k2-footer">
+  <div class="k2-footer-inner">
+    <div class="k2-footer-brand">
+      <a class="k2-footer-logo" href="index.html" aria-label="K2DevOps — home">
+        <img src="../brand/k2ops-orby-mark.svg" alt="" width="36" height="36">
+        <b class="k2-footer-name">K2<i>DevOps</i></b>
+      </a>
+      <p class="k2-footer-tagline">The engineer's route. I write about what I have verified myself.</p>
+      <p class="k2-footer-note">an open path: no sign-up, no schedule</p>
+    </div>
+
+    <nav class="k2-footer-col" aria-label="Site sections">
+      <h2 class="k2-footer-h">Sections</h2>
+      <ul class="k2-footer-list">
+        <li><a href="index.html">Orbit</a></li>
+        <li><a href="journal.html">Ship's Log</a></li>
+        <li><a href="atlas.html">Atlas</a></li>
+        <li><a href="mission.html">Mission</a></li>
+        <li><a href="tag.html">Tags</a></li>
+      </ul>
+    </nav>
+
+    <nav class="k2-footer-col" aria-label="Journal">
+      <h2 class="k2-footer-h">In the journal</h2>
+      <ul class="k2-footer-list">
+        <li><a href="journal.html">All entries</a></li>
+      </ul>
+    </nav>
+
+    <nav class="k2-footer-col" aria-label="Contact and subscription">
+      <h2 class="k2-footer-h">Contact</h2>
+      <ul class="k2-footer-list">
+        <li><a href="#">RSS</a></li>
+        <li><a href="#">Telegram</a></li>
+        <li><a href="https://github.com/DenisLoza" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="k2-footer-bottom">
+    <div class="k2-footer-bottom-inner">
+      <span>© 2026 K2DevOps · Denis Loza · "On guard for the galaxy"</span>
+      <a class="k2-footer-top" href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../theme/k2ops/assets/k2.js"></script>
+</body>
+</html>

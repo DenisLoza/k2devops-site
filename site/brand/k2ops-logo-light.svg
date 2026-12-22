@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 96" role="img" aria-label="Логотип K2Ops, светлая версия">
+  <title>K2Ops — логотип (светлая версия)</title>
+  <defs>
+    <linearGradient id="plateL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#343B44"/>
+      <stop offset=".55" stop-color="#1C2127"/>
+      <stop offset="1" stop-color="#0F1216"/>
+    </linearGradient>
+    <linearGradient id="brassL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E8C766"/>
+      <stop offset=".5" stop-color="#C9A227"/>
+      <stop offset="1" stop-color="#8C6F1F"/>
+    </linearGradient>
+    <radialGradient id="bodyL" cx="34%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#7C8794"/>
+      <stop offset=".35" stop-color="#4A525C"/>
+      <stop offset=".75" stop-color="#232931"/>
+      <stop offset="1" stop-color="#101419"/>
+    </radialGradient>
+    <linearGradient id="bandL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFD37A"/>
+      <stop offset=".5" stop-color="#FFB000"/>
+      <stop offset="1" stop-color="#FF8A00"/>
+    </linearGradient>
+    <clipPath id="orbL"><circle cx="32" cy="32" r="15.5"/></clipPath>
+  </defs>
+  <g transform="translate(8,8) scale(1.25)">
+    <rect x="3" y="3" width="58" height="58" rx="14" fill="url(#plateL)" stroke="url(#brassL)" stroke-width="1.2"/>
+    <g transform="rotate(16 32 33)">
+      <ellipse cx="32" cy="33" rx="25" ry="7.6" fill="none" stroke="url(#brassL)" stroke-width="2.4"/>
+      <ellipse cx="32" cy="33" rx="24.1" ry="6.9" fill="none" stroke="#E8C766" stroke-width="0.7" opacity=".8"/>
+    </g>
+    <circle cx="32" cy="32" r="15.5" fill="url(#bodyL)"/>
+    <circle cx="32" cy="32" r="15.1" fill="none" stroke="#C9A227" stroke-width="0.7" opacity=".55"/>
+    <g clip-path="url(#orbL)">
+      <ellipse cx="26" cy="24" rx="8" ry="6" fill="#9AA5B1" opacity=".25"/>
+      <ellipse cx="39" cy="41" rx="10" ry="6" fill="#0A0D11" opacity=".45"/>
+    </g>
+    <g clip-path="url(#orbL)">
+      <ellipse cx="32" cy="32" rx="17" ry="3.2" fill="#FFB000" opacity=".28"/>
+      <ellipse cx="32" cy="32" rx="16.5" ry="2.2" fill="url(#bandL)"/>
+      <ellipse cx="32" cy="31.8" rx="15.5" ry="0.75" fill="#FFE1A0" opacity=".85"/>
+    </g>
+    <g transform="rotate(16 32 33)">
+      <path d="M 7 33 A 25 7.6 0 0 0 57 33" fill="none" stroke="url(#brassL)" stroke-width="2.4"/>
+      <path d="M 7.9 33 A 24.1 6.9 0 0 0 56.1 33" fill="none" stroke="#E8C766" stroke-width="0.7" opacity=".8"/>
+    </g>
+    <circle cx="25.5" cy="23" r="1.4" fill="#E8E6E0" opacity=".55"/>
+  </g>
+  <g font-family="'JetBrains Mono','Cascadia Mono',Consolas,'Courier New',monospace" font-weight="700" font-size="42">
+    <text x="104" y="57" letter-spacing="1"><tspan fill="#14161A">K2</tspan><tspan fill="#8C6F1F">Ops</tspan></text>
+    <rect x="240" y="26" width="18" height="34" rx="2" fill="#C9A227"/>
+  </g>
+  <text x="104" y="80" font-family="Consolas,'Courier New',monospace" font-size="11.5" letter-spacing="3.2" fill="#5A5F66">PROTOCOL OPS · DEV BLOG</text>
+</svg>

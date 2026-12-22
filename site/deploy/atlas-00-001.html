@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K2DevOps · Атлас · 00-001</title>
+<link rel="icon" type="image/svg+xml" href="../brand/k2ops-orby-mark.svg">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon-180.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../theme/k2ops/assets/k2-site.css">
+</head>
+<body class="k2-body">
+
+<header class="k2-header">
+  <div class="k2-header-inner">
+    <a class="k2-brand" href="index.html"><img class="k2-brand-logo" src="../brand/k2ops-orby-mark.svg" alt="K2DevOps" width="38" height="38"><b class="k2-brand-name">K2<i class="k2-brand-accent">DevOps</i></b></a>
+    <nav class="k2-nav">
+      <a class="k2-nav-link" href="index.html">Орбита</a>
+      <a class="k2-nav-link" href="journal.html">Бортовой журнал</a>
+      <a class="k2-nav-link k2-nav-link-current" href="atlas.html">Атлас</a>
+      <a class="k2-nav-link" href="mission.html">Миссия</a>
+    </nav>
+    <button class="k2-burger" id="k2-burger" type="button" aria-label="меню" aria-expanded="false" aria-controls="k2-mobile-nav"><span class="k2-burger-line"></span></button>
+  </div>
+
+  <div class="k2-mobile-nav" id="k2-mobile-nav">
+    <a class="k2-mobile-nav-link" href="index.html">Орбита</a>
+    <a class="k2-mobile-nav-link" href="journal.html">Бортовой журнал</a>
+    <a class="k2-mobile-nav-link" href="atlas.html">Атлас</a>
+    <a class="k2-mobile-nav-link" href="mission.html">Миссия</a>
+  </div>
+</header>
+
+<div class="k2-crumbs">
+  <a class="k2-crumbs-link" href="index.html">Главная</a><span class="k2-crumbs-separator">/</span><a class="k2-crumbs-link" href="atlas.html">Атлас</a><span class="k2-crumbs-separator">/</span>00-001
+</div>
+
+<main class="k2-main k2-article">
+  <div class="k2-format" data-sec="1">Атлас · 00-001 · Start</div>
+  <h1>00-001 — Первый вход на VPS и базовая защита сервера</h1>
+  <p class="k2-lede">Только арендовали сервер? Вот что сделать в первые полчаса: зайти, обновить, закрыть вход по паролю, включить файрвол.</p>
+  <div class="k2-meta">
+    <span class="k2-meta-day">00-001</span>
+    <span class="k2-meta-sep" aria-hidden="true">·</span>
+    <span class="k2-meta-info">~20–30 мин</span>
+    <span class="k2-meta-status k2-meta-status-level" title="Уровень: новичку — можно с нуля, опыт не нужен"><i class="k2-meta-dot" aria-hidden="true"></i>новичку</span>
+    <span class="k2-meta-tags">
+      <a class="k2-hashtag" href="tag.html?tag=ssh">#ssh</a>
+      <a class="k2-hashtag" href="tag.html?tag=firewall">#firewall</a>
+      <a class="k2-hashtag" href="tag.html?tag=security">#security</a>
+    </span>
+  </div>
+  
+<h2>Зачем это нужно</h2>
+<p>Вы только что арендовали VPS — это ваш собственный сервер в интернете (виртуальный: часть большого компьютера хостера). Сразу после выдачи доступ у сервера такой: <strong>адрес, пользователь root (главный администратор) и пароль</strong>, а вход по сети — по SSH (программа, через которую вы управляете сервером из командной строки).</p>
+<p>Это значит, что сервер сейчас «открыт» всему интернету и принимает пароль от root. Боты-сканеры перебирают логины и пароли автоматически, круглосуточно, на всех серверах подряд. Первые часы — самое уязвимое время, потому что пароль ещё простой (или одинаковый с другими сайтами).</p>
+<p>Ниже — что сделать в первые полчаса, чтобы не подарить сервер первому встречному. По шагам, спокойно.</p>
+<h2>Что понадобится</h2>
+<ul>
+<li>адрес сервера (IP, например <code>203.0.113.10</code>) и пароль от root — хостер присылает их в письме или панели управления;</li>
+<li>терминал (командная строка): на Windows — <strong>Windows Terminal</strong> или <strong>PowerShell</strong>, на macOS — <strong>Терминал</strong>, на Linux — любой терминал;</li>
+<li>доступ к панели хостера (там есть «Консоль»/VNC — экран сервера в браузере; это ваш запасной вход, понятно будет ниже);</li>
+<li>время: 20–30 минут.</li>
+</ul>
+<h2>Шаг 1. Первый вход</h2>
+<p>В терминале:</p>
+<div class="k2-code">
+    <div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div>
+    <pre class="k2-code-pre">ssh root@203.0.113.10
+</pre>
+  </div>
+<p><code>ssh</code> — программа для безопасного входа на сервер, <code>root</code> — пользователь, <code>@</code> — «на», дальше адрес. Первый раз терминал спросит: <code>Are you sure you want to continue connecting (yes/no)?</code> — отвечаете <code>yes</code> (это запоминание сервера). Потом попросит пароль.</p>
+<p><strong>Важно:</strong> пароль при вводе не отображается — ни точек, ни звёздочек. Это нормально: набираете и жмёте Enter. Ничего не сломалось.</p>
+<p>После входа строка приглашения выглядит как <code>root@имя-сервера:~#</code> — вы на сервере.</p>
+<h2>Шаг 2. Обновить систему</h2>
+<div class="k2-code">
+    <div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div>
+    <pre class="k2-code-pre">apt update &amp;&amp; apt upgrade -y
+</pre>
+  </div>
+<p>Две команды: <code>apt update</code> обновляет список того, что можно обновить (сам ничего не меняет), <code>apt upgrade -y</code> ставит обновления (ключ <code>-y</code> — «согласен, не спрашивать»). Зачем: обновления закрывают найденные дыры в системе. Сервер, который не обновляли, ломают не «хитрым взломом», а старой известной уязвимостью.</p>
+<h2>Шаг 3. Создать своего пользователя (и не работать под root)</h2>
+<div class="k2-code">
+    <div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div>
+    <pre class="k2-code-pre">adduser k2
+usermod -aG sudo k2
+</pre>
+  </div>
+<p><code>adduser k2</code> создаст нового пользователя с именем k2 и спросит пароль (его тоже не видно при вводе). <code>usermod -aG sudo k2</code> добавит k2 в группу <code>sudo</code> — право при отдельных командах выполнять их от имени администратора (<code>sudo apt upgrade</code> и т.п.).</p>
+<p>Зачем: у root нет ограничений вообще. Одна опечатка или случайная команда под root может сломать систему, а если его пароль утечёт — у злоумышленника сразу всё. Обычный пользователь + <code>sudo</code> для отдельных задач — это норма.</p>
+<p>Проверьте вход новым пользователем (в другом окне терминала):</p>
+<div class="k2-code">
+    <div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div>
+    <pre class="k2-code-pre">ssh k2@203.0.113.10
+sudo whoami
+</pre>
+  </div>
+<p><code>sudo whoami</code> спросит пароль пользователя k2, а в ответ должно быть: <code>root</code>.</p>
+<h2>Шаг 4. Войти по ключу вместо пароля</h2>
+<p>Ключ — это пара файлов: <strong>приватный</strong> (лежит только у вас на компьютере, никому не показывать) и <strong>публичный</strong> (его можно раздавать — он как замок). Сервер хранит публичный ключ, и пускает без пароля того, у кого есть подходящий приватный. Подобрать ключ перебором нельзя — это и делает его надёжнее пароля.</p>
+<p>На <strong>своём компьютере</strong> (не на сервере):</p>
+<div class="k2-code">
+    <div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div>
+    <pre class="k2-code-pre">ssh-keygen -t ed25519 -C &quot;you@example.com&quot;
+</pre>
+  </div>
+<p>три раза Enter (парольную фразу для ключа можно оставить пустой — для начала проще). Появятся два файла в <code>~/.ssh/</code>: <code>id_ed25519</code> (приватный, никому!) и <code>id_ed25519.pub</code> (публичный).</p>
+<p>Скопировать публичный ключ на сервер:</p>
+<div class="k2-code">
+    <div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div>
+    <pre class="k2-code-pre">ssh-copy-id k2@203.0.113.10
+</pre>
+  </div>
+<p>он один раз спросит пароль k2. Проверьте, что вход теперь без пароля:</p>
+<div class="k2-code">
+    <div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div>
+    <pre class="k2-code-pre">ssh k2@203.0.113.10
+</pre>
+  </div>
+<p>Должно пустить сразу, не спрашивая пароль.</p>
+<h2>Шаг 5. Запретить вход по паролю и под root</h2>
+<p>Открыть настройки SSH на сервере:</p>
+<div class="k2-code">
+    <div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div>
+    <pre class="k2-code-pre">sudo nano /etc/ssh/sshd_config
+</pre>
+  </div>
+<p>Найти две строки и поменять их так (если строк нет — дописать в конец):</p>
+<div class="k2-code">
+    <div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">sshd_config</span></div>
+    <pre class="k2-code-pre">PermitRootLogin no
+PasswordAuthentication no
+</pre>
+  </div>
+<p>Сохранить (в nano: <code>Ctrl+O</code>, Enter, затем <code>Ctrl+X</code>). Проверить, что в файле нет опечаток, и применить:</p>
+<div class="k2-code">
+    <div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div>
+    <pre class="k2-code-pre">sudo sshd -t
+sudo systemctl reload ssh
+</pre>
+  </div>
+<p><code>sshd -t</code> — «проверить конфиг без применения». <code>systemctl reload</code> — перечитать настройки, не обрывая текущие подключения.</p>
+<p><strong>⚠️ Не закрывайте старую сессию, пока не проверили вход в новом окне!</strong> Откройте новое окно и зайдите: <code>ssh k2@203.0.113.10</code> — должно пустить без пароля. <code>ssh root@203.0.113.10</code> — должно отказать (<code>Permission denied (publickey)</code>). Только после этого закрывайте старое окно.</p>
+<h2>Шаг 6. Файрвол — открыть только нужное</h2>
+<p>Файрвол — это список разрешённых «дверей» (портов): всё, что не разрешено, закрыто снаружи. Порты — это номера служб: 22 — SSH, 80 и 443 — веб-сайт.</p>
+<div class="k2-code">
+    <div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div>
+    <pre class="k2-code-pre">sudo ufw allow OpenSSH
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo ufw enable
+sudo ufw status verbose
+</pre>
+  </div>
+<ul>
+<li><code>ufw allow OpenSSH</code> — разрешить вход по SSH (не делайте этот шаг после enable — запрётесь!);</li>
+<li><code>ufw allow 80/tcp</code> и <code>ufw allow 443/tcp</code> — разрешить веб-сайт (80 — http, 443 — https). Если nginx уже стоит, есть готовая запись: <code>sudo ufw allow 'Nginx Full'</code>;</li>
+<li><code>ufw enable</code> — включить, спросит подтверждение <code>y</code>;</li>
+<li><code>ufw status verbose</code> — показать список (ожидаем <code>Status: active</code> и три разрешённые строки).</li>
+</ul>
+<p>Если нужно глянуть, что открыто сейчас: <code>sudo ufw status</code>.</p>
+<h2>Как проверить, что всё вышло</h2>
+<table class="k2-proofs">
+<thead>
+<tr>
+<th>Проверка</th>
+<th>Команда</th>
+<th>Что ждём</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>вход по ключу работает</td>
+<td><code>ssh k2@IP</code> (с вашего компьютера)</td>
+<td>пускает без пароля</td>
+</tr>
+<tr>
+<td>root больше не пускают</td>
+<td><code>ssh root@IP</code></td>
+<td><code>Permission denied (publickey)</code></td>
+</tr>
+<tr>
+<td>настройки применились</td>
+<td><code>sudo sshd -T</code></td>
+<td>в выводе: <code>permitrootlogin no</code>, <code>passwordauthentication no</code></td>
+</tr>
+<tr>
+<td>файрвол включён</td>
+<td><code>sudo ufw status</code></td>
+<td><code>Status: active</code>, разрешены OpenSSH, 80/tcp, 443/tcp</td>
+</tr>
+<tr>
+<td>обновления на месте</td>
+<td><code>sudo apt update &amp;&amp; sudo apt upgrade</code></td>
+<td>нет ошибок, всё установлено</td>
+</tr>
+</tbody>
+</table>
+<h2>Если заперся сам</h2>
+<p>Бывает: включил запрет пароля, а ключ не сработал, и теперь не попасть. Спокойно: у хостера в панели управления есть <strong>консоль/VNC</strong> и обычно «режим восстановления». Заходите там под root, исправляете <code>/etc/ssh/sshd_config</code> (или удаляете нужные строки), <code>systemctl reload ssh</code> — доступ вернулся. Поэтому и волноваться не стоит: не потеряете сервер насовсем.</p>
+<p>Именно поэтому в шаге 5 сначала проверяют новый вход, а потом закрывают старое окно.</p>
+<h2>Что понял(а) и зачем именно так</h2>
+<ul>
+<li><strong>Атакуют пароли, а не «сложные технологии».</strong> Ключ длиннее любого пароля и перебором не берётся.</li>
+<li><strong>Не работать под root</strong> — меньше шансов сломать систему и терять всё сразу.</li>
+<li><strong>Файрвол открывает только нужное</strong>: если порт закрыт, до службы за ним не добраться, даже если в ней дыра.</li>
+<li><strong>Запасной вход (консоль хостера) — обязателен.</strong> Без него правки SSH — рулетка.</li>
+</ul>
+
+  <p class="k2-tags-row"><a class="k2-hashtag" href="tag.html?tag=ssh">#ssh</a>
+      <a class="k2-hashtag" href="tag.html?tag=firewall">#firewall</a>
+      <a class="k2-hashtag" href="tag.html?tag=security">#security</a></p>
+</main>
+
+<footer class="k2-footer">
+  <div class="k2-footer-inner">
+    <div class="k2-footer-brand">
+      <a class="k2-footer-logo" href="index.html" aria-label="K2DevOps — на главную">
+        <img src="../brand/k2ops-orby-mark.svg" alt="" width="36" height="36">
+        <b class="k2-footer-name">K2<i>DevOps</i></b>
+      </a>
+      <p class="k2-footer-tagline">Маршрут инженера. Пишу о том, что проверил сам.</p>
+      <p class="k2-footer-note">открытый путь: без регистрации и расписания</p>
+    </div>
+
+    <nav class="k2-footer-col" aria-label="Разделы сайта">
+      <h2 class="k2-footer-h">Разделы</h2>
+      <ul class="k2-footer-list">
+        <li><a href="index.html">Орбита</a></li>
+        <li><a href="journal.html">Бортовой журнал</a></li>
+        <li><a href="atlas.html">Атлас</a></li>
+        <li><a href="mission.html">Миссия</a></li>
+        <li><a href="tag.html">Теги</a></li>
+      </ul>
+    </nav>
+
+    <nav class="k2-footer-col" aria-label="Журнал">
+      <h2 class="k2-footer-h">В журнале</h2>
+      <ul class="k2-footer-list">
+        <li><a href="journal.html">Все записи</a></li>
+      </ul>
+    </nav>
+
+    <nav class="k2-footer-col" aria-label="Связь и подписка">
+      <h2 class="k2-footer-h">Связь</h2>
+      <ul class="k2-footer-list">
+        <li><a href="#">RSS</a></li>
+        <li><a href="#">Telegram</a></li>
+        <li><a href="https://github.com/DenisLoza" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="k2-footer-bottom">
+    <div class="k2-footer-bottom-inner">
+      <span>© 2026 K2DevOps · Denis Loza · «На страже галактики»</span>
+      <a class="k2-footer-top" href="#top">Наверх ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../theme/k2ops/assets/k2.js"></script>
+</body>
+</html>

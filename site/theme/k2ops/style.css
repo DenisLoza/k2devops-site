@@ -1,0 +1,17 @@
+/*
+Theme Name:   K2DevOps
+Theme URI:    https://denisloza.com
+Description:  Самостоятельная тема сайта K2DevOps. Свои шаблоны (PHP),
+              один файл стилей в assets/k2-site.css, без платных плагинов.
+Author:       Denis Loza
+Version:      2.0.0
+Text Domain:  k2ops
+*/
+
+/*
+  ВАЖНО
+  ----
+  Этот файл НЕ содержит стилей. Он нужен WordPress, чтобы опознать тему:
+  имя, родительскую тему (Template) и версию.
+  Все стили — в assets/k2-site.css. Так у стилей один дом.
+*/

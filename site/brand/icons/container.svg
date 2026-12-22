@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Иконка: контейнер">
+  <title>Контейнер (Docker)</title>
+  <path d="M12 2.75 20.25 7v10L12 21.25 3.75 17V7Z"/>
+  <path d="M3.75 7 12 11.5l8.25-4.5"/>
+  <path d="M12 11.5v9.75"/>
+</svg>

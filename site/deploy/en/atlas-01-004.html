@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K2DevOps · Atlas · 01-004</title>
+<link rel="icon" type="image/svg+xml" href="../brand/k2ops-orby-mark.svg">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon-180.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../theme/k2ops/assets/k2-site.css">
+</head>
+<body class="k2-body">
+
+<header class="k2-header">
+  <div class="k2-header-inner">
+    <a class="k2-brand" href="index.html"><img class="k2-brand-logo" src="../brand/k2ops-orby-mark.svg" alt="K2DevOps" width="38" height="38"><b class="k2-brand-name">K2<i class="k2-brand-accent">DevOps</i></b></a>
+    <nav class="k2-nav">
+      <a class="k2-nav-link" href="index.html">Orbit</a>
+      <a class="k2-nav-link" href="journal.html">Ship's Log</a>
+      <a class="k2-nav-link" href="atlas.html">Atlas</a>
+      <a class="k2-nav-link" href="mission.html">Mission</a>
+    </nav>
+    <button class="k2-burger" id="k2-burger" type="button" aria-label="menu" aria-expanded="false" aria-controls="k2-mobile-nav"><span class="k2-burger-line"></span></button>
+  </div>
+
+  <div class="k2-mobile-nav" id="k2-mobile-nav">
+    <a class="k2-mobile-nav-link" href="index.html">Orbit</a>
+    <a class="k2-mobile-nav-link" href="journal.html">Ship's Log</a>
+    <a class="k2-mobile-nav-link" href="atlas.html">Atlas</a>
+    <a class="k2-mobile-nav-link" href="mission.html">Mission</a>
+  </div>
+</header>
+
+<div class="k2-crumbs">
+  <a class="k2-crumbs-link" href="index.html">Home</a><span class="k2-crumbs-separator">/</span><a class="k2-crumbs-link" href="atlas.html">Atlas</a><span class="k2-crumbs-separator">/</span>01-004
+</div>
+
+<main class="k2-main k2-article">
+  <div class="k2-format" data-sec="1">Atlas · 01-004 · stage 01 Linux</div>
+  <h1>01-004 — Where things live in Linux: a map of the main folders</h1>
+  <p class="k2-lede">A short map: /home, /etc, /var/log, /usr — and where to look when you are searching for something.</p>
+  <div class="k2-meta">
+    <span class="k2-meta-day">01-004</span>
+    <span class="k2-meta-sep" aria-hidden="true">·</span>
+    <span class="k2-meta-info">~10 min</span>
+    <span class="k2-meta-status k2-meta-status-level" title="Level: beginner — start from scratch, no experience needed"><i class="k2-meta-dot" aria-hidden="true"></i>beginner</span>
+    <span class="k2-meta-tags">
+      <a class="k2-hashtag" href="tag.html?tag=linux">#linux</a>
+      <a class="k2-hashtag" href="tag.html?tag=bash">#bash</a>
+    </span>
+  </div>
+  <h2>Why you need this</h2>
+<p>When you know where things live, you do not search blindly and you do not break the wrong things. Linux folders are organised in their own way, but only a few of them matter — those are enough.</p>
+<h2>The map</h2>
+<table class="k2-proofs">
+<thead>
+<tr>
+<th>Folder</th>
+<th>What is there</th>
+<th>Why you need it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/home/k2</code> (or <code>~</code>)</td>
+<td>your personal files</td>
+<td>documents, projects, personal settings</td>
+</tr>
+<tr>
+<td><code>/etc</code></td>
+<td>system and service settings</td>
+<td>configs (for example <code>/etc/ssh/sshd_config</code>)</td>
+</tr>
+<tr>
+<td><code>/var/log</code></td>
+<td>logs</td>
+<td>figure out why something is not working</td>
+</tr>
+<tr>
+<td><code>/var/www</code></td>
+<td>usually websites</td>
+<td>the site code lives here (if you have a site)</td>
+</tr>
+<tr>
+<td><code>/tmp</code></td>
+<td>temporary files</td>
+<td>fine to put things "for a minute"; may be wiped on reboot</td>
+</tr>
+<tr>
+<td><code>/usr</code></td>
+<td>programs and their files</td>
+<td>installed packages, commands</td>
+</tr>
+<tr>
+<td><code>/bin</code>, <code>/sbin</code></td>
+<td>core commands</td>
+<td><code>ls</code>, <code>cp</code>, <code>sh</code> and the rest</td>
+</tr>
+<tr>
+<td><code>/root</code></td>
+<td>home folder of the root administrator</td>
+<td>you normally do not go there (and should not)</td>
+</tr>
+</tbody>
+</table>
+<p>The folders <code>/proc</code>, <code>/sys</code>, <code>/dev</code> are "special": they live in memory and describe the system and its devices. You do not edit them.</p>
+<h2>How to use it</h2>
+<p>You can always go to any folder by its full path (it starts with <code>/</code>):</p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div><pre class="k2-code-pre">cd /var/log
+ls -l
+tail -20 syslog
+</pre></div>
+<p><code>tail -20 file</code> — show the last 20 lines (handy for large logs). <code>less file</code> — page through text (quit with <code>q</code>).</p>
+<h2>How to check that you understood</h2>
+<table class="k2-proofs">
+<thead>
+<tr>
+<th>Command</th>
+<th>What you will see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ls /etc/ssh/</code></td>
+<td><code>ssh_config</code>, <code>sshd_config</code> and keys</td>
+</tr>
+<tr>
+<td><code>ls /var/log/</code></td>
+<td>log files</td>
+</tr>
+<tr>
+<td><code>ls ~</code></td>
+<td>your files in your home folder</td>
+</tr>
+<tr>
+<td><code>ls /tmp | head</code></td>
+<td>temporary files</td>
+</tr>
+</tbody>
+</table>
+<h2>What you learned</h2>
+<ul>
+<li>Your own stuff is in <code>~</code>, settings in <code>/etc</code>, logs in <code>/var/log</code>, programs in <code>/usr</code>.</li>
+<li>A full path starts with <code>/</code>; from any folder you can go anywhere with a single <code>cd</code>.</li>
+<li>Special folders (<code>/proc</code>, <code>/sys</code>) are not edited by hand.</li>
+</ul>
+  <p class="k2-tags-row"><a class="k2-hashtag" href="tag.html?tag=linux">#linux</a>
+      <a class="k2-hashtag" href="tag.html?tag=bash">#bash</a></p>
+</main>
+
+<footer class="k2-footer">
+  <div class="k2-footer-inner">
+    <div class="k2-footer-brand">
+      <a class="k2-footer-logo" href="index.html" aria-label="K2DevOps — home">
+        <img src="../brand/k2ops-orby-mark.svg" alt="" width="36" height="36">
+        <b class="k2-footer-name">K2<i>DevOps</i></b>
+      </a>
+      <p class="k2-footer-tagline">The engineer's route. I write about what I have verified myself.</p>
+      <p class="k2-footer-note">an open path: no sign-up, no schedule</p>
+    </div>
+
+    <nav class="k2-footer-col" aria-label="Site sections">
+      <h2 class="k2-footer-h">Sections</h2>
+      <ul class="k2-footer-list">
+        <li><a href="index.html">Orbit</a></li>
+        <li><a href="journal.html">Ship's Log</a></li>
+        <li><a href="atlas.html">Atlas</a></li>
+        <li><a href="mission.html">Mission</a></li>
+        <li><a href="tag.html">Tags</a></li>
+      </ul>
+    </nav>
+
+    <nav class="k2-footer-col" aria-label="Journal">
+      <h2 class="k2-footer-h">In the journal</h2>
+      <ul class="k2-footer-list">
+        <li><a href="journal.html">All entries</a></li>
+      </ul>
+    </nav>
+
+    <nav class="k2-footer-col" aria-label="Contact and subscription">
+      <h2 class="k2-footer-h">Contact</h2>
+      <ul class="k2-footer-list">
+        <li><a href="#">RSS</a></li>
+        <li><a href="#">Telegram</a></li>
+        <li><a href="https://github.com/DenisLoza" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="k2-footer-bottom">
+    <div class="k2-footer-bottom-inner">
+      <span>© 2026 K2DevOps · Denis Loza · "On guard for the galaxy"</span>
+      <a class="k2-footer-top" href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../theme/k2ops/assets/k2.js"></script>
+</body>
+</html>

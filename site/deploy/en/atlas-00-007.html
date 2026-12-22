@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K2DevOps · Atlas · 00-007</title>
+<link rel="icon" type="image/svg+xml" href="../brand/k2ops-orby-mark.svg">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon-180.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../theme/k2ops/assets/k2-site.css">
+</head>
+<body class="k2-body">
+
+<header class="k2-header">
+  <div class="k2-header-inner">
+    <a class="k2-brand" href="index.html"><img class="k2-brand-logo" src="../brand/k2ops-orby-mark.svg" alt="K2DevOps" width="38" height="38"><b class="k2-brand-name">K2<i class="k2-brand-accent">DevOps</i></b></a>
+    <nav class="k2-nav">
+      <a class="k2-nav-link" href="index.html">Orbit</a>
+      <a class="k2-nav-link" href="journal.html">Ship's Log</a>
+      <a class="k2-nav-link k2-nav-link-current" href="atlas.html">Atlas</a>
+      <a class="k2-nav-link" href="mission.html">Mission</a>
+    </nav>
+    <button class="k2-burger" id="k2-burger" type="button" aria-label="menu" aria-expanded="false" aria-controls="k2-mobile-nav"><span class="k2-burger-line"></span></button>
+  </div>
+
+  <div class="k2-mobile-nav" id="k2-mobile-nav">
+    <a class="k2-mobile-nav-link" href="index.html">Orbit</a>
+    <a class="k2-mobile-nav-link" href="journal.html">Ship's Log</a>
+    <a class="k2-mobile-nav-link" href="atlas.html">Atlas</a>
+    <a class="k2-mobile-nav-link" href="mission.html">Mission</a>
+  </div>
+</header>
+
+<div class="k2-crumbs">
+  <a class="k2-crumbs-link" href="index.html">Home</a><span class="k2-crumbs-separator">/</span><a class="k2-crumbs-link" href="atlas.html">Atlas</a><span class="k2-crumbs-separator">/</span>00-007
+</div>
+
+<main class="k2-main k2-article">
+  <div class="k2-format" data-sec="1">Atlas · 00-007 · stage 00 Start</div>
+  <h1>00-007 — What to install on the server: nginx, PHP, MySQL</h1>
+  <p class="k2-lede">Three things you cannot set up WordPress without — and how to check them.</p>
+  <div class="k2-meta">
+    <span class="k2-meta-day">00-007</span>
+    <span class="k2-meta-sep" aria-hidden="true">·</span>
+    <span class="k2-meta-info">~20 min</span>
+    <span class="k2-meta-status k2-meta-status-level" title="Level: beginner — start from scratch, no experience needed"><i class="k2-meta-dot" aria-hidden="true"></i>beginner</span>
+    <span class="k2-meta-tags">
+      <a class="k2-hashtag" href="tag.html?tag=nginx">#nginx</a>
+      <a class="k2-hashtag" href="tag.html?tag=packages">#packages</a>
+    </span>
+  </div>
+  <h2>Why you need this</h2>
+<p>WordPress is a PHP program that stores everything in a database and answers requests through a web server. So the server needs three things: a web server (nginx), PHP (with PHP-FPM) and a database (MariaDB/MySQL). Only then can you install WordPress itself.</p>
+<h2>Steps <span class="k2-hint">(hover over a command to copy it)</span></h2>
+<table class="k2-proofs k2-proofs-num">
+<thead>
+<tr>
+<th>№</th>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>sudo apt update &amp;&amp; sudo apt upgrade -y</code></td>
+<td>refresh the package list and update the system</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>sudo apt install nginx php-fpm php-mysql mariadb-server -y</code></td>
+<td>installs the web server, PHP and the database</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>sudo mysql_secure_installation</code></td>
+<td>basic database hardening: remove the test database and extra users</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>sudo mysql -e "CREATE DATABASE k2_wp DEFAULT CHARACTER SET utf8mb4; CREATE USER 'k2'@'localhost' IDENTIFIED BY 'password'; GRANT ALL ON k2_wp.* TO 'k2'@'localhost'; FLUSH PRIVILEGES;"</code></td>
+<td>create a database and a user for WordPress</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>sudo systemctl status nginx php8.3-fpm mariadb</code></td>
+<td>check that all three services are active</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>The PHP version in the package name (<code>php8.3-fpm</code>) may be different — use whatever got installed.</p>
+</blockquote>
+<h2>How to check</h2>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div><pre class="k2-code-pre">curl -I http://localhost
+sudo ss -ltnp | grep -E ':80|:443'
+</pre></div>
+<p>We expect <code>200</code> and a header mentioning nginx; <code>ss</code> should show nginx listening on port 80.</p>
+<p>Then open the server's IP in a browser: the nginx "Welcome" page should appear.</p>
+<h2>If the site is not reachable from outside</h2>
+<p>See 00-008: port 80 is closed by the ufw firewall — the most common cause.</p>
+<h2>Rollback</h2>
+<p><code>sudo apt remove nginx php-fpm php-mysql mariadb-server</code> — removes what was installed (it is better to back up the data first).</p>
+  <p class="k2-tags-row"><a class="k2-hashtag" href="tag.html?tag=nginx">#nginx</a>
+      <a class="k2-hashtag" href="tag.html?tag=packages">#packages</a></p>
+</main>
+
+<footer class="k2-footer">
+  <div class="k2-footer-inner">
+    <div class="k2-footer-brand">
+      <a class="k2-footer-logo" href="index.html" aria-label="K2DevOps — home">
+        <img src="../brand/k2ops-orby-mark.svg" alt="" width="36" height="36">
+        <b class="k2-footer-name">K2<i>DevOps</i></b>
+      </a>
+      <p class="k2-footer-tagline">The engineer's route. I write about what I have verified myself.</p>
+      <p class="k2-footer-note">an open path: no sign-up, no schedule</p>
+    </div>
+
+    <nav class="k2-footer-col" aria-label="Site sections">
+      <h2 class="k2-footer-h">Sections</h2>
+      <ul class="k2-footer-list">
+        <li><a href="index.html">Orbit</a></li>
+        <li><a href="journal.html">Ship's Log</a></li>
+        <li><a href="atlas.html">Atlas</a></li>
+        <li><a href="mission.html">Mission</a></li>
+        <li><a href="tag.html">Tags</a></li>
+      </ul>
+    </nav>
+
+    <nav class="k2-footer-col" aria-label="Journal">
+      <h2 class="k2-footer-h">In the journal</h2>
+      <ul class="k2-footer-list">
+        <li><a href="journal.html">All entries</a></li>
+      </ul>
+    </nav>
+
+    <nav class="k2-footer-col" aria-label="Contact and subscription">
+      <h2 class="k2-footer-h">Contact</h2>
+      <ul class="k2-footer-list">
+        <li><a href="#">RSS</a></li>
+        <li><a href="#">Telegram</a></li>
+        <li><a href="https://github.com/DenisLoza" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="k2-footer-bottom">
+    <div class="k2-footer-bottom-inner">
+      <span>© 2026 K2DevOps · Denis Loza · "On guard for the galaxy"</span>
+      <a class="k2-footer-top" href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../theme/k2ops/assets/k2.js"></script>
+</body>
+</html>

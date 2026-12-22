@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-label="ORB-1 задаёт вопрос">
+  <!-- K2Ops · ORB-1 «вопрос», v3.
+       Объём: направленный свет сверху-слева, контровой по правому краю,
+       мелкое зерно (чтобы не выглядело пластиком), кольцо из двух половин. -->
+  <defs>
+    <radialGradient id="body" cx="32%" cy="24%" r="86%">
+      <stop offset="0%"   stop-color="#A6B1BF"/>
+      <stop offset="16%"  stop-color="#78838F"/>
+      <stop offset="38%"  stop-color="#454D57"/>
+      <stop offset="62%"  stop-color="#232830"/>
+      <stop offset="84%"  stop-color="#12151A"/>
+      <stop offset="100%" stop-color="#090A0C"/>
+    </radialGradient>
+    <radialGradient id="bounce" cx="50%" cy="104%" r="58%">
+      <stop offset="0%"   stop-color="#46586E" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#46586E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="castShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#000" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#6B5310"/>
+      <stop offset="10%"  stop-color="#C9A227"/>
+      <stop offset="34%"  stop-color="#FFF6D2"/>
+      <stop offset="52%"  stop-color="#EFD07E"/>
+      <stop offset="72%"  stop-color="#B08A20"/>
+      <stop offset="100%" stop-color="#54420E"/>
+    </linearGradient>
+    <linearGradient id="goldBack" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#3A2D09"/>
+      <stop offset="50%"  stop-color="#7A6011"/>
+      <stop offset="100%" stop-color="#2E2407"/>
+    </linearGradient>
+    <radialGradient id="spec" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="38%"  stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="60%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#8FA0B8" stop-opacity="0"/>
+      <stop offset="55%"  stop-color="#B9C6D8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#8FA0B8" stop-opacity="0.15"/>
+    </linearGradient>
+    <radialGradient id="backGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#C9A227" stop-opacity="0.20"/>
+      <stop offset="55%"  stop-color="#C9A227" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#C9A227" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="holo" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#FFB000" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#C9A227" stop-opacity="0.05"/>
+    </linearGradient>
+
+    <!-- зерно: тонкая структура поверхности -->
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+    </filter>
+    <filter id="glow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <clipPath id="clipBack"><rect x="0" y="0" width="640" height="330"/></clipPath>
+    <clipPath id="clipFront"><rect x="0" y="330" width="640" height="310"/></clipPath>
+    <clipPath id="clipSphere"><circle cx="320" cy="300" r="188"/></clipPath>
+  </defs>
+
+  <!-- свечение позади сферы: отрывает объект от чёрного фона -->
+  <circle cx="320" cy="300" r="270" fill="url(#backGlow)"/>
+
+  <!-- тень на «полу» -->
+  <ellipse cx="320" cy="540" rx="205" ry="40" fill="url(#castShadow)"/>
+
+  <!-- задняя половина кольца -->
+  <g transform="rotate(-11 320 330)" clip-path="url(#clipBack)">
+    <ellipse cx="320" cy="330" rx="292" ry="80" fill="none" stroke="url(#goldBack)" stroke-width="28"/>
+  </g>
+
+  <!-- сфера -->
+  <circle cx="320" cy="300" r="188" fill="url(#body)"/>
+  <circle cx="320" cy="300" r="188" fill="url(#bounce)"/>
+
+  <!-- зерно на поверхности -->
+  <g clip-path="url(#clipSphere)" opacity="0.10">
+    <rect x="132" y="112" width="376" height="376" filter="url(#grain)"/>
+  </g>
+
+  <!-- контровой свет по правому краю -->
+  <g clip-path="url(#clipSphere)">
+    <circle cx="320" cy="300" r="188" fill="none" stroke="url(#rim)" stroke-width="9"/>
+  </g>
+  <!-- тонкий контур, отделяющий от фона -->
+  <circle cx="320" cy="300" r="187.5" fill="none" stroke="#6B7686" stroke-width="1" opacity="0.35"/>
+
+  <!-- тень от кольца на нижней части сферы -->
+  <g transform="rotate(-11 320 330)" clip-path="url(#clipSphere)">
+    <ellipse cx="320" cy="344" rx="292" ry="80" fill="none" stroke="#000000" stroke-width="26" opacity="0.28"/>
+  </g>
+
+  <!-- блики: основной и малый -->
+  <ellipse cx="243" cy="203" rx="70" ry="44" fill="url(#spec)" transform="rotate(-28 243 203)"/>
+  <ellipse cx="286" cy="168" rx="20" ry="12" fill="#FFFFFF" opacity="0.5" transform="rotate(-28 286 168)"/>
+
+  <!-- передняя половина кольца -->
+  <g transform="rotate(-11 320 330)" clip-path="url(#clipFront)">
+    <ellipse cx="320" cy="330" rx="292" ry="80" fill="none" stroke="url(#gold)" stroke-width="30"/>
+    <ellipse cx="320" cy="336" rx="292" ry="80" fill="none" stroke="#3A2C08" stroke-width="30" opacity="0.35"/>
+    <ellipse cx="320" cy="321" rx="292" ry="80" fill="none" stroke="#FFF6D2" stroke-width="2.5" opacity="0.5"/>
+  </g>
+  <!-- отсвет кольца на сфере -->
+  <g transform="rotate(-11 320 330)">
+    <ellipse cx="320" cy="330" rx="292" ry="80" fill="none" stroke="#FFB000" stroke-width="26" opacity="0.06"/>
+  </g>
+
+  <!-- голографическая панель -->
+  <g transform="rotate(5 492 194)">
+    <rect x="392" y="94" width="200" height="200" rx="18" fill="url(#holo)"
+          stroke="#C9A227" stroke-width="2.5"/>
+    <rect x="406" y="108" width="172" height="172" rx="12" fill="none"
+          stroke="#C9A227" stroke-width="1" stroke-dasharray="5 7" opacity="0.5"/>
+    <!-- скан-линии -->
+    <g opacity="0.16">
+      <line x1="406" y1="136" x2="578" y2="136" stroke="#FFD25E" stroke-width="1"/>
+      <line x1="406" y1="168" x2="578" y2="168" stroke="#FFD25E" stroke-width="1"/>
+      <line x1="406" y1="262" x2="578" y2="262" stroke="#FFD25E" stroke-width="1"/>
+    </g>
+    <text x="492" y="238" text-anchor="middle"
+          font-family="JetBrains Mono, DejaVu Sans Mono, monospace"
+          font-size="124" font-weight="700" fill="#FFD25E" filter="url(#glow)">?</text>
+  </g>
+
+  <!-- частицы -->
+  <circle cx="128" cy="148" r="2.6" fill="#E8C766" opacity="0.85"/>
+  <circle cx="560" cy="448" r="2.2" fill="#E8C766" opacity="0.6"/>
+  <circle cx="596" cy="256" r="1.8" fill="#FFB000" opacity="0.5"/>
+  <circle cx="190" cy="474" r="1.6" fill="#FFB000" opacity="0.4"/>
+</svg>

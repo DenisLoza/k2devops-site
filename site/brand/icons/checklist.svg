@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Иконка: чек-лист">
+  <title>Чек-листы</title>
+  <path d="M9.5 6h11"/>
+  <path d="M9.5 12h11"/>
+  <path d="M9.5 18h11"/>
+  <path d="m3.25 5.4 1.4 1.4 2.35-2.55"/>
+  <path d="m3.25 11.4 1.4 1.4 2.35-2.55"/>
+  <path d="m3.25 17.4 1.4 1.4 2.35-2.55"/>
+</svg>

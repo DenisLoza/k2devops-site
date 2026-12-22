@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K2DevOps · Атлас · 00-008</title>
+<link rel="icon" type="image/svg+xml" href="../brand/k2ops-orby-mark.svg">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon-180.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../theme/k2ops/assets/k2-site.css">
+</head>
+<body class="k2-body">
+
+<header class="k2-header">
+  <div class="k2-header-inner">
+    <a class="k2-brand" href="index.html"><img class="k2-brand-logo" src="../brand/k2ops-orby-mark.svg" alt="K2DevOps" width="38" height="38"><b class="k2-brand-name">K2<i class="k2-brand-accent">DevOps</i></b></a>
+    <nav class="k2-nav">
+      <a class="k2-nav-link" href="index.html">Орбита</a>
+      <a class="k2-nav-link" href="journal.html">Бортовой журнал</a>
+      <a class="k2-nav-link k2-nav-link-current" href="atlas.html">Атлас</a>
+      <a class="k2-nav-link" href="mission.html">Миссия</a>
+    </nav>
+    <button class="k2-burger" id="k2-burger" type="button" aria-label="меню" aria-expanded="false" aria-controls="k2-mobile-nav"><span class="k2-burger-line"></span></button>
+  </div>
+
+  <div class="k2-mobile-nav" id="k2-mobile-nav">
+    <a class="k2-mobile-nav-link" href="index.html">Орбита</a>
+    <a class="k2-mobile-nav-link" href="journal.html">Бортовой журнал</a>
+    <a class="k2-mobile-nav-link" href="atlas.html">Атлас</a>
+    <a class="k2-mobile-nav-link" href="mission.html">Миссия</a>
+  </div>
+</header>
+
+<div class="k2-crumbs">
+  <a class="k2-crumbs-link" href="index.html">Главная</a><span class="k2-crumbs-separator">/</span><a class="k2-crumbs-link" href="atlas.html">Атлас</a><span class="k2-crumbs-separator">/</span>00-008
+</div>
+
+<main class="k2-main k2-article">
+  <div class="k2-format" data-sec="1">Атлас · 00-008 · Start</div>
+  <h1>00-008 — Проверка снаружи: порты 80 и 443 открыты?</h1>
+  <p class="k2-lede">Почему сайт работает на сервере, но не открывается из интернета.</p>
+  <div class="k2-meta">
+    <span class="k2-meta-day">00-008</span>
+    <span class="k2-meta-sep" aria-hidden="true">·</span>
+    <span class="k2-meta-info">~5 мин</span>
+    <span class="k2-meta-status k2-meta-status-level" title="Уровень: новичку — можно с нуля, опыт не нужен"><i class="k2-meta-dot" aria-hidden="true"></i>новичку</span>
+    <span class="k2-meta-tags">
+      <a class="k2-hashtag" href="tag.html?tag=firewall">#firewall</a>
+      <a class="k2-hashtag" href="tag.html?tag=nginx">#nginx</a>
+    </span>
+  </div>
+  <h2>Зачем это нужно</h2>
+<p>Сайт может прекрасно работать на самом сервере (<code>curl localhost</code> — 200), а из интернета при этом не открываться. Самая частая причина — файрвол закрыл порт 80 (HTTP) или 443 (HTTPS), или сервер не слушает этот порт вовсе. Проверять надо не «с точки зрения сервера», а снаружи.</p>
+<h2>Шаги — на сервере <span class="k2-hint">(наведи на команду, чтобы скопировать)</span></h2>
+<table class="k2-proofs k2-proofs-num">
+<thead>
+<tr>
+<th>№</th>
+<th>Команда</th>
+<th>Что смотрим</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>sudo ss -ltnp | grep -E ':80 |:443 '</code></td>
+<td>слушает ли nginx порты 80 и 443 (должны быть строки nginx)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>sudo ufw status verbose</code></td>
+<td>список разрешённых портов: должны быть OpenSSH и Nginx Full</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>sudo ufw allow 'Nginx Full'</code></td>
+<td>если сайта нет в списке — разрешить 80 и 443</td>
+</tr>
+</tbody>
+</table>
+<h2>Как проверить снаружи</h2>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div><pre class="k2-code-pre">curl -I http://твой-домен.ru
+curl -I https://твой-домен.ru
+</pre></div>
+<p>Ожидаем <code>200</code> или <code>301</code> на http и <code>200</code> на https.</p>
+<p>С сайта самого сервера это не проверка: <code>localhost</code> обходит файрвол. Проверяй с другого компьютера или через онлайн-сервис проверки портов.</p>
+<h2>Если не получилось</h2>
+<ul>
+<li><code>ss</code> не показывает порт → nginx не слушает: смотри <code>sudo nginx -t</code> и логи <code>/var/log/nginx/error.log</code>.</li>
+<li>порт слушает, но снаружи глухо → файрвол: <code>sudo ufw status</code>, добавь <code>Nginx Full</code>.</li>
+<li>и файрвол открыт, и nginx слушает → пиши хостингу: иногда порты закрыты на стороне провайдера.</li>
+</ul>
+<h2>Откат</h2>
+<p><code>sudo ufw delete allow 'Nginx Full'</code> — закрыть 80 и 443 обратно.</p>
+  <p class="k2-tags-row"><a class="k2-hashtag" href="tag.html?tag=firewall">#firewall</a>
+      <a class="k2-hashtag" href="tag.html?tag=nginx">#nginx</a></p>
+</main>
+
+<footer class="k2-footer">
+  <div class="k2-footer-inner">
+    <div class="k2-footer-brand">
+      <a class="k2-footer-logo" href="index.html" aria-label="K2DevOps — на главную">
+        <img src="../brand/k2ops-orby-mark.svg" alt="" width="36" height="36">
+        <b class="k2-footer-name">K2<i>DevOps</i></b>
+      </a>
+      <p class="k2-footer-tagline">Маршрут инженера. Пишу о том, что проверил сам.</p>
+      <p class="k2-footer-note">открытый путь: без регистрации и расписания</p>
+    </div>
+
+    <nav class="k2-footer-col" aria-label="Разделы сайта">
+      <h2 class="k2-footer-h">Разделы</h2>
+      <ul class="k2-footer-list">
+        <li><a href="index.html">Орбита</a></li>
+        <li><a href="journal.html">Бортовой журнал</a></li>
+        <li><a href="atlas.html">Атлас</a></li>
+        <li><a href="mission.html">Миссия</a></li>
+        <li><a href="tag.html">Теги</a></li>
+      </ul>
+    </nav>
+
+    <nav class="k2-footer-col" aria-label="Журнал">
+      <h2 class="k2-footer-h">В журнале</h2>
+      <ul class="k2-footer-list">
+        <li><a href="journal.html">Все записи</a></li>
+      </ul>
+    </nav>
+
+    <nav class="k2-footer-col" aria-label="Связь и подписка">
+      <h2 class="k2-footer-h">Связь</h2>
+      <ul class="k2-footer-list">
+        <li><a href="#">RSS</a></li>
+        <li><a href="#">Telegram</a></li>
+        <li><a href="https://github.com/DenisLoza" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="k2-footer-bottom">
+    <div class="k2-footer-bottom-inner">
+      <span>© 2026 K2DevOps · Denis Loza · «На страже галактики»</span>
+      <a class="k2-footer-top" href="#top">Наверх ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../theme/k2ops/assets/k2.js"></script>
+</body>
+</html>

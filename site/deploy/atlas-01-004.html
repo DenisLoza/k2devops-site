@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K2DevOps · Атлас · 01-004</title>
+<link rel="icon" type="image/svg+xml" href="../brand/k2ops-orby-mark.svg">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon-180.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../theme/k2ops/assets/k2-site.css">
+</head>
+<body class="k2-body">
+
+<header class="k2-header">
+  <div class="k2-header-inner">
+    <a class="k2-brand" href="index.html"><img class="k2-brand-logo" src="../brand/k2ops-orby-mark.svg" alt="K2DevOps" width="38" height="38"><b class="k2-brand-name">K2<i class="k2-brand-accent">DevOps</i></b></a>
+    <nav class="k2-nav">
+      <a class="k2-nav-link" href="index.html">Орбита</a>
+      <a class="k2-nav-link" href="journal.html">Бортовой журнал</a>
+      <a class="k2-nav-link" href="atlas.html">Атлас</a>
+      <a class="k2-nav-link" href="mission.html">Миссия</a>
+    </nav>
+    <button class="k2-burger" id="k2-burger" type="button" aria-label="меню" aria-expanded="false" aria-controls="k2-mobile-nav"><span class="k2-burger-line"></span></button>
+  </div>
+
+  <div class="k2-mobile-nav" id="k2-mobile-nav">
+    <a class="k2-mobile-nav-link" href="index.html">Орбита</a>
+    <a class="k2-mobile-nav-link" href="journal.html">Бортовой журнал</a>
+    <a class="k2-mobile-nav-link" href="atlas.html">Атлас</a>
+    <a class="k2-mobile-nav-link" href="mission.html">Миссия</a>
+  </div>
+</header>
+
+<div class="k2-crumbs">
+  <a class="k2-crumbs-link" href="index.html">Главная</a><span class="k2-crumbs-separator">/</span><a class="k2-crumbs-link" href="atlas.html">Атлас</a><span class="k2-crumbs-separator">/</span>01-004
+</div>
+
+<main class="k2-main k2-article">
+  <div class="k2-format" data-sec="1">Атлас · 01-004 · этап 01 Linux</div>
+  <h1>01-004 — Где что лежит в Linux: карта главных папок</h1>
+  <p class="k2-lede">Короткая карта: /home, /etc, /var/log, /usr — и куда смотреть, когда что-то ищешь.</p>
+  <div class="k2-meta">
+    <span class="k2-meta-day">01-004</span>
+    <span class="k2-meta-sep" aria-hidden="true">·</span>
+    <span class="k2-meta-info">~10 мин</span>
+    <span class="k2-meta-status k2-meta-status-level" title="Уровень: новичку — можно с нуля, опыт не нужен"><i class="k2-meta-dot" aria-hidden="true"></i>новичку</span>
+    <span class="k2-meta-tags">
+      <a class="k2-hashtag" href="tag.html?tag=linux">#linux</a>
+      <a class="k2-hashtag" href="tag.html?tag=bash">#bash</a>
+    </span>
+  </div>
+  <h2>Зачем это нужно</h2>
+<p>Когда знаешь, где что лежит, ты не ищешь вслепую и не ломаешь лишнее. В Linux папки устроены по-своему, но всего несколько главных — их хватит.</p>
+<h2>Карта</h2>
+<table class="k2-proofs">
+<thead>
+<tr>
+<th>Папка</th>
+<th>Что там</th>
+<th>Зачем тебе</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/home/k2</code> (или <code>~</code>)</td>
+<td>твои личные файлы</td>
+<td>документы, проекты, личные настройки</td>
+</tr>
+<tr>
+<td><code>/etc</code></td>
+<td>настройки системы и служб</td>
+<td>конфиги (например <code>/etc/ssh/sshd_config</code>)</td>
+</tr>
+<tr>
+<td><code>/var/log</code></td>
+<td>журналы (логи)</td>
+<td>искать, почему что-то не работает</td>
+</tr>
+<tr>
+<td><code>/var/www</code></td>
+<td>обычно сайты</td>
+<td>тут лежит код сайта (если сайт есть)</td>
+</tr>
+<tr>
+<td><code>/tmp</code></td>
+<td>временные файлы</td>
+<td>сюда можно складывать «на минутку»; при перезагрузке может очиститься</td>
+</tr>
+<tr>
+<td><code>/usr</code></td>
+<td>программы и их файлы</td>
+<td>установленные пакеты, команды</td>
+</tr>
+<tr>
+<td><code>/bin</code>, <code>/sbin</code></td>
+<td>основные команды</td>
+<td><code>ls</code>, <code>cp</code>, <code>sh</code> и прочие</td>
+</tr>
+<tr>
+<td><code>/root</code></td>
+<td>домашняя папка администратора root</td>
+<td>туда обычно не ходят (и не надо)</td>
+</tr>
+</tbody>
+</table>
+<p>Папки <code>/proc</code>, <code>/sys</code>, <code>/dev</code> — «служебные»: они живут в памяти и описывают систему и устройства. Их не редактируют.</p>
+<h2>Как этим пользоваться</h2>
+<p>Ты всегда можешь перейти в любую папку полным путём (он начинается с <code>/</code>):</p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div><pre class="k2-code-pre">cd /var/log
+ls -l
+tail -20 syslog
+</pre></div>
+<p><code>tail -20 файл</code> — показать последние 20 строк (удобно для больших журналов). <code>less файл</code> — листать текст (выход <code>q</code>).</p>
+<h2>Как проверить, что понял</h2>
+<table class="k2-proofs">
+<thead>
+<tr>
+<th>Команда</th>
+<th>Что увидишь</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ls /etc/ssh/</code></td>
+<td><code>ssh_config</code>, <code>sshd_config</code> и ключи</td>
+</tr>
+<tr>
+<td><code>ls /var/log/</code></td>
+<td>файлы журналов</td>
+</tr>
+<tr>
+<td><code>ls ~</code></td>
+<td>твои файлы в домашней папке</td>
+</tr>
+<tr>
+<td><code>ls /tmp | head</code></td>
+<td>временные файлы</td>
+</tr>
+</tbody>
+</table>
+<h2>Что понял(а)</h2>
+<ul>
+<li>Своё — в <code>~</code>, настройки — в <code>/etc</code>, журналы — в <code>/var/log</code>, программы — в <code>/usr</code>.</li>
+<li>Полный путь начинается с <code>/</code>; от любой папки можно перейти куда угодно одним <code>cd</code>.</li>
+<li>Служебные папки (<code>/proc</code>, <code>/sys</code>) не правят руками.</li>
+</ul>
+  <p class="k2-tags-row"><a class="k2-hashtag" href="tag.html?tag=linux">#linux</a>
+      <a class="k2-hashtag" href="tag.html?tag=bash">#bash</a></p>
+</main>
+
+<footer class="k2-footer">
+  <div class="k2-footer-inner">
+    <div class="k2-footer-brand">
+      <a class="k2-footer-logo" href="index.html" aria-label="K2DevOps — на главную">
+        <img src="../brand/k2ops-orby-mark.svg" alt="" width="36" height="36">
+        <b class="k2-footer-name">K2<i>DevOps</i></b>
+      </a>
+      <p class="k2-footer-tagline">Маршрут инженера. Пишу о том, что проверил сам.</p>
+      <p class="k2-footer-note">открытый путь: без регистрации и расписания</p>
+    </div>
+
+    <nav class="k2-footer-col" aria-label="Разделы сайта">
+      <h2 class="k2-footer-h">Разделы</h2>
+      <ul class="k2-footer-list">
+        <li><a href="index.html">Орбита</a></li>
+        <li><a href="journal.html">Бортовой журнал</a></li>
+        <li><a href="atlas.html">Атлас</a></li>
+        <li><a href="mission.html">Миссия</a></li>
+        <li><a href="tag.html">Теги</a></li>
+      </ul>
+    </nav>
+
+    <nav class="k2-footer-col" aria-label="Журнал">
+      <h2 class="k2-footer-h">В журнале</h2>
+      <ul class="k2-footer-list">
+        <li><a href="journal.html">Все записи</a></li>
+      </ul>
+    </nav>
+
+    <nav class="k2-footer-col" aria-label="Связь и подписка">
+      <h2 class="k2-footer-h">Связь</h2>
+      <ul class="k2-footer-list">
+        <li><a href="#">RSS</a></li>
+        <li><a href="#">Telegram</a></li>
+        <li><a href="https://github.com/DenisLoza" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="k2-footer-bottom">
+    <div class="k2-footer-bottom-inner">
+      <span>© 2026 K2DevOps · Denis Loza · «На страже галактики»</span>
+      <a class="k2-footer-top" href="#top">Наверх ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../theme/k2ops/assets/k2.js"></script>
+</body>
+</html>
