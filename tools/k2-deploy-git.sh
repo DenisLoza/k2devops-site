@@ -10,6 +10,7 @@
 #   --wp-load <path>           wp-load.php для импорта контента (/var/www/html/wp-load.php)
 #   --backup-dir <path>        куда класть бэкап темы (/mnt/d/hermes/workspace/backups/theme)
 #   --no-check                 не запускать check-site.sh
+#   --permalinks               разрешить менять структуру постоянных ссылок при импорте (на проде — НЕ надо)
 #
 # Как работает:
 #   1. git diff «прошлый деплой..HEAD» → список изменённых файлов темы (site/theme/k2ops)
@@ -36,6 +37,7 @@ FROM=""
 TO="HEAD"
 DRY=0
 DO_CHECK=1
+PERMAL=0
 FAIL=0
 
 while [ $# -gt 0 ]; do
@@ -48,6 +50,7 @@ while [ $# -gt 0 ]; do
     --wp-load) WP_LOAD="$2"; shift 2 ;;
     --backup-dir) BACKUP_DIR="$2"; shift 2 ;;
     --no-check) DO_CHECK=0; shift ;;
+    --permalinks) PERMAL=1; shift ;;
     -h|--help) sed -n '2,26p' "${BASH_SOURCE[0]}"; exit 0 ;;
     *) echo "Неизвестный аргумент: $1" >&2; exit 1 ;;
   esac
@@ -142,7 +145,15 @@ fi
 # ---------------------------------------------------------------- 4. контент
 step "4. Контент (site/deploy)"
 if printf '%s\n' "$CHANGES" | grep -q $'^[AMD]\tsite/deploy/'; then
-  if python3 "$REPO_DIR/tools/k2-build-import.py" && php "$REPO_DIR/tools/k2-import.php" "$WP_LOAD" --permalinks; then
+  BUILD_OK=1
+  if command -v python3 >/dev/null 2>&1; then
+    python3 "$REPO_DIR/tools/k2-build-import.py" || { bad "сборка данных импорта не прошла"; BUILD_OK=0; }
+  else
+    info "python3 на этой машине нет — беру готовый tools/k2-import-data.json из репозитория"
+  fi
+  IMPORT_ARGS=("$WP_LOAD")
+  [ "$PERMAL" -eq 1 ] && IMPORT_ARGS+=("--permalinks")
+  if [ "$BUILD_OK" -eq 1 ] && php "$REPO_DIR/tools/k2-import.php" "${IMPORT_ARGS[@]}"; then
     ok "контент импортирован"
   else
     bad "импорт контента не прошёл"; FAIL=1
