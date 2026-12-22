@@ -9,6 +9,7 @@
 #   --theme-dir <path>         куда класть тему (/var/www/html/wp-content/themes/k2ops)
 #   --wp-load <path>           wp-load.php для импорта контента (/var/www/html/wp-load.php)
 #   --backup-dir <path>        куда класть бэкап темы (/mnt/d/hermes/workspace/backups/theme)
+#   --db-dest <path>           куда класть бэкап БД перед импортом (/mnt/d/hermes/workspace/backups/db)
 #   --no-check                 не запускать check-site.sh
 #   --permalinks               разрешить менять структуру постоянных ссылок при импорте (на проде — НЕ надо)
 #
@@ -32,6 +33,7 @@ URL="http://k2ops.local"
 THEME_DIR="/var/www/html/wp-content/themes/k2ops"
 WP_LOAD="/var/www/html/wp-load.php"
 BACKUP_DIR="/mnt/d/hermes/workspace/backups/theme"
+DB_DEST="/mnt/d/hermes/workspace/backups/db"
 EMPTY_TREE="4b825dc642cb6eb9a060e54bf8d69288fbee4904"
 FROM=""
 TO="HEAD"
@@ -49,6 +51,7 @@ while [ $# -gt 0 ]; do
     --theme-dir) THEME_DIR="$2"; shift 2 ;;
     --wp-load) WP_LOAD="$2"; shift 2 ;;
     --backup-dir) BACKUP_DIR="$2"; shift 2 ;;
+    --db-dest) DB_DEST="$2"; shift 2 ;;
     --no-check) DO_CHECK=0; shift ;;
     --permalinks) PERMAL=1; shift ;;
     -h|--help) sed -n '2,26p' "${BASH_SOURCE[0]}"; exit 0 ;;
@@ -145,6 +148,12 @@ fi
 # ---------------------------------------------------------------- 4. контент
 step "4. Контент (site/deploy)"
 if printf '%s\n' "$CHANGES" | grep -q $'^[AMD]\tsite/deploy/'; then
+  step "4a. Бэкап БД перед импортом контента"
+  if bash "$REPO_DIR/tools/db-dump.sh" --root "$(dirname "$WP_LOAD")" --dest "$DB_DEST" 2>&1 | tail -2; then
+    ok "бэкап БД готов: $DB_DEST"
+  else
+    bad "бэкап БД не удался — импорт контента остановлен"; exit 1
+  fi
   BUILD_OK=1
   if command -v python3 >/dev/null 2>&1; then
     python3 "$REPO_DIR/tools/k2-build-import.py" || { bad "сборка данных импорта не прошла"; BUILD_OK=0; }
