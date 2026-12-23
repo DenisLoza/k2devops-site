@@ -32,10 +32,10 @@ foreach ( $k2_by as $items ) {
 <?php if ( $k2_thumb ) : ?>
         <span class="k2-jcard-thumb">
           <img class="k2-jcard-thumb-img" src="<?php echo esc_url( $k2_thumb ); ?>" alt="" width="480" height="270" loading="lazy" decoding="async">
-          <img class="k2-jcard-badge" src="<?php echo esc_url( get_theme_file_uri( 'assets/img/' . ( $k2_rub ? $k2_rub['img'] : 'success-192.webp' ) ) ); ?>" alt="" width="34" height="34" loading="lazy">
+          <img class="k2-jcard-badge" src="<?php echo esc_url( get_theme_file_uri( 'assets/img/' . ( $k2_rub ? $k2_rub['img'] : 'orby-success-192.webp' ) ) ); ?>" alt="" width="34" height="34" loading="lazy">
         </span>
 <?php else : ?>
-        <img class="k2-jcard-img" src="<?php echo esc_url( get_theme_file_uri( 'assets/img/' . ( $k2_rub ? $k2_rub['img'] : 'success-192.webp' ) ) ); ?>" alt="Orby" width="68" height="68" loading="lazy">
+        <img class="k2-jcard-img" src="<?php echo esc_url( get_theme_file_uri( 'assets/img/' . ( $k2_rub ? $k2_rub['img'] : 'orby-success-192.webp' ) ) ); ?>" alt="Orby" width="68" height="68" loading="lazy">
 <?php endif; ?>
         <span class="k2-jcard-tag<?php echo $k2_rub ? ' ' . esc_attr( $k2_rub['cls'] ) : ''; ?>"><?php echo esc_html( $it['code'] . ' · ' . k2_t( 'Запись журнала' ) . ( $k2_rub ? ' · ' . $k2_rub['title'] : '' ) ); ?></span>
         <span class="k2-jcard-name"><?php echo esc_html( $it['title'] ); ?></span>

@@ -45,7 +45,7 @@ add_action( 'wp_enqueue_scripts', function () {
 			$rub = k2_rubric( isset( $it['rubric'] ) ? $it['rubric'] : '' );
 			$journal[ (string) $stage ][] = array(
 				'href'     => $it['url'],
-				'img'      => get_theme_file_uri( 'assets/img/' . ( $rub ? $rub['img'] : 'success-192.webp' ) ),
+				'img'      => get_theme_file_uri( 'assets/img/' . ( $rub ? $rub['img'] : 'orby-success-192.webp' ) ),
 				'thumb'    => get_post_meta( $it['id'], 'k2_cover_thumb', true ),
 				'tagClass' => 'k2-jcard-tag' . ( $rub ? ' ' . $rub['cls'] : '' ),
 				'tag'      => $it['code'] . ' · ' . k2_t( 'Запись журнала' ) . ( $rub ? ' · ' . $rub['title'] : '' ),
@@ -380,9 +380,9 @@ function k2_material_url( $code ) {
  *  Ключ хранится в post meta k2_rubric (из data-rubric="…" страницы материала). */
 function k2_rubrics() {
 	return array(
-		'guard'   => array( 'title' => 'Guard',   'img' => 'control-192.webp', 'cls' => 'k2-jcard-tag-guard' ),
-		'alert'   => array( 'title' => 'Alert',   'img' => 'err-192.webp',     'cls' => 'k2-jcard-tag-alert' ),
-		'success' => array( 'title' => 'Success', 'img' => 'success-192.webp', 'cls' => 'k2-jcard-tag-ok' ),
+		'guard'   => array( 'title' => 'Guard',   'img' => 'orby-guard-192.webp', 'cls' => 'k2-jcard-tag-guard' ),
+		'alert'   => array( 'title' => 'Alert',   'img' => 'orby-alert-192.webp',     'cls' => 'k2-jcard-tag-alert' ),
+		'success' => array( 'title' => 'Success', 'img' => 'orby-success-192.webp', 'cls' => 'k2-jcard-tag-ok' ),
 	);
 }
 
@@ -539,11 +539,12 @@ function k2_seo_title() {
 add_action( 'wp_head', function () {
 	$desc = k2_seo_desc();
 	$home = home_url( '/' );
-	$img  = get_theme_file_uri( 'assets/img/orby-hero-512.png' );
+	$img  = get_theme_file_uri( 'assets/img/og-default.png' );
+	$img_default = true;
 	// обложка материала (ACF k2_cover) главнее дефолтной картинки — для превью ссылок в TG/LinkedIn
 	if ( is_singular( 'material' ) ) {
 		$k2_cov = k2_cover( get_the_ID() );
-		if ( $k2_cov ) { $img = $k2_cov['url']; }
+		if ( $k2_cov ) { $img = $k2_cov['url']; $img_default = false; }
 	}
 
 	if ( $desc ) {
@@ -574,6 +575,11 @@ add_action( 'wp_head', function () {
 	);
 	foreach ( $og as $k => $v ) {
 		if ( $v ) { echo '<meta property="' . esc_attr( $k ) . '" content="' . esc_attr( $v ) . '">' . "\n"; }
+	}
+	if ( $img_default ) {
+		echo '<meta property="og:image:width" content="1200">' . "\n";
+		echo '<meta property="og:image:height" content="630">' . "\n";
+		echo '<meta property="og:image:alt" content="K2DevOps — Orby">' . "\n";
 	}
 	echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
 	echo '<meta name="twitter:title" content="' . esc_attr( $og_title ) . '">' . "\n";
