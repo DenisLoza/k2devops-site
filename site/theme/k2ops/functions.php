@@ -45,7 +45,7 @@ add_action( 'wp_enqueue_scripts', function () {
 			$rub = k2_rubric( isset( $it['rubric'] ) ? $it['rubric'] : '' );
 			$journal[ (string) $stage ][] = array(
 				'href'     => $it['url'],
-				'img'      => get_theme_file_uri( 'assets/img/' . ( $rub ? $rub['img'] : 'orby-success-192.webp' ) ),
+				'img'      => get_theme_file_uri( 'assets/img/' . ( $rub ? $rub['img'] : 'success-192.webp' ) ),
 				'thumb'    => get_post_meta( $it['id'], 'k2_cover_thumb', true ),
 				'tagClass' => 'k2-jcard-tag' . ( $rub ? ' ' . $rub['cls'] : '' ),
 				'tag'      => $it['code'] . ' · ' . k2_t( 'Запись журнала' ) . ( $rub ? ' · ' . $rub['title'] : '' ),
@@ -380,9 +380,9 @@ function k2_material_url( $code ) {
  *  Ключ хранится в post meta k2_rubric (из data-rubric="…" страницы материала). */
 function k2_rubrics() {
 	return array(
-		'guard'   => array( 'title' => 'Guard',   'img' => 'orby-guard-192.webp', 'cls' => 'k2-jcard-tag-guard' ),
-		'alert'   => array( 'title' => 'Alert',   'img' => 'orby-alert-192.webp',     'cls' => 'k2-jcard-tag-alert' ),
-		'success' => array( 'title' => 'Success', 'img' => 'orby-success-192.webp', 'cls' => 'k2-jcard-tag-ok' ),
+		'guard'   => array( 'title' => 'Guard',   'img' => 'control-192.webp', 'cls' => 'k2-jcard-tag-guard' ),
+		'alert'   => array( 'title' => 'Alert',   'img' => 'err-192.webp',     'cls' => 'k2-jcard-tag-alert' ),
+		'success' => array( 'title' => 'Success', 'img' => 'success-192.webp', 'cls' => 'k2-jcard-tag-ok' ),
 	);
 }
 
