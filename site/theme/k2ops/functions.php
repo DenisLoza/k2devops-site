@@ -189,12 +189,14 @@ add_action( 'template_redirect', function () {
 
 /* Лента таксономии k2_stage: у ссылок «простого» вида (?k2_stage=…) WordPress
  * приклеивает /feed/ к пути и получается 404 (?k2_stage=01-linux/feed/).
- * Правильный адрес — /feed/?k2_stage=<slug> (WP сам редиректит на него). */
-add_filter( 'term_feed_link', function ( $link, $term_id, $taxonomy ) {
+ * Правильный адрес — /feed/?k2_stage=<slug> (WP сам редиректит на него).
+ * Для прочих таксономий WP зовёт фильтр taxonomy_feed_link (не term_feed_link). */
+add_filter( 'taxonomy_feed_link', function ( $link, $feed, $taxonomy ) {
 	if ( 'k2_stage' !== $taxonomy ) { return $link; }
-	$t = get_term( $term_id, $taxonomy );
-	if ( ! $t || is_wp_error( $t ) ) { return $link; }
-	return add_query_arg( 'k2_stage', $t->slug, home_url( '/feed/' ) );
+	if ( preg_match( '#[?&]k2_stage=([^/&]+)#', $link, $m ) ) {
+		return add_query_arg( 'k2_stage', $m[1], home_url( '/feed/' ) );
+	}
+	return $link;
 }, 10, 3 );
 
 /* «Лента» (/lenta/ и /en/lenta/) — человеческая страница со списком материалов.
