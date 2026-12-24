@@ -31,10 +31,6 @@ window.K2_TAGS = {
     performance:{ title: "производительность", desc: "PageSpeed, Core Web Vitals, скорость загрузки" }
   },
   items: [
-    { type: "ранбук", code: "02-002",
-      title: "02-002 — CI для сайта: проверки, которые ловят ошибки до публикации",
-      url: "atlas-02-002.html", stage: "02 Git & CI",
-      tags: ["ci", "github", "secrets"] },
     { type: "ранбук", code: "02-001",
       title: "02-001 — Сайт на GitHub: публичный репозиторий без секретов",
       url: "atlas-02-001.html", stage: "02 Git & CI",
