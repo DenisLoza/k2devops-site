@@ -159,6 +159,43 @@ add_action( 'pre_get_posts', function ( $q ) {
 	}
 } );
 
+/* Индексация (решение владельца 24.12.2026, по отчёту Search Console):
+ * — тонкие архивы меток (/tag/…) и этапов (?k2_stage=…) → noindex,follow и не в sitemap;
+ * — RSS-ленты (основная, меток, этапов, комментарии) не индексируем: X-Robots-Tag + Disallow в robots.txt;
+ * — пустой /tag/ → 301 на /atlas/. */
+add_filter( 'wp_robots', function ( $robots ) {
+	if ( is_tag() || is_tax( 'k2_stage' ) ) {
+		$robots['noindex'] = true;
+		$robots['follow']  = true;
+	}
+	return $robots;
+} );
+
+add_filter( 'wp_sitemaps_taxonomies', function ( $taxonomies ) {
+	unset( $taxonomies['post_tag'], $taxonomies['k2_stage'] );
+	return $taxonomies;
+} );
+
+add_action( 'template_redirect', function () {
+	if ( is_feed() ) {
+		header( 'X-Robots-Tag: noindex, follow', true );
+	}
+	$k2_path = isset( $_SERVER['REQUEST_URI'] ) ? parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ) : '';
+	if ( $k2_path && preg_match( '#^/en/tag/?$#', $k2_path ) ) {
+		wp_safe_redirect( home_url( '/en/atlas-2/' ), 301 );
+		exit;
+	}
+	if ( $k2_path && preg_match( '#^/tag/?$#', $k2_path ) ) {
+		wp_safe_redirect( home_url( '/atlas/' ), 301 );
+		exit;
+	}
+}, 1 );
+
+add_filter( 'robots_txt', function ( $output ) {
+	$extra = "Disallow: /feed/\nDisallow: /*/feed/\nDisallow: /comments/feed/\n";
+	return rtrim( $output ) . "\n\n" . $extra;
+}, 10, 2 );
+
 /* Лента таксономии k2_stage: у ссылок «простого» вида (?k2_stage=…) WordPress
  * приклеивает /feed/ к пути и получается 404 (?k2_stage=01-linux/feed/).
  * Правильный адрес — /feed/?k2_stage=<slug> (WP сам редиректит на него). */
