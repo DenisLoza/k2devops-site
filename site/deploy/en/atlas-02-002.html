@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K2DevOps · Atlas · 02-002</title>
+<link rel="icon" type="image/svg+xml" href="../brand/k2ops-orby-mark.svg">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon-180.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../theme/k2ops/assets/k2-site.css">
+</head>
+<body class="k2-body">
+
+<header class="k2-header">
+  <div class="k2-header-inner">
+    <a class="k2-brand" href="index.html"><img class="k2-brand-logo" src="../brand/k2ops-orby-mark.svg" alt="K2DevOps" width="38" height="38"><b class="k2-brand-name">K2<i class="k2-brand-accent">DevOps</i></b></a>
+    <nav class="k2-nav">
+      <a class="k2-nav-link" href="index.html">Orbit</a>
+      <a class="k2-nav-link" href="journal.html">Ship's Log</a>
+      <a class="k2-nav-link" href="atlas.html">Atlas</a>
+      <a class="k2-nav-link" href="mission.html">Mission</a>
+    </nav>
+    <button class="k2-burger" id="k2-burger" type="button" aria-label="menu" aria-expanded="false" aria-controls="k2-mobile-nav"><span class="k2-burger-line"></span></button>
+  </div>
+
+  <div class="k2-mobile-nav" id="k2-mobile-nav">
+    <a class="k2-mobile-nav-link" href="index.html">Orbit</a>
+    <a class="k2-mobile-nav-link" href="journal.html">Ship's Log</a>
+    <a class="k2-mobile-nav-link" href="atlas.html">Atlas</a>
+    <a class="k2-mobile-nav-link" href="mission.html">Mission</a>
+  </div>
+</header>
+
+<div class="k2-crumbs">
+  <a class="k2-crumbs-link" href="index.html">Home</a><span class="k2-crumbs-separator">/</span><a class="k2-crumbs-link" href="atlas.html">Atlas</a><span class="k2-crumbs-separator">/</span>02-002
+</div>
+
+<main class="k2-main k2-article">
+  <div class="k2-format" data-sec="1">Atlas · 02-002 · stage 02 Git &amp; CI</div>
+  <h1>02-002 — CI for a site: checks that catch mistakes before you publish</h1>
+  <p class="k2-lede">What CI is and why a site needs it: seven simple checks on every push — syntax, site data, secrets, publication boundary and broken links; with commands and a real case where the first run went red.</p>
+  <div class="k2-meta">
+    <span class="k2-meta-day">02-002</span>
+    <span class="k2-meta-sep" aria-hidden="true">·</span>
+    <span class="k2-meta-info">~12 min</span>
+    <span class="k2-meta-status k2-meta-status-level" title="Level: mid — basic experience needed"><i class="k2-meta-dot" aria-hidden="true"></i>mid</span>
+    <span class="k2-meta-status k2-meta-status-done" title="Checked: steps performed by hand, result matched"><span class="k2-meta-check" aria-hidden="true">✓</span>verified</span>
+    <span class="k2-meta-tags">
+      <a class="k2-hashtag" href="tag.html?tag=ci">#ci</a>
+      <a class="k2-hashtag" href="tag.html?tag=github">#github</a>
+      <a class="k2-hashtag" href="tag.html?tag=secrets">#secrets</a>
+    </span>
+  </div>
+<h2>Why you need this</h2>
+<p>Imagine: you tweaked some code on your site, made a commit and pushed. An hour later it turns out a semicolon is missing in one file — the page shows a blank screen. Or worse: a file with a server password has been pushed to a public repository.</p>
+<p><strong>CI</strong> (Continuous Integration) is a robot that runs checks on a separate machine after every push and tells you "all good" or "broken right here". The robot runs on GitHub's servers (GitHub Actions), your computer stays off, and for public repositories these minutes are free.</p>
+<p>The key idea: <strong>one check — one real pain of yours</strong>. Don't add a check "just in case": if it would never fail, you don't need it.</p>
+<h2>What we will check</h2>
+<p>Seven fast checks that together take seconds. Here they are, with the pain each one heals:</p>
+<table class="k2-proofs">
+<thead>
+<tr>
+<th>Check</th>
+<th>Catches</th>
+<th>Pain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PHP syntax</td>
+<td>syntax errors in <code>.php</code></td>
+<td>"blank screen" after a theme edit</td>
+</tr>
+<tr>
+<td>Bash syntax</td>
+<td>errors in <code>tools/*.sh</code> scripts</td>
+<td>deploy script died halfway</td>
+</tr>
+<tr>
+<td>Python syntax</td>
+<td>errors in <code>tools/*.py</code></td>
+<td>content import didn't start</td>
+</tr>
+<tr>
+<td>JSON invariants</td>
+<td>broken import data: missing articles, unknown tags</td>
+<td>half of the site didn't update after import</td>
+</tr>
+<tr>
+<td>Secret scan</td>
+<td>passwords, tokens, keys, real IPs, personal paths</td>
+<td>a secret leaked into the public repo</td>
+</tr>
+<tr>
+<td>Publication boundary</td>
+<td>files outside allowed folders</td>
+<td>study or personal files made it into the public repo</td>
+</tr>
+<tr>
+<td>HTML links</td>
+<td>links to pages that don't exist</td>
+<td>a reader clicks and gets a 404</td>
+</tr>
+</tbody>
+</table>
+<h2>What you will need</h2>
+<ul>
+<li>A site repository on GitHub with a <code>main</code> branch — public (if not yet, do <a href="atlas-02-001.html">02-001</a> first).</li>
+<li>The right to <code>git push</code> to <code>main</code>.</li>
+<li>15 minutes. Python 3 on your computer also helps so you can run the checks locally before pushing (commands at the end).</li>
+</ul>
+<h2>Step 1. Where CI lives and how it turns on</h2>
+<p>There is no separate dashboard to configure. CI is a file <code>.github/workflows/ci.yml</code> at the root of the repository. As soon as the file appears in <code>main</code>, GitHub finds it and runs it on its own.</p>
+<p>Create the folder <code>.github/workflows</code> at the repository root and put <code>ci.yml</code> in it, starting like this:</p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">yaml</span></div><pre class="k2-code-pre">name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+</pre></div>
+<p>What is written here:</p>
+<ul>
+<li><code>on</code> — when to run: after a push to <code>main</code>, on a pull request, and on a button click (Actions tab → Run workflow). The button is handy for debugging.</li>
+<li><code>permissions: contents: read</code> — the robot only gets read access to the repository. Checks must not have the right to write code.</li>
+<li><code>jobs.checks</code> — one "worker" named Checks. <code>runs-on: ubuntu-latest</code> — a clean Ubuntu machine created for the run and gone afterwards.</li>
+<li><code>timeout-minutes: 5</code> — if something hangs, GitHub kills the run after 5 minutes, not hours.</li>
+<li><code>actions/checkout@v4</code> — the first step: download your repository onto that machine. All further checks work with files locally. It is the only third-party action we need.</li>
+</ul>
+<p>Then we add steps <code>- name: … run: …</code> to this file.</p>
+<h2>Step 2. Check syntax: PHP, Bash, Python</h2>
+<p>The simplest and the most frequent. PHP has a built-in command <code>php -l</code> (lint): it does not run the file, it just reads it and tells whether there is a syntax error. PHP is already installed on the GitHub machine.</p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">yaml</span></div><pre class="k2-code-pre">      - name: PHP syntax (php -l)
+        run: |
+          set -e
+          n=0
+          while IFS= read -r -d '' f; do
+            php -l &quot;$f&quot; &gt; /dev/null
+            n=$((n+1))
+          done &lt; &lt;(find site tools -name '*.php' -print0)
+          echo &quot;PHP files checked: $n&quot;
+</pre></div>
+<p><code>find … -print0</code> and <code>while read -d ''</code> are just a safe way to loop over all <code>.php</code> files in <code>site</code> and <code>tools</code> (paths with spaces won't break the loop). <code>set -e</code> and <code>php -l</code> return a non-zero code on the first error — the step turns red and the run stops.</p>
+<p>The same for Bash and Python:</p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">yaml</span></div><pre class="k2-code-pre">      - name: Bash syntax (bash -n)
+        run: |
+          for f in tools/*.sh; do bash -n &quot;$f&quot;; done
+
+      - name: Python syntax
+        run: |
+          python3 - &lt;&lt;'PY'
+          from pathlib import Path
+          for p in sorted(Path('tools').glob('*.py')):
+              compile(p.read_text(encoding='utf-8'), str(p), 'exec')
+          print('Python OK')
+          PY
+</pre></div>
+<p><code>bash -n</code> checks the script without executing it. <code>compile()</code> does the same for Python and leaves no junk files behind (unlike <code>py_compile</code>).</p>
+<h2>Step 3. Check the site data (JSON invariants)</h2>
+<p>This is "our own" check. The site keeps articles in <code>tools/k2-import-data.json</code>, and an import script then lays them out in WordPress. If something in the JSON drifts — for example, an article lost its English translation or a tag was renamed but not added to the registry — the import succeeds while the site silently shows incomplete content.</p>
+<p>Here is what matters to check:</p>
+<ul>
+<li>the JSON parses at all;</li>
+<li>every article has <code>code</code>, <code>lang</code>, <code>title</code>, <code>content</code>, <code>kind</code>, <code>tags</code> filled;</li>
+<li><code>lang</code> is only <code>ru</code> or <code>en</code>, <code>kind</code> is only <code>atlas</code> or <code>journal</code>;</li>
+<li>every code (<code>02-002</code>, <code>01-001</code> …) has exactly two versions: Russian and English;</li>
+<li>every tag exists in the tag registry.</li>
+</ul>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">yaml</span></div><pre class="k2-code-pre">      - name: Import JSON invariants
+        run: |
+          python3 - &lt;&lt;'PY'
+          import json, sys
+          from pathlib import Path
+
+          data = json.loads(Path('tools/k2-import-data.json').read_text(encoding='utf-8'))
+          reg = set(data['registry'])
+          fails = []
+          langs_by_code = {}
+          for a in data['articles']:
+              code = a.get('code')
+              for key in ('code', 'lang', 'title', 'content', 'kind', 'tags'):
+                  if not a.get(key):
+                      fails.append(f'{code}: empty {key}')
+              if a.get('lang') not in ('ru', 'en'):
+                  fails.append(f'{code}: bad lang')
+              if a.get('kind') not in ('atlas', 'journal'):
+                  fails.append(f'{code}: bad kind')
+              for t in a.get('tags') or []:
+                  if t not in reg:
+                      fails.append(f'{code}: tag {t} not in registry')
+              langs_by_code.setdefault(code, set()).add(a.get('lang'))
+          for code, langs in sorted(langs_by_code.items()):
+              if langs != {'ru', 'en'}:
+                  fails.append(f'{code}: ru/en pair incomplete')
+          if fails:
+              print('\n'.join(fails))
+              sys.exit(1)
+          print(f&quot;OK: {len(data['articles'])} articles, {len(langs_by_code)} codes&quot;)
+          PY
+</pre></div>
+<p>If something is wrong, the run log has the exact list: which code, which field. Not "the site broke" but "<code>02-002</code>: tag <code>ci</code> is not in the registry".</p>
+<h2>Step 4. Scan for secrets and personal data</h2>
+<p>A public repository is a shop window. Passwords, private keys, tokens, real server IP addresses, logins and home paths like <code>/home/name</code> must never get in. It's not only about leaks: a real IP in an article is a gift to scanners.</p>
+<p>The check is a list of regular expressions, each with a name so the log says what was found:</p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">yaml</span></div><pre class="k2-code-pre">      - name: Secret &amp; privacy scan
+        run: |
+          python3 - &lt;&lt;'PY'
+          import re, subprocess, sys
+          from pathlib import Path
+
+          PATTERNS = {
+              'private_key': re.compile(r'BEGIN [A-Z ]*PRIVATE KEY'),
+              'github_token': re.compile(r'(ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{20,})'),
+              'aws_key': re.compile(r'AKIA[0-9A-Z]{16}'),
+              'assign_secret': re.compile(r&quot;(?i)(password|passwd|secret|token|api[_-]?key)\s*[:=]\s*['\&quot;][^'\&quot;\s]{6,}['\&quot;]&quot;),
+              'real_ip': re.compile(r'\b(?!127\.0\.0\.1)(?!192\.168\.)(?!10\.)(?!203\.0\.113\.)\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b'),
+          }
+          TEXT_EXT = {'.html', '.php', '.js', '.css', '.json', '.md', '.sh', '.py', '.svg', '.yml'}
+          files = subprocess.run(['git', 'ls-files'], capture_output=True, text=True, check=True).stdout.splitlines()
+          hits = []
+          for rel in files:
+              p = Path(rel)
+              if p.suffix.lower() not in TEXT_EXT:
+                  continue
+              txt = p.read_text(encoding='utf-8', errors='ignore')
+              for name, rx in PATTERNS.items():
+                  m = rx.search(txt)
+                  if m:
+                      hits.append(f'{rel}: [{name}] {m.group(0)[:60]}')
+          if hits:
+              print('\n'.join(hits))
+              sys.exit(1)
+          print(f'OK: {len(files)} files scanned, 0 hits')
+          PY
+</pre></div>
+<p>Two tricks from this code:</p>
+<ul>
+<li><strong>List of allowed IPs.</strong> Real server IPs are not in the pattern, while "home" networks (192.168.x, 10.x) and documentation addresses from the standard (203.0.113.x etc.) are skipped. Write examples in articles only with those — then the check won't complain about honest examples.</li>
+<li><strong>Scan only tracked files:</strong> <code>git ls-files</code>. No need to read <code>.git</code>, images and everything else.</li>
+</ul>
+<p>One more rule that cost me (the story is below): <strong>the CI file itself must not contain personal paths literally.</strong> If a check needs to look for a home path, build it from parts in code — <code>'/home/' + 'k2'</code> — so the string never sits in the file whole. Otherwise CI will find itself.</p>
+<h2>Step 5. Publication boundary: what may be published at all</h2>
+<p>The most underrated check. The public repository should contain only the site and documentation folders. A working file added by accident, a note with personal things, a study assignment draft — all of it leaves with one <code>git push</code>, and removing it afterwards means rewriting history.</p>
+<p>The easiest is a whitelist: files only from allowed top-level folders.</p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">yaml</span></div><pre class="k2-code-pre">      - name: Publication boundary
+        run: |
+          python3 - &lt;&lt;'PY'
+          import subprocess, sys
+          ALLOWED_TOP = {'site', 'tools', 'docs', '.github', 'README.md', '.gitignore'}
+          files = subprocess.run(['git', 'ls-files'], capture_output=True, text=True, check=True).stdout.splitlines()
+          bad = [f for f in files if f.split('/')[0] not in ALLOWED_TOP]
+          if bad:
+              print('\n'.join(bad))
+              sys.exit(1)
+          print(f'OK: {len(files)} files inside allowed roots')
+          PY
+</pre></div>
+<p>Need a new folder — add it to <code>ALLOWED_TOP</code> on purpose. The check won't let you do it by accident.</p>
+<h2>Step 6. Check links in HTML</h2>
+<p>The trickiest check when the site is bilingual. Our Russian pages live in <code>site/deploy/</code>, English ones in <code>site/deploy/en/</code>, but paths inside English pages are the same as in root pages (<code>../brand/…</code>, <code>atlas.html</code>). If you check them "as is, from the current folder", you get hundreds of false "broken" links. The rule is simple: <strong>pages in <code>en/</code> mirror the root, so their links are resolved from <code>site/deploy/</code>.</strong></p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">yaml</span></div><pre class="k2-code-pre">      - name: HTML internal links
+        run: |
+          python3 - &lt;&lt;'PY'
+          import re, sys
+          from pathlib import Path
+          from urllib.parse import urlsplit, unquote
+
+          deploy = Path('site/deploy')
+          rx = re.compile(r'(?:href|src)=&quot;([^&quot;]+)&quot;')
+          broken = []
+          files = links = 0
+          for p in deploy.rglob('*.html'):
+              files += 1
+              base = p.parent.parent if p.parent.name == 'en' else p.parent
+              for m in rx.finditer(p.read_text(encoding='utf-8', errors='ignore')):
+                  u = m.group(1).strip()
+                  if not u or u.startswith(('#', 'http://', 'https://', '//', 'mailto:', 'tel:', 'javascript:', 'data:')):
+                      continue
+                  links += 1
+                  path = unquote(urlsplit(u).path)
+                  if not path:
+                      continue
+                  target = (deploy / path.lstrip('/')) if path.startswith('/') else (base / path)
+                  if not target.resolve().exists():
+                      broken.append(f'{p} -&gt; {u}')
+          if broken:
+              print('\n'.join(broken[:50]))
+              sys.exit(1)
+          print(f'OK: {files} files, {links} links, 0 broken')
+          PY
+</pre></div>
+<p>What we skip: external links (<code>http://</code>, <code>https://</code>), anchors (<code>#…</code>), <code>mailto:</code>, <code>tel:</code>, <code>javascript:</code>, <code>data:</code>. What we check: all internal relative paths — the file or folder must exist.</p>
+<h2>Step 7. Push and see the result</h2>
+<p>The file is ready — add it to Git, commit and push:</p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div><pre class="k2-code-pre">git add .github/workflows/ci.yml
+git commit -m &quot;ci: add GitHub Actions workflow&quot;
+git push
+</pre></div>
+<p>A few seconds later open the repository on GitHub → the <strong>Actions</strong> tab. A run will appear there: yellow dot — in progress, green check — all checks passed, red cross — something failed.</p>
+<p>Click the run → job <strong>Checks</strong> → the failed step: you'll see a log with the exact error. That's the main thing about CI: not "something is wrong" but "this file, this line".</p>
+<p>Right after the push we had two runs: the first red, the second green — more on that in the next section.</p>
+<h2>Run the checks locally before pushing</h2>
+<p>Waiting 15 seconds is not long, but when checks grow, a local run saves nerves: the same steps from the YAML can be executed at home without pushing.</p>
+<p>You need Python with the PyYAML library (on WSL it's available, for example in <code>python3.12</code>; if missing — <code>pip install pyyaml</code>). The script reads the YAML, pulls <code>run</code> from every step and executes it through bash:</p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div><pre class="k2-code-pre">python3 - &lt;&lt;'EOF'
+import yaml, subprocess
+d = yaml.safe_load(open('.github/workflows/ci.yml', encoding='utf-8'))
+for i, s in enumerate(d['jobs']['checks']['steps']):
+    if 'run' not in s:
+        continue
+    open(f'/tmp/ci-step-{i}.sh', 'w').write(s['run'])
+    r = subprocess.run(['bash', f'/tmp/ci-step-{i}.sh'])
+    print('OK' if r.returncode == 0 else 'FAIL', s.get('name'))
+EOF
+</pre></div>
+<p>Run it from the repository root. If every line is <code>OK</code> — you can push safely.</p>
+<h2>What happened to me (the first run went red)</h2>
+<p>The very first push — and a red cross. The <strong>Secret &amp; privacy scan</strong> step failed. The reason is funny and very real: in the regex inside <code>ci.yml</code> I looked for a home path and wrote it <strong>literally</strong>. CI scanned all the files — including <code>ci.yml</code> itself — and honestly found a personal path. It worked as intended, but on itself.</p>
+<p>What I did:</p>
+<ol>
+<li>Did not rewrite history (amend / force-push) — the repository is already published, and the "don't touch what's published" rule matters more than looks.</li>
+<li>Made a second commit: in the regex I built the string from parts — <code>'/home/' + 'name'</code> — so it never sits in the file whole.</li>
+<li>Pushed. The second run was green in 13 seconds.</li>
+</ol>
+<p>The lesson: <strong>a red run is not a reason to hide history; it's a reason to fix it and leave a trace.</strong> The log shows both runs: one exposed the problem, the other proved it's fixed.</p>
+<h2>CI badge in README</h2>
+<p>The repository has a status badge — nice, and you see at once that the checks are alive. Add this at the top of <code>README.md</code> (replace <code>USER/REPO</code> with yours):</p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">markdown</span></div><pre class="k2-code-pre">[![CI](https://github.com/USER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/USER/REPO/actions/workflows/ci.yml)
+</pre></div>
+<p>The badge updates itself after every run: green — all good, red — check the Actions tab.</p>
+<h2>How to check that everything works</h2>
+<p>Three ways, from simple to automatic:</p>
+<ol>
+<li><strong>With your eyes:</strong> GitHub → Actions → the latest run is green, 7 steps with check marks inside.</li>
+<li><strong>API, nothing to install</strong> (works for public repositories):</li>
+</ol>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div><pre class="k2-code-pre">curl -s &quot;https://api.github.com/repos/USER/REPO/actions/runs?per_page=3&quot; | python3 -m json.tool | head -40
+</pre></div>
+<p>Look for <code>status: completed</code> and <code>conclusion: success</code>. If <code>conclusion: failure</code> — the same output has the run <code>id</code>, and the steps with results are at <code>.../runs/&lt;id&gt;/jobs</code>.</p>
+<ol>
+<li><strong>A live test:</strong> deliberately break something in a test branch (remove a semicolon in PHP), open a pull request and make sure the run goes red. If it went red — CI works. Then delete the branch.</li>
+</ol>
+<h2>Rollback</h2>
+<p>If CI gets in the way or you need it gone — one command:</p>
+<div class="k2-code"><div class="k2-code-bar"><i class="k2-code-dot k2-code-dot-close"></i><i class="k2-code-dot k2-code-dot-minimize"></i><i class="k2-code-dot k2-code-dot-maximize"></i><span class="k2-code-lang">bash</span></div><pre class="k2-code-pre">git rm .github/workflows/ci.yml
+git commit -m &quot;ci: disable workflow&quot;
+git push
+</pre></div>
+<p>Or in GitHub: Actions → CI → the "…" button on the right → <strong>Disable workflow</strong> (keeps the file, turns off runs). The run history stays in Actions.</p>
+<h2>What I learned</h2>
+<ul>
+<li><strong>CI is insurance, not decoration.</strong> It runs by itself after every push, takes seconds, and stops mistakes from reaching the reader.</li>
+<li><strong>One check — one pain.</strong> Seven small checks beat one huge one. Each can be explained in one phrase: what happens without it.</li>
+<li><strong>A check catches you too.</strong> The secret scan caught my own personal path in my own file. That's not a bug, that's the job.</li>
+<li><strong>A red first run is normal.</strong> Fixed by a new commit; published history is never rewritten.</li>
+<li><strong>Run locally before pushing.</strong> Same YAML, same steps: all <code>OK</code> — push away.</li>
+<li><strong>The publication boundary is the cheapest protection from big trouble.</strong> A folder whitelist in CI of 15 lines will one day save you from "oops, I committed something personal by accident".</li>
+</ul>
+  <p class="k2-tags-row"><a class="k2-hashtag" href="tag.html?tag=ci">#ci</a>
+      <a class="k2-hashtag" href="tag.html?tag=github">#github</a>
+      <a class="k2-hashtag" href="tag.html?tag=secrets">#secrets</a></p>
+</main>
+
+<footer class="k2-footer">
+  <div class="k2-footer-inner">
+    <div class="k2-footer-brand">
+      <a class="k2-footer-logo" href="index.html" aria-label="K2DevOps — home">
+        <img src="../brand/k2ops-orby-mark.svg" alt="" width="36" height="36">
+        <b class="k2-footer-name">K2<i>DevOps</i></b>
+      </a>
+      <p class="k2-footer-tagline">The engineer's route. I write about what I have verified myself.</p>
+      <p class="k2-footer-note">an open path: no sign-up, no schedule</p>
+    </div>
+
+    <nav class="k2-footer-col" aria-label="Site sections">
+      <h2 class="k2-footer-h">Sections</h2>
+      <ul class="k2-footer-list">
+        <li><a href="index.html">Orbit</a></li>
+        <li><a href="journal.html">Ship's Log</a></li>
+        <li><a href="atlas.html">Atlas</a></li>
+        <li><a href="mission.html">Mission</a></li>
+        <li><a href="tag.html">Tags</a></li>
+      </ul>
+    </nav>
+
+    <nav class="k2-footer-col" aria-label="Journal">
+      <h2 class="k2-footer-h">In the journal</h2>
+      <ul class="k2-footer-list">
+        <li><a href="journal.html">All entries</a></li>
+      </ul>
+    </nav>
+
+    <nav class="k2-footer-col" aria-label="Contact and subscription">
+      <h2 class="k2-footer-h">Contact</h2>
+      <ul class="k2-footer-list">
+        <li><a href="#">RSS</a></li>
+        <li><a href="#">Telegram</a></li>
+        <li><a href="https://github.com/DenisLoza" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="k2-footer-bottom">
+    <div class="k2-footer-bottom-inner">
+      <span>© 2026 K2DevOps · Denis Loza · "On guard for the galaxy"</span>
+      <a class="k2-footer-top" href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../theme/k2ops/assets/k2.js"></script>
+</body>
+</html>
